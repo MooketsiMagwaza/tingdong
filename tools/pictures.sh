@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Makes docs/images from the real screens. Needs Chromium, ImageMagick and the Noto CJK fonts.
+# First draw the screens: cd android && ./gradlew :app:testDebugUnitTest
+set -euo pipefail
+cd "$(dirname "$0")/.."
+work=$PWD/.notes/scratch/pictures; out=docs/images; screens=android/app/build/screens
+# Chromium crashes when the path to its temporary files is long.
+export TMPDIR=$PWD/.notes/tmp
+rm -rf "$work"; mkdir -p "$TMPDIR" $out
+page() { # name, size, page
+  chromium --headless --disable-gpu --allow-file-access-from-files --user-data-dir="$work/browser-$1" --hide-scrollbars --window-size="$2" --virtual-time-budget=2000 --screenshot="$work/$1.png" "file://$PWD/design/$3" > /dev/null 2>&1
+}
+frames=(); for f in $screens/film-*.png; do frames+=("$(basename "$f" .png)"); done; frames+=(word)
+n=0; for f in "${frames[@]}"; do page "$f" 1280,680 "hero.html?$f" & n=$((n+1)); if [ $((n % 4)) = 0 ]; then wait; fi; done; wait
+page steps 1280,430 steps.html & page live 1280,680 'hero.html?live' & wait
+args=(); for f in "${frames[@]}"; do case $f in word) d=350 ;; film-05|film-09) d=170 ;; *) d=65 ;; esac; args+=(-delay $d "$work/$f.png"); done
+magick "${args[@]}" -loop 0 -quality 86 -define webp:method=6 $out/hero.webp
+magick "$work/live.png" -resize 1280x640^ -gravity north -extent 1280x640 -quality 88 $out/social.jpg
+magick "$work/steps.png" -quality 90 $out/steps.webp
+for f in home live word chinese-only blocked small; do magick $screens/$f.png -resize 540x -colors 256 $out/$f.png; done
+ls -la $out
