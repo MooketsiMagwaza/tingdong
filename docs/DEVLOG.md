@@ -1,0 +1,43 @@
+# Dev log
+
+## Where it started
+
+The first idea was a box on the laptop, over Douyin in a browser. The phone is where the scrolling happens, so it became an Android app before the laptop version was written.
+
+It was called Tingting 听听 at first, "have a listen". 听懂 says what the app is for: not hearing, but understanding what you hear.
+
+## Can it hear another app at all?
+
+Android lets an app refuse to be recorded, and then the whole idea falls apart. The settings files inside the Douyin and RedNote apps don't refuse. They could still do it for a single video, so Tingdong watches for perfect silence while something is playing and offers the microphone.
+
+Being allowed to listen takes the same permission as recording the screen. Android's warning about passwords and photos is frightening for an app that only wants the sound. The main screen now says that before Android does.
+
+## Choosing the ears
+
+The model is a streaming one from June 2026 that writes Chinese and English with punctuation, half a second behind the speaker. On the laptop it got 36 of 40 lines from my course exactly right and ran about ten times faster than real time. Those were clean recordings. Two of the four mistakes were 他 where it should have been 她 or 它. All three sound exactly the same.
+
+## Cutting speech into sentences
+
+Waiting for a pause is the easy way, and people in short videos don't pause. So a sentence is taken as soon as its full stop has something after it, and a long one is cut at a comma.
+
+## First run
+
+Until 29 December everything had been built and tested in pieces, and never run. On an emulator with Android 16 it worked the first time: a stand-in video app played a clip, and Chinese and English appeared above it. Running it also showed what no test had:
+
+- A line can begin with a comma, when the words before it fill the row.
+- Android's own three navigation buttons are white on cream, which is to say invisible, on the main screen.
+- 星期三 is written *Xīngqīsān*, with a capital, because the dictionary treats days as names. 礼拜二 comes out as *Lǐbàièr*, without the apostrophe it needs.
+
+## Going public
+
+Reading the code as a stranger would turned up three things. The app wrote every sentence it heard to Android's log, in release builds too. "Nothing leaves your phone" was not quite true, because Google's translation library reports technical data. It now says that the sound never does. And the test clip used a voice I had no clear right to pass on, so it is now one of the speech model's own examples.
+
+The model is too big for Git. `tools/fetch.sh` downloads it and checks that it is the same file, byte for byte.
+
+## Pictures that are the app
+
+The pictures in the README are the real screens, drawn by the tests over a noodle stall made of flat shapes. Two of them need a tap, and the taps did nothing. Compose only answers taps in the first test of a process: after that its clock waits for a frame that never comes. The test with the taps now has a process of its own.
+
+## Still open
+
+A real phone. Everything above happened on a laptop and an emulator, with clean speech. The [issues](https://github.com/MooketsiMagwaza/tingdong/issues) say what to try first.

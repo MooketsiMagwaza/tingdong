@@ -1,0 +1,113 @@
+<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: a speech bubble with a sound wave on orange"></p>
+<h1 align="center">Tingdong 听懂</h1>
+<p align="center"><b>Watch anything in Chinese. Catch every word.</b><br>
+An Android app that floats live Chinese, pinyin and English over the video you are watching.</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/version-0.1.0--alpha.1_Dida-f05a1a?style=flat-square&labelColor=1b1918" alt="Version 0.1.0-alpha.1 Dida">
+  <img src="https://img.shields.io/badge/phone-Android_12+-f5eee2?style=flat-square&labelColor=1b1918" alt="Android 12 or newer">
+  <img src="https://img.shields.io/badge/speech-on_the_phone-f5eee2?style=flat-square&labelColor=1b1918" alt="Speech is recognised on the phone">
+  <a href="https://github.com/MooketsiMagwaza/tingdong/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/MooketsiMagwaza/tingdong/ci.yml?branch=main&style=flat-square&labelColor=1b1918&label=checks" alt="Checks on GitHub"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f5eee2?style=flat-square&labelColor=1b1918" alt="MIT licence"></a>
+</p>
+
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="A phone plays a drawn video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+  <a href="docs/SECURITY.md">Privacy</a> ·
+  <a href="ROADMAP.md">Roadmap</a> ·
+  <a href="CHANGELOG.md">Changelog</a> ·
+  <a href="docs/DEVLOG.md">Dev log</a>
+</p>
+
+I am learning Chinese, and the Chinese I want to understand is on Douyin and RedNote, spoken fast by people who are not thinking of learners.
+Stopping to look up a word means leaving the video. Tingdong listens along and puts the words on top, so I can keep scrolling.
+
+听懂 (tīngdǒng) means to understand what you hear.
+
+> [!NOTE]
+> **This is a first alpha.** The whole path works on an Android 16 emulator, from another app's sound to the English in the box. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
+
+## What it does
+
+<img align="right" src="docs/images/word.png" width="250" alt="The floating box with a tapped word, 辣椒, and its meaning">
+
+- **Follows along.** The Chinese appears while it is being said. When the sentence is complete, the pinyin goes above it and the English below.
+- **Explains a word.** Tap it for its reading and meaning, from a dictionary of 110,000 words that is inside the app.
+- **Stays out of the way.** Drag the box where you like or shrink it to a dot. Touches outside it go to the video.
+- **Shows what you know.** Words from my HSK 1 and 2 course are in peach, so you can see how much of real speech you already have.
+- **Keeps what you want to learn.** Save a word or a whole line, and send the list to any other app.
+
+<br clear="both">
+
+## Test yourself
+
+| Everything | Only the Chinese | Out of the way | Saved |
+|---|---|---|---|
+| <img src="docs/images/live.png" width="200" alt="Chinese with pinyin and English"> | <img src="docs/images/chinese-only.png" width="200" alt="The same line with pinyin and English hidden"> | <img src="docs/images/small.png" width="200" alt="The box shrunk to an orange dot"> | <img src="docs/images/home.png" width="200" alt="The main screen with saved words"> |
+
+Every picture is drawn by the app itself, from made-up lines over a drawn video. The English in them was written by hand; the translator in the app is not always this good.
+
+## How it works
+
+<img src="docs/images/steps.webp" width="100%" alt="Four drawings: hear the sound, write it down, understand it, and keep words">
+
+```mermaid
+flowchart LR
+  V[Any video app] -->|sound| C[Listening service]
+  M[Microphone] -.->|if the app refuses| C
+  C -->|16 kHz| S[Speech model<br>sherpa-onnx, X-ASR]
+  S -->|growing text| T[Sentences and words]
+  D[(Dictionary<br>CC-CEDICT)] --> T
+  T --> B[Floating box<br>Compose]
+  T --> E[Translator<br>ML Kit] --> B
+```
+
+All of it runs on the phone. What you hear, and what is made of it, is not sent anywhere. The English pack downloads once from Google, and Google's translation library reports [technical usage data](https://developers.google.com/ml-kit/android-data-disclosure) of its own. [Privacy](docs/SECURITY.md) has the details.
+
+## Install
+
+There is no download yet: that waits for a [release key](https://github.com/MooketsiMagwaza/tingdong/issues) and a test on a real phone. To try it now, build it. You need JDK 21 and the Android SDK with platform 37.2 and build tools 37.0.0.
+
+```sh
+git clone https://github.com/MooketsiMagwaza/tingdong.git
+cd tingdong
+tools/fetch.sh                                  # speech engine and model, about 180 MB
+(cd android && ./gradlew :app:assembleRelease)
+```
+
+Install `android/app/build/outputs/apk/release/app-release.apk` on an Android 12 or newer phone with a 64-bit ARM chip. For the emulator, add `-Puniversal`.
+
+1. Tap **Set up and start**. Allow audio, and let Tingdong float over other apps.
+2. Android asks to share your screen. Choose the **entire screen**. This is the only way it lets an app hear another; Tingdong takes only the sound.
+3. Stay online the first time, for the English pack.
+4. Open a video with someone talking.
+
+If Android blocks floating because you copied the file over, open Settings → Apps → Tingdong → ⋮ → **Allow restricted settings**.
+
+## The code
+
+| Folder | What |
+|---|---|
+| [`android/`](android) | The app: Kotlin and Jetpack Compose, in six small files |
+| [`tools/`](tools) | Fetches the speech model, builds the dictionary, makes the pictures |
+| [`design/`](design) | The drawings, and the pages the README pictures are made from |
+| [`docs/`](docs) | How it works, what was decided and what was learned |
+
+## Known limitations
+
+- Android asks to share the screen every time you start. An app cannot skip that.
+- An app can refuse to be heard. Tingdong then offers the microphone, which means playing the sound out loud.
+- Music, slang, dialects and people talking at once make the speech model guess.
+- The translator is small and fast. It often takes slang literally.
+- The app is big, about 250 MB, because the speech model is inside it.
+
+## Contributing
+
+Report bugs and suggest features in the Issues tab. For pull requests, see [Contributing](CONTRIBUTING.md). Report vulnerabilities [privately](SECURITY.md).
+
+## Licence
+
+The code is [MIT](LICENSE). The dictionary, `dict.tsv`, is [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Everything made by others is listed in [THIRD_PARTY.md](THIRD_PARTY.md).
+Tingdong is not made by, or connected to, Douyin, RedNote or Google.
