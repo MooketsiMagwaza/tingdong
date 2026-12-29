@@ -1,0 +1,72 @@
+package dev.tingdong
+
+import android.Manifest.permission.POST_NOTIFICATIONS
+import android.Manifest.permission.RECORD_AUDIO
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.media.projection.MediaProjectionConfig
+import android.media.projection.MediaProjectionManager
+import android.net.Uri
+import android.os.Build
+import android.os.Bundle
+import android.provider.Settings
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
+import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+
+class MainActivity : ComponentActivity() {
+    private var canFloat by mutableStateOf(false); private var canHear by mutableStateOf(false)
+    private val ask = registerForActivityResult(RequestMultiplePermissions()) { check(); if (canHear) begin() else Live.problem = "Tingdong needs the audio permission to hear videos. You can allow it in Settings." }
+    private val float = registerForActivityResult(StartActivityForResult()) { check(); if (canFloat) begin() }
+    private val share = registerForActivityResult(StartActivityForResult()) { r ->
+        val d = r.data ?: return@registerForActivityResult
+        startForegroundService(Intent(this, ListenService::class.java).putExtra("code", r.resultCode).putExtra("data", d))
+    }
+    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(); Live.load(this); setContent { Home() } }
+    override fun onResume() { super.onResume(); check() }
+    private fun check() { canFloat = Settings.canDrawOverlays(this); canHear = checkSelfPermission(RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED }
+
+    private fun begin() {
+        Live.problem = null
+        if (!canHear) return ask.launch(if (Build.VERSION.SDK_INT >= 33) arrayOf(RECORD_AUDIO, POST_NOTIFICATIONS) else arrayOf(RECORD_AUDIO))
+        if (!canFloat) return float.launch(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
+        val m = getSystemService(MediaProjectionManager::class.java)
+        share.launch(if (Build.VERSION.SDK_INT >= 34) m.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay()) else m.createScreenCaptureIntent())
+    }
+    private fun open(pkg: String) { packageManager.getLaunchIntentForPackage(pkg)?.let(::startActivity) }
+
+    @Composable private fun Big(label: String, color: Color, text: Color, modifier: Modifier = Modifier, act: () -> Unit) =
+        Box(modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(4.dp, 7.dp, 5.dp, 8.dp)).background(color).clickable(onClick = act).padding(12.dp), Alignment.Center) { Txt(label, 22.sp, text, font = Hand) }
+
+    @Composable private fun Home() = LazyColumn(Modifier.fillMaxSize().background(Paper).systemBarsPadding().padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(vertical = 28.dp)) {
+        item { Txt("听懂", 26.sp, Orange, bold = true); Txt("Watch anything.\nCatch every word.", 38.sp, Ink, font = Serif); Txt("Chinese, pinyin and English, floating over Douyin and RedNote while you scroll.", 16.sp, Color(0xFF655E56), Modifier.padding(top = 10.dp)) }
+        item { if (Live.running) Big("Stop listening", Orange, Ink) { startService(Intent(this@MainActivity, ListenService::class.java).setAction(ListenService.STOP)) } else Big(if (!canHear || !canFloat) "Set up and start" else "Start listening", Ink, Paper, act = ::begin) }
+        Live.problem?.let { p -> item { Txt(p, 15.sp, Color(0xFFA02711)) } }
+        if (!Live.running) item { Txt(if (canHear && canFloat) "Android asks to share your screen each time. Tingdong uses only the sound, and it never leaves your phone." else "Android will ask for three things: audio, permission to float over apps, and sharing your screen. Tingdong uses only the sound, and it never leaves your phone.", 14.sp, Color(0xFF655E56)) }
+        if (Live.running) item {
+            val apps = listOf("com.ss.android.ugc.aweme" to "Open Douyin", "com.ss.android.ugc.aweme.mobile" to "Open Douyin", "com.xingin.xhs" to "Open RedNote").filter { packageManager.getLaunchIntentForPackage(it.first) != null }
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { apps.forEachIndexed { i, (p, n) -> Big(n, if (i == 0) Green else Pink, if (i == 0) Paper else Ink) { open(p) } }; if (apps.isEmpty()) Txt("Now open any app with Chinese sound.", 18.sp, Ink, font = Hand) }
+        }
+        item { Row(Modifier.padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) { Txt("Saved", 28.sp, Ink, Modifier.weight(1f), font = Serif)
+            if (Live.saved.isNotEmpty()) Box(Modifier.heightIn(min = 44.dp).clickable { startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, Live.saved.joinToString("\n") { "${it.zh}\t${it.pinyin}\t${it.en}" }), "Send saved lines")) }.padding(8.dp), Alignment.Center) { Txt("send", 19.sp, Color(0xFFB53C08), font = Hand) } } }
+        if (Live.saved.isEmpty()) item { Txt("Tap a word in the floating box, or \"save line\", and it lands here.", 15.sp, Color(0xFF655E56)) }
+        items(Live.saved, key = { it.zh }) { s -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Color(0xFFFFFAF2)).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(vertical = 12.dp)) { Txt(s.zh, 20.sp, Ink, bold = true); Txt(s.pinyin, 14.sp, Color(0xFFB53C08)); Txt(s.en, 15.sp, Ink) }
+            Box(Modifier.size(48.dp).clickable { Live.remove(this@MainActivity, s) }, Alignment.Center) { Txt("×", 22.sp, Color(0xFF655E56)) } } }
+    }
+}

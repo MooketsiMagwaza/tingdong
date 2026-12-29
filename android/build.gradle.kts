@@ -1,0 +1,9 @@
+buildscript {
+    dependencies {
+        classpath(libs.kgp)
+    }
+}
+plugins {
+    alias(libs.plugins.android) apply false
+    alias(libs.plugins.compose) apply false
+}
