@@ -1,6 +1,12 @@
 # Dev log
 
-## Where it started
+## Two halves
+
+It began as a course: Manman 慢慢, "little by little", a path through the words of HSK 1 and 2. The captions came after it, to hear those words where people really use them. They already share a dictionary, which is why words from the course are in peach.
+
+The captions were the first to be put on GitHub. The pages here first described them as if they were the whole app. They are not: Tingdong is the course and the captions.
+
+## Where the captions started
 
 The first idea was a box on the laptop, over Douyin in a browser. The phone is where the scrolling happens, so it became an Android app before the laptop version was written.
 

@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: a speech bubble with a sound wave on orange"></p>
 <h1 align="center">Tingdong 听懂</h1>
-<p align="center"><b>Watch anything in Chinese. Catch every word.</b><br>
-An Android app that floats live Chinese, pinyin and English over the video you are watching.</p>
+<p align="center"><b>Learn Chinese, then understand it when you hear it.</b><br>
+A course for beginners, and live captions over the videos you watch.</p>
 <p align="center">
   <img src="https://img.shields.io/badge/version-0.1.0--alpha.1_Dida-f05a1a?style=flat-square&labelColor=1b1918" alt="Version 0.1.0-alpha.1 Dida">
   <img src="https://img.shields.io/badge/phone-Android_12+-f5eee2?style=flat-square&labelColor=1b1918" alt="Android 12 or newer">
@@ -10,10 +10,11 @@ An Android app that floats live Chinese, pinyin and English over the video you a
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f5eee2?style=flat-square&labelColor=1b1918" alt="MIT licence"></a>
 </p>
 
-<p align="center"><img src="docs/images/hero.webp" width="100%" alt="A phone plays a drawn video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a drawn video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
 
 <p align="center">
-  <a href="#what-it-does">What it does</a> ·
+  <a href="#learn">Learn</a> ·
+  <a href="#catch-it-in-the-wild">Live captions</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/SECURITY.md">Privacy</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
@@ -21,35 +22,47 @@ An Android app that floats live Chinese, pinyin and English over the video you a
   <a href="docs/DEVLOG.md">Dev log</a>
 </p>
 
-I am learning Chinese, and the Chinese I want to understand is on Douyin and RedNote, spoken fast by people who are not thinking of learners.
-Stopping to look up a word means leaving the video. Tingdong listens along and puts the words on top, so I can keep scrolling.
+I am teaching myself Chinese. A course gets me the words, but the Chinese I want to understand is on Douyin and RedNote, spoken fast by people who are not thinking of learners.
+Tingdong is for both: lessons that build up the words a little at a time, and captions that show me those same words when real people say them.
 
 听懂 (tīngdǒng) means to understand what you hear.
 
 > [!NOTE]
-> **This is a first alpha.** The whole path works on an Android 16 emulator, from another app's sound to the English in the box. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
+> **This is a first alpha, and the two halves are not joined yet.** The course runs today as a web app under its working name, Manman, and its code [still has to move in here](ROADMAP.md). What this repository holds now is the live captions. Their whole path works on an Android 16 emulator, from another app's sound to the English in the box. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
 
-## What it does
+## Learn
+
+<img src="docs/images/course.webp" width="100%" alt="Four screens of the course: the path of lessons, flashcards, practice exams, and a page with study days and word memory">
+
+- **A path to follow.** 25 units and 491 words, from the 2026 word lists for HSK 1 and 2, in short lessons: new words, listening, tones, building sentences.
+- **Flashcards that come back in time.** The harder a word is for you, the sooner you see it again.
+- **Your ear and your voice.** A tone gym, every word spoken, and a recording of yourself to compare.
+- **Practice exams.** 40 questions for HSK 1 and 60 for HSK 2, with or without the clock.
+- **See where you are.** Study days, how well each word is sticking, and which tones you mix up.
+
+<sub>The course as it is today, with a made-up learner.</sub>
+
+## Catch it in the wild
 
 <img align="right" src="docs/images/word.png" width="250" alt="The floating box with a tapped word, 辣椒, and its meaning">
 
 - **Follows along.** The Chinese appears while it is being said. When the sentence is complete, the pinyin goes above it and the English below.
 - **Explains a word.** Tap it for its reading and meaning, from a dictionary of 110,000 words that is inside the app.
 - **Stays out of the way.** Drag the box where you like or shrink it to a dot. Touches outside it go to the video.
-- **Shows what you know.** Words from my HSK 1 and 2 course are in peach, so you can see how much of real speech you already have.
+- **Shows what you know.** Words the course teaches are in peach, so you can see how much of real speech you already have.
 - **Keeps what you want to learn.** Save a word or a whole line, and send the list to any other app.
 
 <br clear="both">
 
-## Test yourself
+### Test yourself
 
 | Everything | Only the Chinese | Out of the way | Saved |
 |---|---|---|---|
 | <img src="docs/images/live.png" width="200" alt="Chinese with pinyin and English"> | <img src="docs/images/chinese-only.png" width="200" alt="The same line with pinyin and English hidden"> | <img src="docs/images/small.png" width="200" alt="The box shrunk to an orange dot"> | <img src="docs/images/home.png" width="200" alt="The main screen with saved words"> |
 
-Every picture is drawn by the app itself, from made-up lines over a drawn video. The English in them was written by hand; the translator in the app is not always this good.
+Every picture of the captions is drawn by the app itself, from made-up lines over a drawn video. The English in them was written by hand; the translator in the app is not always this good.
 
-## How it works
+## How the captions work
 
 <img src="docs/images/steps.webp" width="100%" alt="Four drawings: hear the sound, write it down, understand it, and keep words">
 
@@ -66,7 +79,7 @@ flowchart LR
 
 All of it runs on the phone. What you hear, and what is made of it, is not sent anywhere. The English pack downloads once from Google, and Google's translation library reports [technical usage data](https://developers.google.com/ml-kit/android-data-disclosure) of its own. [Privacy](docs/SECURITY.md) has the details.
 
-## Install
+## Install the captions
 
 There is no download yet: that waits for a [release key](https://github.com/MooketsiMagwaza/tingdong/issues) and a test on a real phone. To try it now, build it. You need JDK 21 and the Android SDK with platform 37.2 and build tools 37.0.0.
 
@@ -90,13 +103,14 @@ If Android blocks floating because you copied the file over, open Settings → A
 
 | Folder | What |
 |---|---|
-| [`android/`](android) | The app: Kotlin and Jetpack Compose, in six small files |
+| [`android/`](android) | The live captions: Kotlin and Jetpack Compose, in six small files |
 | [`tools/`](tools) | Fetches the speech model, builds the dictionary, makes the pictures |
 | [`design/`](design) | The drawings, and the pages the README pictures are made from |
 | [`docs/`](docs) | How it works, what was decided and what was learned |
 
 ## Known limitations
 
+- The course is not in this repository or in the Android app yet.
 - Android asks to share the screen every time you start. An app cannot skip that.
 - An app can refuse to be heard. Tingdong then offers the microphone, which means playing the sound out loud.
 - Music, slang, dialects and people talking at once make the speech model guess.

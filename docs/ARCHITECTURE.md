@@ -1,6 +1,8 @@
 # Architecture
 
-One Android app in six small files. Sound goes in at one end and words come out at the other, all in one process.
+This page describes the live captions, the part that is in this repository. The course is a React web app that [has yet to move in](../ROADMAP.md).
+
+The captions are one Android app in six small files. Sound goes in at one end and words come out at the other, all in one process.
 
 | File | Job |
 |---|---|
@@ -42,5 +44,5 @@ counts as a refusal, and the box offers the microphone. After three silent secon
 
 ## The dictionary
 
-`tools/build_dict.py` makes `dict.tsv` from CC-CEDICT, the subtitle counts and the word list of Manman, my own HSK 1 and 2 course. One line is a word, its pinyin, a short meaning, its count and its level. Where a word has more than one
+`tools/build_dict.py` makes `dict.tsv` from CC-CEDICT, the subtitle counts and the word list of the course. One line is a word, its pinyin, a short meaning, its count and its level. Where a word has more than one
 reading, the everyday one is kept. It is in the repository, so building the app does not need the sources.

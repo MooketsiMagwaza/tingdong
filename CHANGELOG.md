@@ -2,7 +2,9 @@
 
 ## 0.1.0-alpha.1 Dida (29 December 2026)
 
-The first version anyone else can look at. It works from start to finish on an Android 16 emulator and has not been on a real phone yet, so there is no download. Build it from source as the [README](README.md#install) says.
+Tingdong teaches Chinese: a course, and live captions over real videos. This first alpha holds the second half, the captions. The course runs as a web app of its own and [moves in next](ROADMAP.md).
+
+The first version anyone else can look at. It works from start to finish on an Android 16 emulator and has not been on a real phone yet, so there is no download. Build it from source as the [README](README.md#install-the-captions) says.
 
 ### While you watch
 
@@ -11,7 +13,7 @@ The first version anyone else can look at. It works from start to finish on an A
 - Hide the pinyin or the English, pause, move the box, or shrink it to a dot.
 - When an app refuses to share its sound, the box says so and offers the microphone.
 
-### What you keep
+### Words to learn
 
 - Save a word or a whole line. The list is on the main screen, and **send** passes it to any app as text.
 

@@ -1,24 +1,32 @@
 # Roadmap
 
+Tingdong is a course first. The live captions are its second half, and the two should end up as one app.
+
 Ticked means built and seen working. What has to be tried on a real phone has a box of its own. There are no dates: this is made in spare hours, and a milestone is done when its boxes are.
 
 ## 0.1 Dida
 
 The first release. [How versions are named](docs/VERSIONS.md).
 
-**Hear and write**
+**Learn**
+- [x] A path of 25 units, flashcards, a tone gym and two practice exams, as a web app with the working name Manman
+- [ ] The course in this repository and in the Android app, under the name Tingdong
+- [ ] Voices that may be passed on. The ones in the course come from an unofficial client for Microsoft's
+- [ ] The most common spoken words earlier in the path
+
+**Captions: hear and write**
 - [x] The sound of another app, written down as it is spoken
 - [x] Notice when an app refuses, and offer the microphone
 - [ ] Douyin and RedNote themselves, on a real phone
 - [ ] Speech heard through the microphone
 
-**Read**
+**Captions: read**
 - [x] Pinyin, English, and the meaning of a tapped word
 - [x] Hide either one, pause, move, shrink
 - [ ] Pinyin written the way a textbook does: *Xī'ān* with its apostrophe, *xīngqīsān* without a capital
 - [ ] No line that begins with a comma
 
-**Keep**
+**Captions: keep**
 - [x] Save words and lines, and send them to another app
 
 **Shipping**
@@ -38,9 +46,10 @@ The first release. [How versions are named](docs/VERSIONS.md).
 - [ ] Try a stronger translator that still runs on the phone, and compare both on the same lines
 - [ ] Common slang from short videos
 
-## 0.4 Huahua: learning from it
+## 0.4 Huahua: the two halves together
 
-- [ ] Send saved words to flashcards
+- [ ] A word saved from a video becomes a flashcard in the course
+- [ ] Words count as met when they are heard in a video
 - [ ] Say how much of a video you knew
 
 ## Later
