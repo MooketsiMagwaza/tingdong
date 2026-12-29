@@ -1,13 +1,13 @@
 # Versions
 
-Tingdong is about sounds, so every version is named after a word that sounds like what it means, in the order of the pinyin alphabet. The number says what changed. The name is easier to remember, and it is a word learned.
+Tingdong is about understanding by ear, so every version is named after a word that sounds like what it means, in the order of the pinyin alphabet. The number says what changed. The name is easier to remember, and it is a word learned.
 
 | Number | Name | | |
 |---|---|---|---|
 | **0.1** | **Dida** 滴答 dīdā | tick-tock | The first release |
 | 0.2 | Guagua 呱呱 guāguā | a frog | Easier to live with |
 | 0.3 | Haha 哈哈 hāhā | laughing | Better English |
-| 0.4 | Huahua 哗哗 huāhuā | running water | Learning from it |
+| 0.4 | Huahua 哗哗 huāhuā | running water | Course and captions together |
 
 After that: Miaomiao 喵喵 (a cat), Pengpeng 砰砰 (knocking), Wangwang 汪汪 (a dog), Wengweng 嗡嗡 (a bee).
 
