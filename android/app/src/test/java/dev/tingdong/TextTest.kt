@@ -17,6 +17,12 @@ class TextTest {
     @Test fun usualReadings() {
         for ((w, p) in listOf("行" to "xíng", "长" to "cháng", "都" to "dōu", "吃饭" to "chīfàn", "女" to "nǚ")) assertEquals(p, dict[w]?.pinyin)
     }
+    @Test fun pinyinAsInATextbook() {
+        for ((w, p) in listOf("礼拜二" to "lǐbài'èr", "星期三" to "xīngqīsān", "女儿" to "nǚ'ér", "一月" to "yīyuè", "可爱" to "kě'ài", "北京" to "Běijīng", "天安门" to "Tiān'ānmén")) assertEquals(p, dict[w]?.pinyin)
+    }
+    @Test fun aWordThatPointsToAnotherHasItsMeaning() {
+        assertEquals("Xī'ān", dict["西安"]?.pinyin); assertTrue(dict["西安"]!!.meaning.contains("Shaanxi"))
+    }
     @Test fun cutsBeforeThePause() {
         val s = Sentences()
         assertEquals(emptyList<String>(), s.feed("你好。", false))
