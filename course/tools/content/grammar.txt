@@ -106,7 +106,7 @@
 你 是 怎么 知道 的 ？ = How did you find out?
 # 25 | 因为…所以… | Because, so | They come in a pair, and in speech one of them is often dropped. Using both is always safe.
 因为 下雨 ， 所以 我 没 去 。 = I didn't go because it rained.
-# 25 | 虽然…但是… | Although, but | Again, keep both halves.
+# 25 | 虽然…但是… | Although, but | With 虽然 in the first half, 但是 has to open the second.
 虽然 很 累 ， 但是 我 很 高兴 。 = I'm tired, but I'm happy.
 # 25 | 要…了 | About to | Something is just around the corner. Add 就 or 快 to make it feel closer.
 火车 要 开 了 。 = The train is about to leave.

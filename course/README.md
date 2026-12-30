@@ -7,7 +7,7 @@ The first half of Tingdong: Chinese from nothing to the end of HSK 2, a little a
 - **Flashcards:** Chinese first, English first or sound first, timed by [FSRS](https://github.com/open-spaced-repetition/ts-fsrs). New ones come in the order people say them most, and words saved from videos join in
 - **Quizzes:** eleven kinds of question. The app keeps a chance of recall for every word and aims each question at it
 - **Tones:** single syllables, words, pairs, tone changes and sounds that are easily confused
-- **Practise:** speaking drills, hands-free listening, 13 stories, survival phrases, 39 grammar points, mistakes, mock exams
+- **Practise:** speaking drills, hands-free listening, 13 stories, survival phrases, 40 grammar points, mistakes, mock exams
 - **Culture:** 96 paintings of food, festivals, places, everyday life, old stories, sayings and nature, each with its word and a short story
 - **Library:** picture books read aloud, the day's Chinese headlines, filmed street scenes, open textbooks
 - **You:** what you know, what you mix up, study days and an estimated finish date
@@ -36,7 +36,7 @@ New clips are made with `tools/open_voices.py`, on your own computer. It uses [K
 | What | From | Licence |
 |---|---|---|
 | Word lists | [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary), checked against it | MIT |
-| Example sentences | [Tatoeba](https://tatoeba.org), 554 checked one by one, each linked to its original | CC BY 2.0 FR |
+| Example sentences | [Tatoeba](https://tatoeba.org), 545 checked one by one, each linked to its original | CC BY 2.0 FR |
 | How often a word is said | [FrequencyWords](https://github.com/hermitdave/FrequencyWords), from film and television | CC BY-SA 4.0 |
 | Recorded syllables | [Audio-CMN](https://github.com/hugolpz/audio-cmn) | CC BY-SA 4.0 |
 | The other voices | [Kokoro 82M v1.1 zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | Apache 2.0 |

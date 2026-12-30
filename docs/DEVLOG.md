@@ -87,3 +87,13 @@ The HSK lists put 在, 这 and 说 late, though hardly a sentence does without t
 ## Voices
 
 The first clips came from a Microsoft voice through an unofficial door, fine for learning at home but not to be passed on. Every clip was made again with Kokoro, which is open. The captions' own speech model wrote down what it heard, and a clip it got wrong was made again with another pace or voice. That catches a wrong word but not a tone that is slightly off, so the shortest words, where the tone is everything, are recordings of a person.
+
+## Marking my own course
+
+With the course complete I had it audited twice, once as a teacher would and once as somebody holding the phone. Both found things the tests had been happy with.
+
+The worst was in the numbers. Choosing 买 from four English words raised the same score as writing it from nothing, so the chart said "known" for words I could only recognise. A word now has three scores. In a simulation with learners whose real level is set beforehand, the estimate ends up close to the truth or a little below it.
+
+The daily plan never mentioned characters that were due. A miss in a quiz did not reach the flashcards. A third tone before another third tone was marked wrong when you answered what you had just heard. Pressing Back on an open sheet left the whole lesson.
+
+Some advice I did not take. Writing fewer characters from memory would be quicker, but learning all of them is the point for me.

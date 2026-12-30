@@ -5,8 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 work=$PWD/.notes/scratch/pictures; out=docs/images; screens=android/app/build/screens
 # Chromium crashes when the path to its temporary files is long.
-export TMPDIR=$PWD/.notes/tmp
-rm -rf "$work"; mkdir -p "$TMPDIR" $out
+TMPDIR=$(mktemp -d /tmp/pics.XXXX); export TMPDIR; trap 'rm -rf "$TMPDIR"' EXIT
+rm -rf "$work"; mkdir -p "$work" $out
 page() { # name, size, page
   chromium --headless --disable-gpu --allow-file-access-from-files --user-data-dir="$work/browser-$1" --hide-scrollbars --default-background-color=00000000 --window-size="$2" --virtual-time-budget=2000 --screenshot="$work/$1.png" "file://$PWD/design/$3" > /dev/null 2>&1
 }
