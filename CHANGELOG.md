@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+### The course
+
+It still runs as a web app of its own, so none of this is in the Android app yet.
+
+- All 371 characters of HSK 1 and 2, with their parts, a memory hook, stroke order, and writing from memory.
+- Quizzes with eleven kinds of question that follow what you know, and a list of what you got wrong.
+- Tone training, speaking drills, hands-free listening, stories, survival phrases and a grammar guide.
+- A library of free material: picture books, headlines, street footage and textbooks.
+- A chart of every word by its chance of being remembered today.
+
 ## 0.1.0-alpha.1 Dida (29 December 2026)
 
 Tingdong teaches Chinese: a course, and live captions over real videos. This first alpha holds the second half, the captions. The course runs as a web app of its own and [moves in next](ROADMAP.md).

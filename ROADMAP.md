@@ -10,6 +10,7 @@ The first release. [How versions are named](docs/VERSIONS.md).
 
 **Learn**
 - [x] A path of 25 units, flashcards, a tone gym and two practice exams, as a web app with the working name Manman
+- [x] Every character with its strokes, quizzes that follow what you know, stories, speaking drills and a library of free Chinese
 - [ ] The course in this repository and in the Android app, under the name Tingdong
 - [ ] Voices that may be passed on. The ones in the course come from an unofficial client for Microsoft's
 - [ ] The most common spoken words earlier in the path
