@@ -13,3 +13,66 @@ P n and ng | the end of the word: tongue forward, or at the back | shan1:shang1 
 P b and p | no puff of air, then a puff | ba4:pa4 bao3:pao3 bei1:pei1 bian4:pian4
 P d and t | no puff of air, then a puff | da4:ta4 dian1:tian1 dou1:tou1 dao4:tao4
 P g and k | no puff of air, then a puff | gan4:kan4 gai1:kai1 gou3:kou3 ge4:ke4
+# the sounds of Mandarin, a few at a time: how it is written | recording | how to make it
+S Six plain vowels | Everything else is built from these.
+- a | a1 | father
+- o | bo1 | more, with round lips
+- e | e4 | the uh in her, mouth half open
+- i | yi1 | see. Written yi when it stands alone
+- u | wu3 | food, lips tight. Written wu alone
+- ü | yu2 | say ee and round your lips. Written yu alone
+S Easy beginnings | Close to English. b, d and g are soft: no buzz, no puff.
+- b | ba4 | like the p in spy
+- p | pa4 | p with a puff of air
+- m | ma1 | as in English
+- f | fa1 | as in English
+- d | da4 | like the t in sty
+- t | ta1 | t with a puff
+- n | na4 | as in English
+- l | la1 | as in English
+- g | ge1 | like the k in sky
+- k | ke1 | k with a puff
+- h | he1 | h from further back, a little rough
+S Tongue flat: j q x | Say ee and smile. The tip of the tongue rests behind the lower teeth.
+- j | ji1 | jeep, with no buzz
+- q | qi1 | cheap, with a puff
+- x | xi1 | between see and she
+- ju | ju2 | after j, q and x a written u is always ü
+- qu | qu4 | so this is q and ü
+- xu | xu1 | and this is x and ü
+S Tongue curled: zh ch sh r | Lift the tip of the tongue towards the roof of the mouth.
+- zh | zhi1 | judge, tongue curled
+- ch | chi1 | church, with a puff
+- sh | shi4 | shirt
+- r | ri4 | between r and the s in measure
+S Tongue at the teeth: z c s | After these seven the written i is only a buzz, not ee.
+- z | zi4 | the ds in kids
+- c | ci4 | the ts in cats, with a puff
+- s | si4 | as in English
+S Two vowels in one | Slide from the first to the second.
+- ai | ai4 | eye
+- ei | bei1 | say
+- ao | hao3 | how
+- ou | dou1 | go
+- ia | jia1 | ya
+- ie | xie4 | yes, without the s
+- ua | hua1 | wa
+- uo | duo1 | war, without the r
+- üe | xue2 | ü and then e in yet
+S Endings with n and ng | n: tongue up at the front. ng: tongue down, sound in the nose.
+- an | san1 | can, more open
+- en | hen3 | the un in under
+- ang | mang2 | long, with an open a
+- eng | leng3 | sung
+- ong | zhong1 | oo and ng
+- in | xin1 | seen
+- ing | ting1 | sing
+- ian | tian1 | yen. Not yan
+- iang | xiang3 | yang
+- uan | duan3 | wan
+- uang | huang2 | wong
+S Short spellings | Three endings lose a letter when written.
+- iu | liu4 | really i-ou: yo
+- ui | dui4 | really u-ei: way
+- un | chun1 | really u-en: wen
+- er | er2 | are, tongue curled

@@ -3,7 +3,7 @@
 有 三 个 人 。 = There are three people.
 有 五 个 学生 。 = There are five students.
 有 十 个 老师 。 = There are ten teachers.
-有 几 个 朋友 ？ = How many friends are there?
+你 有 几 个 朋友 ？ = How many friends do you have?
 # 5 | Days and dates | 今天几号？
 今天 是 星期 三 。 = Today is Wednesday.
 明天 是 星期 四 。 = Tomorrow is Thursday.
@@ -43,7 +43,7 @@
 # 14 | How's the weather? | 天气怎么样？
 今天 很 冷 。 = It's cold today.
 昨天 很 热 。 = It was hot yesterday.
-明天 下雨 。 = It's going to rain tomorrow.
+明天 会 下雨 。 = It's going to rain tomorrow.
 今天 天气 真 好 。 = The weather is really good today.
 外边 在 下雪 。 = It's snowing outside.
 # 16 | Comparing | A 比 B

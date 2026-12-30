@@ -46,9 +46,9 @@
 医|yī|medicine|匚box 矢arrow|An arrow taken out and kept in a box: a healer.
 谁|shéi|who|讠speech 隹bird|What bird said that? Who?
 的|de|'s, of|白white 勺spoon|My white spoon. My, your, whose: 的.
-们|men|plural for people|亻person 门door|People crowding at the door: more than one.
+们|men|plural for people|亻person 门door|A person, with 门 mén for the sound: more than one.
 呢|ne|and…?|口mouth 尼nun|A mouth bouncing the question back: and you?
-零|líng|zero|雨rain 令order|The last raindrop. Then nothing: zero.
+零|líng|zero|雨rain 令order|Rain, with 令 lìng for the sound. Picture the last drop: zero.
 一|yī|one|一one|One line.
 二|èr|two|二two|Two lines.
 两|liǎng|two (of something)|一line 冂frame 从pair|Two people side by side in a frame: a pair.
@@ -110,7 +110,7 @@
 白|bái|white|丿ray 日sun|One ray from the sun: white light.
 床|chuáng|bed|广shelter 木wood|Wood under a shelter: a bed.
 睡|shuì|to sleep|目eye 垂droop|Eyes drooping: sleep.
-觉|jiào|a sleep, to feel|⺍sparks 冖cover 见see|Under the covers, seeing dreams.
+觉|jiào|a sleep (jué: to feel)|⺍sparks 冖cover 见see|Under the covers, seeing dreams.
 休|xiū|to rest|亻person 木tree|A person leaning on a tree: a rest.
 息|xī|breath, rest|自nose 心heart|From the nose to the heart: one calm breath.
 班|bān|class, shift|王jade 刂knife 王jade|A knife divides the jade into two groups: classes, shifts.
@@ -125,7 +125,7 @@
 面|miàn|noodles, face|一line 目eye|A face with an eye in the middle, over a bowl of noodles.
 包|bāo|bag, to wrap|勹wrap 巳baby|Something wrapped up safely: a bag, a bun.
 条|tiáo|measure word for long things|夂foot 木tree|A long strip of a branch.
-饺|jiǎo|dumpling|饣food 交cross|Food with crossed, pinched edges: a dumpling.
+饺|jiǎo|dumpling|饣food 交cross|Food, with 交 jiāo for the sound. The edges cross over too: a dumpling.
 鸡|jī|chicken|又hand 鸟bird|The bird your hand can catch: a chicken.
 蛋|dàn|egg|疋foot 虫creature|A small creature comes out at the bottom: an egg.
 菜|cài|vegetable, dish|艹grass 采pick|Plants you pick: vegetables.
@@ -146,7 +146,7 @@
 贵|guì|expensive|中middle 一line 贝shell|Shells were money, and here is a whole basket: expensive.
 便|pián|cheap (in 便宜)|亻person 更change|The person changes the price for you: cheap.
 宜|yí|suitable|宀roof 且stack|Everything stacked neatly under a roof: suitable.
-东|dōng|east|七stroke 小small|The sun rising behind a tree: east.
+东|dōng|east|七stroke 小small|Seven, then small, stacked up: picture the first light in the east.
 西|xī|west|兀legs 囗nest|A bird back on its nest at sunset: west.
 商|shāng|business|亠lid 丷marks 冏window|A shop front with a roof and a window: business.
 店|diàn|shop|广shelter 占occupy|A shelter somebody has taken: a shop.
@@ -201,7 +201,7 @@
 坐|zuò|to sit|人person 人person 土earth|Two people sitting on the ground.
 找|zhǎo|to look for|扌hand 戈spear|A hand feeling around for the spear: searching.
 怎|zěn|how|乍suddenly 心heart|Something sudden hits your heart: how?!
-房|fáng|house, room|户door 方square|A door and a square: a room.
+房|fáng|house, room|户door 方square|A door, with 方 fāng for the sound: a room.
 住|zhù|to live, to stay|亻person 主master|Where a person is the master: they live there.
 给|gěi|to give|纟silk 合join|Silk tied up and handed over: giving.
 新|xīn|new|亲close 斤axe|A freshly cut piece of wood: new.
@@ -211,7 +211,7 @@
 听|tīng|to listen|口mouth 斤axe|Stop the mouth with an axe, then listen.
 看|kàn|to look|手hand 目eye|A hand shading the eye: looking.
 打|dǎ|to hit, to do|扌hand 丁nail|A hand hitting a nail.
-电|diàn|electricity|日field 乚tail|A kite with a tail in the storm: electricity.
+电|diàn|electricity|日box 乚tail|A box with a cable hanging out: electricity.
 手|shǒu|hand|手hand|A palm with fingers.
 脑|nǎo|brain|月body 㐫skull|A part of the body inside a skull: the brain.
 视|shì|to look at|礻spirit 见see|Seeing like a spirit: vision.
@@ -228,7 +228,7 @@
 雨|yǔ|rain|一sky 冂cloud 丶drops|Drops falling from a cloud.
 雪|xuě|snow|雨rain 彐hand|Rain you can hold in your hand: snow.
 病|bìng|ill|疒illness 丙sound|Illness, with 丙 bǐng for the sound.
-样|yàng|appearance, kind|木wood 羊sheep|A wooden sheep: it looks just like one.
+样|yàng|appearance, kind|木wood 羊sheep|Wood, with 羊 yáng for the sound: what kind, what it looks like.
 得|dé|to get; (de) how well|彳step 旦dawn 寸hand|Step out at dawn and put your hand on it: you get it.
 非|fēi|not|非wings|Two wings facing away from each other: not so.
 常|cháng|often|尚still 巾cloth|Still the same cloth: you wear it often.
@@ -256,10 +256,10 @@
 比|bǐ|to compare|匕spoon 匕spoon|Two people side by side: who's taller?
 长|cháng|long|长hair|Long hair flowing.
 最|zuì|most|日sun 取take|Taking even the sun: the most.
-花|huā|flower|艹grass 化change|Grass that changes: a flower.
+花|huā|flower|艹grass 化change|Grass, with 化 huà for the sound: a flower.
 咖|kā|coffee (in 咖啡)|口mouth 加add|A sound word: 加 jiā, said kā. For the mouth.
 啡|fēi|coffee (in 咖啡)|口mouth 非not|A sound word: 非 fēi. For the mouth.
-馆|guǎn|restaurant, hall|饣food 官official|Where officials went to eat: a hall.
+馆|guǎn|restaurant, hall|饣food 官official|Food, with 官 guān for the sound: a hall.
 肉|ròu|meat|冂body 人ribs|Ribs inside a body: meat.
 鱼|yú|fish|⺈head 田scales 一tail|A head, scales and a tail.
 等|děng|to wait|⺮bamboo 寺temple|Waiting among the bamboo by the temple.
@@ -339,7 +339,7 @@
 思|sī|to think|田field 心heart|The heart ploughing its field: thinking.
 始|shǐ|to begin|女woman 台platform|A woman steps onto the platform: it begins.
 记|jì|to remember, to note|讠speech 己self|Words you keep to yourself: remember.
-忘|wàng|to forget|亡lose 心heart|Lost from the heart: forgotten.
+忘|wàng|to forget|亡lose 心heart|Lost from the heart: forgotten. 亡 wáng gives the sound too.
 次|cì|time (once, twice)|冫ice 欠yawn|Yawning again. How many times?
 着|zhe|-ing (ongoing)|羊sheep 目eye|An eye on the sheep, still watching.
 妻|qī|wife|十ten 彐hand 女woman|A hand putting up a woman's hair: a wife.

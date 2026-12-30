@@ -2,7 +2,6 @@
 import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
 import Page from '../layouts/Page.astro'
-import { themes } from '../themes'
 import { characters } from '../sample'
 import woman from '../../../design/art/catch.webp'
 import film from '../../../android/app/src/debug/res/drawable-nodpi/video.jpg'
@@ -17,20 +16,6 @@ import culture from '../../../course/src/data/culture.json'
 const art = import.meta.glob<{ default: ImageMetadata }>('../../../course/public/culture/*.webp', { eager: true })
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 const source = 'https://github.com/MooketsiMagwaza/tingdong'
-const parts = [
-  { id: 'top', theme: 'paper', name: 'Start' },
-  { id: 'learn', theme: 'green', name: 'The course' },
-  { id: 'lesson', theme: 'orange', name: 'Try a lesson' },
-  { id: 'write', theme: 'pink', name: 'Write a character' },
-  { id: 'culture', theme: 'paper', name: 'Culture' },
-  { id: 'captions', theme: 'black', name: 'Live captions' },
-  { id: 'more', theme: 'sage', name: 'What is inside' },
-  { id: 'install', theme: 'paper', name: 'Get it' },
-]
-const part = (id: string) => {
-  const { theme } = parts.find((p) => p.id === id)!
-  return { id, 'data-theme': theme, 'data-field': themes[theme].field }
-}
 const shows = [
   { picture: path, alt: 'Today’s plan in the course, with a ring that fills as the parts are done', name: 'A plan for each day', text: 'Reviews, a lesson, new characters, something for your ears, and a quiz. Then it says you are done.' },
   { picture: character, alt: 'A character with its parts and a story to remember it by', name: 'Characters that make sense', text: 'See what each one is built from, hang a story on it, and write it from memory.' },
@@ -40,6 +25,12 @@ const wall = ['liondance', 'hotpot', 'greatwall', 'opera', 'springfest', 'tea', 
   const x = culture.flatMap((g) => g.items).find((i) => i.k === k)!
   return { ...x, picture: art[`../../../course/public/culture/${k}.webp`].default }
 })
+const telling = [
+  { name: 'You meet a word', text: 'A lesson brings a few at a time, each with a picture, a voice and a line it belongs in.' },
+  { name: 'You write it', text: 'Its strokes, its parts, and a small story to hang it on. This one has an eye in the middle.' },
+  { name: 'Somebody says it', text: 'Later you watch a video, and there it is. Tingdong writes down what is said and marks the words you know.' },
+  { name: 'It stays', text: 'Save what you hear, and it comes back as a card with the line you heard it in. Just before you would forget it.' },
+]
 const steps = [
   { picture: step1, name: 'Hear', text: 'Android passes on the sound of the app you are watching.' },
   { picture: step2, name: 'Write down', text: 'A speech model on the phone turns it into Chinese as it is said.' },
@@ -56,14 +47,9 @@ const more = [
 ]
 ---
 <Page themed title="Tingdong: learn Chinese, then understand it when you hear it" description="A Chinese course for beginners, and live captions over the videos you watch. Free and open source.">
-  <canvas class="tide" id="tide" aria-hidden="true"></canvas>
-  <nav class="rail" aria-label="Parts of this page">
-    {parts.map((p) => <a href={'#' + p.id} aria-label={p.name} title={p.name} style={`--dot:${themes[p.theme].field}`}></a>)}
-  </nav>
-
-  <section class="hero" {...part('top')}>
+  <section class="hero" id="top">
     <div class="in">
-      <div class="words">
+      <div class="words" data-from="left">
         <h1>Learn Chinese. <em>Then catch it in real life.</em></h1>
         <p>A course that builds up words a little at a time, and captions that show you those same words when real people say them.</p>
         <div class="row">
@@ -73,7 +59,7 @@ const more = [
         <p class="small">Free and open source. No account.</p>
       </div>
       <div class="scene">
-        <div class="phone">
+        <div class="phone" data-from="below">
           <Image class="film" src={film} alt="A painted video of a noodle stall at night" widths={[360, 720]} sizes="330px" loading="eager" />
           <div class="box" id="box">
             <p class="line" aria-label="What is being said"></p>
@@ -82,17 +68,41 @@ const more = [
             <div class="tools"><button class="hear">Hear it</button><button class="pause">Pause</button></div>
           </div>
         </div>
-        <Image class="woman" src={woman} alt="" widths={[420, 840]} sizes="(max-width: 900px) 50vw, 420px" loading="eager" />
+        <Image class="woman" data-from="right" src={woman} alt="" widths={[420, 840]} sizes="(max-width: 900px) 50vw, 420px" loading="eager" />
       </div>
     </div>
   </section>
 
-  <section {...part('learn')}>
+  <section id="word" class="journey" aria-labelledby="one">
+    <div class="in">
+      <h2 id="one">One word, all the way</h2>
+      <div class="walk">
+        <ol class="telling">{telling.map((t, i) => <li class:list={{ now: !i }}><h3>{t.name}</h3><p>{t.text}</p></li>)}</ol>
+        <div class="stage" data-at="0" aria-hidden="true">
+          <div class="video"><Image src={film} alt="" widths={[360, 720]} sizes="300px" /></div>
+          <div class="it">
+            <Image class="bowl" src={art['../../../course/public/culture/noodlepull.webp'].default} alt="" widths={[360, 640]} sizes="380px" />
+            <i class="grid"></i>
+            <span class="line2" lang="zh-CN"><span>老板，来一碗</span><span class="gap"></span><span>！</span></span>
+            <b lang="zh-CN">面</b>
+            <span class="py">miàn</span>
+            <span class="t t0">noodles</span>
+            <span class="t t1">A face with an eye in the middle, over a bowl of noodles.</span>
+            <span class="t t2">Boss, a bowl of noodles!</span>
+            <span class="t t3">老板，来一碗面！</span>
+            <svg class="tick" viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" pathLength="1"></circle><path d="m15 25 6 6 12-14" pathLength="1"></path></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
     <div class="in">
       <div class="two"><h2>First, a course</h2><p>For somebody starting from nothing. It teaches you to read, write, hear and say the first 491 words, and brings each one back just before you would forget it.</p></div>
       <ul class="shows">
-        {shows.map((s) => (
-          <li>
+        {shows.map((s, i) => (
+          <li data-from={['left', 'below', 'right'][i]}>
             <div class="crop"><Image src={s.picture} alt={s.alt} widths={[360, 720]} sizes="(max-width: 760px) 80vw, 380px" /></div>
             <h3>{s.name}</h3>
             <p>{s.text}</p>
@@ -102,8 +112,8 @@ const more = [
     </div>
   </section>
 
-  <section {...part('lesson')}>
-    <div class="in two middle">
+  <section id="lesson">
+    <div class="in two middle sheet-of orange" data-from="right">
       <div>
         <h2>Try a lesson</h2>
         <p>Five questions, no Chinese needed. Turn your sound on. If you miss one it comes back, because that is how the course works too.</p>
@@ -130,8 +140,8 @@ const more = [
     </div>
   </section>
 
-  <section {...part('write')}>
-    <div class="in two middle" id="strokes">
+  <section id="write">
+    <div class="in two middle sheet-of pink" id="strokes" data-from="left">
       <div class="card paper"><div class="sheet"></div></div>
       <div>
         <h2>Write one yourself</h2>
@@ -148,37 +158,43 @@ const more = [
     </div>
   </section>
 
-  <section {...part('culture')}>
+  <section id="culture">
     <div class="in">
       <div class="two"><h2>More than words</h2><p>A language is also what people eat, celebrate and hang on the door. The course has {culture.flatMap((g) => g.items).length} paintings, from hotpot to the Monkey King, each with its word and a short story.</p></div>
-      <ul class="wall">
-        {wall.map((x) => (
-          <li><Image src={x.picture} alt="" widths={[300, 600]} sizes="(max-width: 760px) 45vw, 290px" /><h3><span lang="zh-CN">{x.zh}</span> <i>{x.p}</i></h3><p>{x.en}</p></li>
-        ))}
-      </ul>
+    </div>
+      {[wall.slice(0, 8), wall.slice(8)].map((row) => (
+        <div class="rowof">
+          <ul>
+            {row.map((x) => (
+              <li><Image src={x.picture} alt="" height={560} densities={[1]} /><h3><span lang="zh-CN">{x.zh}</span> <i>{x.p}</i></h3><p>{x.en}</p></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    <div>
     </div>
   </section>
 
-  <section {...part('captions')}>
-    <div class="in">
+  <section id="captions">
+    <div class="in sheet-of black" data-from="right">
       <div class="two"><h2>Then, the real thing</h2><p>A small box floats over any video app. It writes down what people say while they say it, and explains any word you tap. Words from the course are marked, so you can see how much you already know.</p></div>
       <ol class="steps">
-        {steps.map((s) => <li><div class="disc"><Image src={s.picture} alt="" widths={[260, 520]} sizes="260px" /></div><h3>{s.name}</h3><p>{s.text}</p></li>)}
+        {steps.map((s) => <li data-from="below"><div class="disc"><Image src={s.picture} alt="" widths={[260, 520]} sizes="260px" /></div><h3>{s.name}</h3><p>{s.text}</p></li>)}
       </ol>
       <p class="after">All four happen on the phone. <a href={base + 'docs/captions/'}>How to use the captions</a></p>
     </div>
   </section>
 
-  <section {...part('more')}>
+  <section id="more">
     <div class="in">
       <h2>What is inside</h2>
       <ul class="tiles">
-        {more.map((m) => <li><a href={`${base}docs/${m.to.includes('#') ? m.to : m.to + '/'}`}><b lang={/[一-龥]/.test(m.big) ? 'zh-CN' : 'zh-Latn'}>{m.big}</b><h3>{m.name}</h3><p>{m.text}</p></a></li>)}
+        {more.map((m, i) => <li data-from={i % 3 ? (i % 3 > 1 ? 'right' : 'below') : 'left'}><a href={`${base}docs/${m.to.includes('#') ? m.to : m.to + '/'}`}><b lang={/[一-龥]/.test(m.big) ? 'zh-CN' : 'zh-Latn'}>{m.big}</b><h3>{m.name}</h3><p>{m.text}</p></a></li>)}
       </ul>
     </div>
   </section>
 
-  <section {...part('install')}>
+  <section id="install">
     <div class="in">
       <h2>An early alpha</h2>
       <dl>
@@ -194,9 +210,10 @@ const more = [
 <script>
   import { captions } from '../scripts/captions'
   import { lesson } from '../scripts/lesson'
-  import { tide } from '../scripts/tide'
+  import { arrive, journey } from '../scripts/arrive'
   const el = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
-  tide(el<HTMLCanvasElement>('#tide'), [...document.querySelectorAll<HTMLElement>('section[data-theme]')])
+  arrive(el('main'))
+  journey(el('#word'))
   captions(el('#box'))
   lesson(el('#try'))
   const paper = el('#strokes'),
@@ -213,15 +230,87 @@ const more = [
 </script>
 
 <style>
-  .tide { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
-  .rail { position: fixed; right: 6px; top: 50%; z-index: 5; display: grid; translate: 0 -50%; }
-  .rail a { display: grid; place-items: center; width: 28px; height: 32px; }
-  .rail a::before { content: ''; width: 11px; height: 11px; border-radius: 3px 5px 3px 6px; background: var(--dot); box-shadow: 0 0 0 2px var(--fink); transition: scale 0.3s, rotate 0.3s; }
-  .rail a[aria-current]::before { scale: 1.6; rotate: 12deg; }
-  section { background: var(--field); color: var(--fink); }
-  :global(.live) section { background: none; }
+  section { overflow-x: clip; }
   .in { max-width: 1400px; margin-inline: auto; padding: clamp(90px, 13vh, 150px) var(--side); }
-  section:not(.hero) .in { display: grid; align-content: center; min-height: min(100svh, 920px); }
+  #culture .in { padding-bottom: 0; }
+
+  /* A sheet of coloured paper that slides in over the page. */
+  .sheet-of { --field: #f05a1a; --fink: #1b1918; margin-block: 20px; padding: clamp(40px, 7vw, 100px) clamp(18px, 6vw, 90px); background: var(--field); color: var(--fink); border-radius: 14px 44px 20px 52px; }
+  .sheet-of.pink { --field: #f2a9bc; border-radius: 48px 16px 56px 22px; }
+  .sheet-of.black { --field: #1b1918; --fink: #f5eee2; }
+  .sheet-of p { color: inherit; }
+  @media (min-width: 1441px) { .sheet-of { width: 1400px; } }
+  @media (max-width: 1440px) { .sheet-of { margin-inline: var(--side); } }
+
+  :global(.live) [data-from] { opacity: 0; transition: opacity 0.6s, translate 1s cubic-bezier(0.16, 1, 0.3, 1), rotate 1s cubic-bezier(0.16, 1, 0.3, 1); }
+  :global(.live) [data-from='left'] { translate: -90px 0; rotate: -2deg; }
+  :global(.live) [data-from='right'] { translate: 90px 0; rotate: 2deg; }
+  :global(.live) [data-from='below'] { translate: 0 80px; }
+  :global(.live) [data-from].here { opacity: 1; translate: 0; rotate: none; }
+  .shows [data-from]:nth-child(2), .steps [data-from]:nth-child(2) { transition-delay: 0.08s; }
+  .shows [data-from]:nth-child(3), .steps [data-from]:nth-child(3) { transition-delay: 0.16s; }
+  .steps [data-from]:nth-child(4) { transition-delay: 0.24s; }
+
+  /* One word, all the way. The card is always the same one: only its place, its size and what is on it change. */
+  .walk { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); }
+  .telling { margin: 0; padding: 0 0 12vh; list-style: none; counter-reset: n; }
+  .telling li { display: grid; align-content: center; min-height: 74vh; transition: opacity 0.4s; counter-increment: n; }
+  .telling li::before { content: counter(n); margin-bottom: 10px; font: 40px/1 Hand, cursive; color: #c9440c; }
+  .telling h3 { font-size: clamp(28px, 3.2vw, 44px); }
+  .telling p { margin-top: 12px; font-size: 19px; max-width: 36ch; }
+  :global(.live) .telling li:not(.now) { opacity: 0.55; }
+  .stage { position: sticky; top: calc(50vh - 290px); height: 660px; container-type: size; overflow: clip; border-radius: 60px 20px 70px 26px; background: #ebe1d0; --go: 0.85s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .video { position: absolute; left: calc(50cqw - 150px); top: 20px; width: 300px; height: 620px; padding: 8px; border-radius: 44px; background: #1b1918; opacity: 0; translate: 70cqw 0; rotate: 8deg; transition: translate var(--go), rotate var(--go), opacity 0.4s; }
+  .video :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 37px; }
+  .it { position: absolute; overflow: hidden; left: calc(50cqw - var(--w) / 2); top: var(--y); width: var(--w); height: var(--h); border-radius: var(--r); background: var(--bg); color: var(--fg); rotate: var(--tilt); box-shadow: 0 18px 50px #1b191822; transition: left var(--go), top var(--go), width var(--go), height var(--go), border-radius var(--go), background 0.5s, color 0.5s, rotate var(--go); }
+  .it > * { position: absolute; }
+  .it b { left: 0; top: 0; font: 700 100px/1 'Song', serif; transform-origin: 0 0; transform: translate(var(--bx), var(--by)) scale(var(--bs)); color: var(--bc); transition: transform var(--go), color 0.5s; }
+  .it .py { left: 0; top: 0; font: 34px/1 Hand, cursive; color: var(--pc); transform-origin: 0 0; transform: translate(var(--px), var(--py)) scale(var(--ps)); transition: transform var(--go), color 0.5s; }
+  .it .bowl { left: 0; top: 0; width: 100%; height: 320px; object-fit: cover; object-position: 50% 62%; transition: opacity 0.4s, translate var(--go); }
+  .grid { inset: 24px 24px auto; aspect-ratio: 1; opacity: 0; border: 2px solid #e5b8a3; background: linear-gradient(#e5b8a3, #e5b8a3) center / 1px 100% no-repeat, linear-gradient(#e5b8a3, #e5b8a3) center / 100% 1px no-repeat; transition: opacity 0.4s; }
+  .t { left: 26px; right: 26px; bottom: 26px; font-size: 19px; line-height: 1.4; opacity: 0; translate: 0 14px; transition: opacity 0.3s, translate 0.5s; }
+  .line2 { left: 16px; top: 46px; display: flex; align-items: center; font: 25px/1.3 'Song', serif; white-space: nowrap; opacity: 0; transition: opacity 0.3s; }
+  .gap { width: 32px; }
+  .tick { right: 24px; top: 24px; width: 64px; fill: none; stroke: #1c7a49; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+  .tick * { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  [data-at='0'] .it { --w: 340px; --h: 500px; --y: 60px; --r: 12px 34px 16px 40px; --bg: #fffaf2; --fg: #1b1918; --tilt: -2deg; --bx: 26px; --by: 342px; --bs: 0.8; --bc: #1b1918; --px: 122px; --py: 358px; --ps: 1; --pc: #c9440c; }
+  [data-at='0'] .t0 { left: 122px; bottom: auto; top: 396px; }
+  [data-at='1'] .it { --w: 400px; --h: 520px; --y: 50px; --r: 40px 14px 44px 18px; --bg: #fffaf2; --fg: #1b1918; --tilt: 1.5deg; --bx: 62px; --by: 58px; --bs: 2.76; --bc: #f05a1a; --px: 26px; --py: 396px; --ps: 1; --pc: #c9440c; }
+  [data-at='1'] .grid { opacity: 1; }
+  [data-at='2'] .it { --w: 264px; --h: 128px; --y: 450px; --r: 10px 18px 12px 20px; --bg: #1b1918; --fg: #f5eee2; --tilt: 0deg; --bx: 170px; --by: 48px; --bs: 0.27; --bc: #f7c0a0; --px: 164px; --py: 24px; --ps: 0.56; --pc: #f7c0a0; }
+  [data-at='2'] .video { opacity: 1; translate: 0; rotate: none; }
+  [data-at='2'] .line2 { opacity: 1; transition-delay: 0.35s; }
+  [data-at='2'] .t2 { left: 18px; bottom: 16px; font-size: 16px; }
+  [data-at='3'] .it { --w: 350px; --h: 400px; --y: 110px; --r: 14px 38px 18px 44px; --bg: #f2a9bc; --fg: #1b1918; --tilt: -3deg; --bx: 28px; --by: 40px; --bs: 1.5; --bc: #1b1918; --px: 32px; --py: 212px; --ps: 1.2; --pc: #1b1918; }
+  [data-at='3'] .video { opacity: 0; translate: -70cqw 0; rotate: -8deg; }
+  [data-at='3'] .t3 { font: 26px/1.4 'Song', serif; }
+  [data-at='3'] .tick { opacity: 1; }
+  [data-at='3'] .tick * { stroke-dashoffset: 0; transition: stroke-dashoffset 0.6s 0.5s; }
+  [data-at='3'] .tick path { transition-delay: 0.95s; transition-duration: 0.3s; }
+  [data-at='0'] .t0, [data-at='1'] .t1, [data-at='2'] .t2, [data-at='3'] .t3 { opacity: 1; translate: 0; transition-delay: 0.35s; }
+  .stage:not([data-at='0']) .bowl { opacity: 0; translate: 0 -60px; }
+  @media (prefers-reduced-motion: reduce) { .stage, .stage * { transition: none !important; } }
+
+  /* Two rows of paintings pass each other as you scroll. Where a browser cannot do that, each row can be swiped. */
+  .rowof { overflow-x: auto; scrollbar-width: none; padding: 8px var(--side); }
+  .rowof ul { display: flex; gap: 20px; width: max-content; margin: 0; padding: 0 0 14px; list-style: none; }
+  .rowof :global(img) { width: auto; height: clamp(190px, 27vw, 300px); border-radius: 6px 13px 8px 15px; }
+  .rowof li { width: min-content; }
+  .rowof h3 { margin: 10px 0 0; font: 400 19px/1.3 'Song', serif; white-space: nowrap; }
+  .rowof h3 span { font-weight: 700; }
+  .rowof h3 i { font: 400 16px 'Instrument Sans Variable', sans-serif; }
+  .rowof p { font-size: 15px; white-space: nowrap; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .rowof { overflow: clip; view-timeline: --pass block; }
+      .rowof ul { animation: pass 1ms linear both; }
+      /* Apart from the rule above, or the minifier folds the two into one that no browser reads. */
+      .rowof > ul { animation-timeline: --pass; }
+      .rowof + .rowof ul { animation-direction: reverse; }
+    }
+  }
+  @keyframes pass { from { translate: 6vw 0; } to { translate: calc(-100% + 94vw) 0; } }
+
   .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px clamp(24px, 4vw, 64px); align-items: center; min-height: min(calc(100svh - 84px), 940px); padding-block: 6px 50px; }
   h1 { font-size: clamp(42px, 5.3vw, 84px); }
   h1 em { display: block; margin-top: 0.12em; font: 400 0.66em/1.08 Hand, cursive; letter-spacing: 0; color: var(--mark); }
@@ -304,7 +393,7 @@ const more = [
   .pick [aria-pressed='true'] { background: var(--fink); color: var(--field); rotate: -2deg; }
 
   .steps { grid-template-columns: repeat(4, 1fr); gap: 34px clamp(14px, 2.4vw, 32px); }
-  .disc { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 18px; padding: 9%; border-radius: 14px 34px 18px 40px; background: #f5eee2; }
+  .disc { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 1; margin-bottom: 18px; padding: 9%; border-radius: 14px 34px 18px 40px; background: #f5eee2; }
   .disc :global(img) { width: 100%; height: 100%; object-fit: contain; }
   .after { margin-top: 36px; max-width: none; }
 
@@ -320,12 +409,18 @@ const more = [
   dt { font: 400 24px/1.3 DMSerif, serif; }
   dd { margin: 0; max-width: 62ch; }
 
-  @media (max-width: 1100px) { .rail { display: none; } }
   @media (max-width: 900px) {
     .hero .in, .two { grid-template-columns: minmax(0, 1fr); }
     .hero .in { gap: 30px; align-content: start; }
     .tiles, .steps { grid-template-columns: 1fr 1fr; }
-    section:not(.hero) .in { min-height: min(92svh, 820px); }
+    .walk { display: flex; flex-direction: column-reverse; gap: 0; }
+    .stage { top: 62px; z-index: 1; height: 54svh; border-radius: 34px 14px 40px 16px; box-shadow: 0 0 0 20px var(--ground); }
+    .it, .video { zoom: var(--z); --z: 0.62; }
+    .it { left: calc(50cqw / var(--z) - var(--w) / 2); margin-top: -20px; }
+    .video { left: calc(50cqw / var(--z) - 150px); margin-top: -20px; }
+    .telling { width: 100%; padding: 0 0 6vh; }
+    .telling li { min-height: 46svh; align-content: start; padding-top: 34px; }
+    .telling p { font-size: 17px; }
     .scene { max-width: 620px; }
   }
   @media (max-width: 760px) {

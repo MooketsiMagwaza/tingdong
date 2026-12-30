@@ -31,7 +31,6 @@
 3|多少 人 ？|How many people?|10267391|DaoSeng|24515|mccarras
 3|我 是 第 一 。|I'm first.|8686688|crescat|2202863|CK
 3|你 是 第 一 。|You're the first.|9473401|BobbyLee|2218427|CK
-3|她 是 四 十 岁 。|She is forty years old.|8928640|iiujik|4566557|maydoo
 3|一 ， 二 ， 三 ， 四 ， 五 。|One, two, three, four, five.|12993361|XZJqz|12993387|XZJqz
 4|她们 是 孩子 。|They're children.|3579729|CLARET|2242972|CK
 4|我们 爱 爸爸 。|We love Dad.|8889572|iiujik|8321664|Amastan
@@ -64,7 +63,6 @@
 5|今天 是 星期日 。|Today is Sunday.|1178260|treskro3|63119|sacredceltic
 5|明天 是 星期天 。|It is Sunday tomorrow.|409409|GlossaMatik|323310|CK
 5|现在 一 点 半 。|It's now half past one.|14111617|jan_OkulaJu|10713655|sundown
-5|请问 ， 现在 什么 时候 ？|Excuse me, what time is it?|382996|sysko|385392|Mouseneb
 5|明天 是 星期 六 吗 ？|Will it be Saturday tomorrow?|1157156|Vortarulo|852079|marloncori
 5|今年 是 哪 一 年 ？|What year is it?|760902|ednorog|682508|Source_VOA
 5|我 是 去年 认识 他 的 。|I got acquainted with him last year.|788579|bfsutian|256889|CK
@@ -84,7 +82,6 @@
 6|我们 没 时间 。|We have no time.|335818|fucongcong|31348|sysko
 6|你 九 点 上班 。|You start working at nine.|5575448|grindeldore|5575451|grindeldore
 6|他 休息 两 天 。|He rests for two days.|3378276|GlossaMatik|3378277|\N
-6|你 什么 时候 上班 ？|When did you go to work?|5863315|verdastelo9604|2402194|CK
 6|你 几 点 下班 ？|When are you getting off work?|2302302|sysko|2304090|CM
 6|我 现在 没 时间 。|I don't have any time right now.|1138990|sysko|7805693|sharris123
 6|我 晚上 睡觉 很 早 。|I go to bed early at night.|1877244|street|324011|CN
@@ -122,7 +119,7 @@
 8|现在 太 晚 了 。|It's too late now.|3539203|GlossaMatik|65909|CK
 8|她 喝 了 牛奶 。|She drank milk.|9543848|iiujik|2876760|Amastan
 8|他们 买 了 吗 ？|Did they buy it?|9433044|BobbyLee|3150406|CK
-8|她 十 分 漂亮 。|She is very pretty.|795904|Zifre|311741|CK
+8|她 十分 漂亮 。|She is very pretty.|795904|Zifre|311741|CK
 8|她 朋友 很 少 。|She has few friends.|3478455|schlagermanx|451212|CK
 8|你 认识 钱 先生 吗 ？|Do you know Mr Qian?|10966854|xjjAstrus|11092298|risewithelsa
 8|孩子 们 ， 起床 了 ！|Children, wake up!|7056732|ydcok|6018945|zumley
@@ -146,7 +143,6 @@
 9|男 孩子 在 那里 。|The boy is over there.|1264904|yifen238|45404|CK
 9|那里 人 好 多 。|There were so many people.|9969262|GlossaMatik|41136|Swift
 9|那边 有 人 吗 ？|Is anybody in there?|5091361|mirrorvan|2092546|CK
-9|我 在 星期日 不 工作 。|Sunday is not a workday for me.|798389|Martha|281841|Eldad
 9|你 明天 下午 在 哪里 ？|Where will you be tomorrow afternoon?|10966841|xjjAstrus|6534868|kayano
 9|你 家 里 谁 做饭 ？|Who does the cooking in your home?|5613716|verdastelo9604|3737852|CK
 9|我 明天 不 在 这儿 。|I won't be here tomorrow.|1415796|sadhen|1412469|CK
@@ -155,8 +151,8 @@
 9|他 在 哪 家 公司 工作 ？|What company does he work in?|336041|fucongcong|8246494|francaisr0wlet
 9|我 有 几 个 朋友 在 国 外 。|I have some friends abroad.|1324011|vicch|7785098|sharris123
 9|他 有 一 个 鸡蛋 ， 他 在 吃 鸡蛋 。|He has an egg and is eating it.|1192409|sadhen|434896|lukaszpp
-10|我 有些 钱 。|I have a certain amount of money on me.|5663459|verdastelo9604|3822672|CK
-10|她 有点儿 面包 。|She has a little bread.|787242|fucongcong|456691|lukaszpp
+10|我 有 些 钱 。|I have a certain amount of money on me.|5663459|verdastelo9604|3822672|CK
+10|她 有 点儿 面包 。|She has a little bread.|787242|fucongcong|456691|lukaszpp
 10|它 没 吃 。|It did not eat.|5580920|grindeldore|9408740|BobbyLee
 10|狗 在 叫 。|The dog is barking.|2482139|alvations|1662194|Amastan
 10|她们 吃 这些 东西 。|They eat these things.|1275246|GlossaMatik|1275242|\N
@@ -204,7 +200,6 @@
 12|我们 没 来 。|We didn't come.|14023301|jan_OkulaJu|3178859|Ussis
 12|水 开 了 。|The water is boiling.|13949068|jan_OkulaJu|8584728|CK
 12|出租车 到 了 。|The taxi has arrived.|346457|fucongcong|40974|CK
-12|哪儿 有 出租车 ？|Where is the taxi?|4563169|ecl1|2312236|Adelpa
 12|火车 来 了 ！|The train is coming!|1441855|Vortarulo|4876334|3040403
 12|他 去 了 商店 。|He went to the store.|785849|fucongcong|485111|Scott
 12|我 想 去 商店 。|I want to go to the store.|2967170|mikulthegreat|2967167|mikulthegreat
@@ -244,14 +239,12 @@
 13|我 家 没有 电脑 。|I don't have a computer at home.|710294|fucongcong|708138|Nevado
 13|我 想 给 家人 打电话 。|I'd like to call my family.|9963202|GlossaMatik|24087|CK
 13|你 和 谁 说话 呢 ？|Who did you talk to?|7771910|jiangche|1042635|GPHemsley
-13|我 早上 不 喂 狗 。|I don't feed my dog in the morning.|2050950|fercheung|898528|CK
 13|问 一 下 不要 钱 。|Nothing is lost for asking.|805106|fucongcong|320087|\N
 13|她 不 会 读书 写 字 。|She can't write or read.|1454431|sadhen|1442138|CK
 13|你 看 来 不 大 高兴 。|You don't look so happy.|5574365|verdastelo9604|2044558|CK
 13|我们 看见 孩子 上 了 车 。|We saw the child get on the bus.|334266|fucongcong|248105|CN
 13|明天 我 要 买 手机 了 。|I'm going to buy a cell phone tomorrow.|8914905|crescat|684698|notrwanda
 13|你 的 电脑 有 什么 问题 ？|What's the problem with your computer?|5842674|verdastelo9604|2663022|CK
-13|请 每天 喂 一 下 狗 。|Please feed the dog every day.|333849|fucongcong|48285|CK
 13|我们 问 他 叫 什么 名字 。|We asked him what he was called.|760817|ednorog|760537|CM
 13|我 今天 能 早 点 下班 吗 ？|Would it be OK if I left work early today?|13938564|jan_OkulaJu|6972077|CK
 13|她 坐 在 椅子 上 看 电视 。|She was sitting in a chair, watching TV.|11254299|asuliu|1396774|glenarcher
@@ -320,7 +313,6 @@
 16|你 的 手表 在 哪儿 ？|Where's your watch?|1216071|Takuya|1230587|alec
 16|钱 包 在 包 里 。|The wallet is in the bag.|3377883|GlossaMatik|3377884|_undertoad
 16|这 男 人 很 高 。|The man is tall.|9961508|GlossaMatik|2983752|ToxicFriu
-16|哪 只 狗 是 黑色 的 ？|Which dog is black?|11515785|megamanenm|5316882|Adelpa
 16|我 想 买 几 条 裤子 。|I want to buy a few pairs of trousers.|1216069|Takuya|1230589|alec
 16|你 最 喜欢 的 颜色 是 什么 ？|What's your favorite color?|7771880|jiangche|906731|CK
 16|你 的 手表 比 我 的 贵 。|Your watch is more expensive than mine.|481172|fucongcong|17106|papabear
@@ -328,7 +320,6 @@
 16|都 四 月 了 天气 怎么 还是 这么 冷 ？|It's April already; why is it still so cold?|9987038|GlossaMatik|10372215|DaoSeng
 16|你 喜欢 哪 一 块 ？ 这 块 还是 那 块 ？|Which one do you prefer, this one or that one?|400199|sysko|400201|sysko
 17|一会儿 见 ！|See you soon!|337874|fucongcong|32672|CK
-17|可以 啊 。|Could be, could be.|1670048|fengli|1915784|donkirkby
 17|他们 爱 咖啡 。|They love coffee.|3478483|schlagermanx|916297|CM
 17|奶茶 在 哪里 ？|Where is the milk tea?|482367|adjusting|32223|Swift
 17|肉 还是 鱼 ？|Meat or fish?|1358670|sadhen|4097549|hickeety
@@ -426,11 +417,11 @@
 20|飞 机场 在 那边 。|The airport is over there.|638558|U2FS|403055|Ramses
 20|他 走 进 了 房间 。|He entered the room.|989138|hsuan07|303396|CK
 20|我 看见 她 进去 了 。|I saw her go inside.|13914730|jan_OkulaJu|3910607|CH
-20|孩子 们 早 上去 学校 。|The children go to school in the morning.|466158|fucongcong|462648|lukaszpp
+20|孩子 们 早上 去 学校 。|The children go to school in the morning.|466158|fucongcong|462648|lukaszpp
 20|我 吃 不 下去 了 。|I can't eat any more.|13678191|frpzzd|31231|CK
 20|不要 打开 你 的 书 。|Don't open your book.|731725|fucongcong|453893|saasmath
 20|她 从 车 里 出来 了 。|She got out of the car.|407251|fucongcong|314809|CK
-20|你 今天 晚 上去 电影院 吗 ？|Will you go to the cinema tonight?|11680815|n3|3155333|BE
+20|你 今天 晚上 去 电影院 吗 ？|Will you go to the cinema tonight?|11680815|n3|3155333|BE
 20|今天 天气 不错 ， 出去 走 走 吧 。|The weather is excellent today. Go for a walk.|9974965|GlossaMatik|10372251|DaoSeng
 20|今天 下雨 ， 我们 不 能 出去 玩 。|It's a rainy day, so we can't play outside.|10491174|BobbyLee|26677|CK
 20|我 出门 的 时候 ， 你 来 了 。|You arrived at the moment I left.|346741|fucongcong|2430|Zifre
@@ -491,7 +482,7 @@
 23|听 着 ！ 孩子 们 。|Children, listen!|1777928|sunnywqing|1192984|perry
 23|他 游泳 游 得 很 快 。|He is able to swim quickly.|1517740|gonnastop|453413|saasmath
 23|我 从 早 考 到 晚 。|I have exams from dawn till dusk.|767731|eastasiastudent|767732|eastasiastudent
-23|我 不 想 错 过 考试 。|I don't want to miss the exam.|503209|fucongcong|2395007|fenfang557
+23|我 不 想 错过 考试 。|I don't want to miss the exam.|503209|fucongcong|2395007|fenfang557
 23|你们 怎么 读 这 个 词 ？|How do you pronounce this word?|345739|fucongcong|57963|CK
 23|你 要 去 哪 个 高中 读书 ？|Which high school are you going to study in?|499648|peipei|6146453|rayshih715
 23|学 得 快 ， 忘 得 快 。|Soon learnt, soon forgotten.|7768304|jiangche|274066|sundown
@@ -515,7 +506,7 @@
 24|爷爷 买 给 我 的 ！|Grandpa bought it for me!|334262|fucongcong|73932|CK
 24|你 的 姓名 是 什么 ？|What's your full name?|827198|eastasiastudent|827200|CM
 24|自己 动 手 真 好 。|It's good to do it yourself.|332426|fucongcong|11535805|weihaiping
-24|昨天 是 谁 过 生日 ？|Whose birthday was it yesterday?|10649052|GlossaMatik|10626809|megamanenm
+24|昨天 是 谁 过生日 ？|Whose birthday was it yesterday?|10649052|GlossaMatik|10626809|megamanenm
 24|我 小时候 很 会 游泳 。|I swam very well when I was a child.|13931535|jan_OkulaJu|894703|pauldhunt
 24|他 开车 送 我们 回来 的 。|He took us back in his car.|796801|fucongcong|297415|CK
 24|我们 周 三 下午 没 课 。|We don't have class on Wednesday afternoons.|334927|fucongcong|575346|CM

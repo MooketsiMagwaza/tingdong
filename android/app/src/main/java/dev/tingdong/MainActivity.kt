@@ -17,6 +17,7 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
+import androidx.activity.result.contract.ActivityResultContracts.OpenDocument
 import androidx.activity.result.contract.ActivityResultContracts.RequestPermission
 import androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult
 import androidx.compose.foundation.background
@@ -51,7 +52,7 @@ class MainActivity : ComponentActivity() {
     /** The screen is always cream, also at night, so Android's own icons must always be dark. */
     private val paper = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
     override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(paper, paper); Live.load(this); Model.check(this)
-        if (Course.isIn(this)) { course = Course(this, { microphone.launch(RECORD_AUDIO) }) { onCourse = false }; onCourse = !wantsCaptions(intent) }
+        if (Course.isIn(this)) { course = Course(this, { microphone.launch(RECORD_AUDIO) }, { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { onCourse = false }; onCourse = !wantsCaptions(intent) }
         setContent {
             val c = course
             if (c != null && onCourse) { Lessons(c); BackHandler { c.back { moveTaskToBack(true) } } } else { Home(); Buttons(); if (c != null) BackHandler { toCourse() } }
@@ -59,6 +60,7 @@ class MainActivity : ComponentActivity() {
     }
     private var course: Course? = null; private var onCourse by mutableStateOf(false)
     private val microphone = registerForActivityResult(RequestPermission()) { yes -> check(); course?.microphone(yes) }
+    private val pick = registerForActivityResult(OpenDocument()) { course?.copied(it) }
     private fun toCourse() { onCourse = true; course?.look() }
     /** The notification of the captions leads back to the captions. */
     private fun wantsCaptions(i: Intent?) = i?.getBooleanExtra("captions", false) == true

@@ -4,42 +4,43 @@ import { cue, play, stop } from '../audio'
 import { units, type Sentence } from '../content'
 import { shuffle } from '../lesson'
 import { drills, phrases } from '../more'
-import { addXp, get, mark, set, useStore } from '../store'
-import { Art, Button, Icon, Meter, Ruby, Say, Seg, Shadow, Sub } from '../ui'
+import { addXp, get, mark, set, useStore, type Step } from '../store'
+import { Art, Button, Icon, Meter, Ruby, Say, Seg, Shadow, Sub, useLeave } from '../ui'
 import type { Go } from '../App'
 
 /** Something to say out loud: from a drill (words with pinyin) or a phrase (one string). */
 export type Say2 = { en: string; a: string; t?: string[]; p: string[] | string; h?: string }
 const Zh = ({ x }: { x: Say2 }) => (x.t ? <Ruby s={{ t: x.t, p: x.p as string[] }} /> : <div className="phrase"><small>{x.p as string}</small><b lang="zh-CN">{x.h}</b></div>)
 
+const SecsSeg = () => { const v = useStore((s) => s.secs); return <Seg label="Time to answer" value={v} options={[[6, '6 s'], [12, '12 s'], [0, 'No clock']]} onPick={(n) => set({ secs: n })} /> }
 export function Speak({ go, onBack }: { go: Go; onBack: () => void }) {
   const reached = useStore((s) => Math.max(1, ...Object.keys(s.done).map((k) => Number(k.slice(1).split('-')[0]))))
   return <Sub title="Speak" art="run" tone="orange" note="Read the English and say it in Chinese before the ring closes. Speed comes from saying whole sentences." onBack={onBack}>
-    {drills.map((d) => <button key={d.title} className="game" onClick={() => go({ t: 'speakrun', name: d.title, items: shuffle(d.lines), step: 'ears' })}><span><b>{d.title}</b><small>{d.lines.length} sentences, words up to unit {d.u}{d.u > reached + 2 ? ', ahead of you' : ''}</small></span><em className="hz" lang="zh-CN">{d.zh}</em></button>)}
-    <Button icon="again" onClick={() => go({ t: 'speakrun', name: 'Everything', items: shuffle(drills.filter((d) => d.u <= Math.max(10, reached + 1)).flatMap((d) => d.lines)).slice(0, 12), step: 'ears' })}>Twelve, all mixed</Button></Sub>
+    {drills.map((d) => <button key={d.title} className="game" onClick={() => go({ t: 'speakrun', name: d.title, items: shuffle(d.lines), step: 'speak' })}><span><b>{d.title}</b><small>{d.lines.length} sentences, words up to unit {d.u}{d.u > reached + 2 ? ', ahead of you' : ''}</small></span><em className="hz" lang="zh-CN">{d.zh}</em></button>)}
+    <div className="row"><span>Time to answer</span><SecsSeg /></div>
+    <Button icon="again" onClick={() => go({ t: 'speakrun', name: 'Everything', items: shuffle(drills.filter((d) => d.u <= Math.max(10, reached + 1)).flatMap((d) => d.lines)).slice(0, 12), step: 'speak' })}>Twelve, all mixed</Button></Sub>
 }
 export function Phrases({ go, onBack }: { go: Go; onBack: () => void }) {
   return <Sub title="Survival phrases" art="street" note="Learn these whole. You don’t need to know every word yet." onBack={onBack}>
     {phrases.map((g) => <section key={g.title} className="group"><h2>{g.title} <span className="hz" lang="zh-CN">{g.zh}</span></h2><p>{g.note}</p>
       <ul className="phrases">{g.items.map((x) => <li key={x.h}><button onClick={() => void play(x.a)}><b lang="zh-CN">{x.h}</b><span>{x.p}</span><em>{x.en}</em></button><Say small a={x.a} label={x.en} /></li>)}</ul>
-      <button className="pill" onClick={() => go({ t: 'speakrun', name: g.title, items: shuffle(g.items), step: 'ears' })}><Icon n="mic" size={18} /> Say them from memory</button></section>)}</Sub>
+      <button className="pill" onClick={() => go({ t: 'speakrun', name: g.title, items: shuffle(g.items), step: 'speak' })}><Icon n="mic" size={18} /> Say them from memory</button></section>)}</Sub>
 }
 
-const SECS = 6
-export function SpeakRun({ name, items, step, onExit }: { name: string; items: Say2[]; step?: 'ears' | 'cards' | 'lesson' | 'chars' | 'quiz'; onExit: () => void }) {
-  const [queue, setQueue] = useState(items), [i, setI] = useState(0), [open, setOpen] = useState(false), [good, setGood] = useState(0), [end, setEnd] = useState(false), x = queue[i]
+export function SpeakRun({ name, items, step, onExit }: { name: string; items: Say2[]; step?: Step; onExit: () => void }) {
+  const [queue, setQueue] = useState(items), [i, setI] = useState(0), [open, setOpen] = useState(false), [good, setGood] = useState(0), [end, setEnd] = useState(false), x = queue[i], secs = useStore((s) => s.secs), [leave, leaving] = useLeave(i > 1 && !end, onExit, 'What you’ve said so far isn’t kept.')
   useEffect(() => () => stop(), [])
-  useEffect(() => { if (open || end) return; const t = setTimeout(() => setOpen(true), SECS * 1000); return () => clearTimeout(t) }, [i, open, end])
+  useEffect(() => { if (open || end || !secs || leaving.props.open) return; const t = setTimeout(() => setOpen(true), secs * 1000); return () => clearTimeout(t) }, [i, open, end, secs, leaving.props.open])
   useEffect(() => { if (open && !end) void play(x.a) }, [open])
   const done = (ok: boolean) => {
     if (ok) setGood(good + 1); else if (queue.length < items.length * 2) setQueue([...queue, x])
     if (i + 1 >= queue.length && (ok || queue.length >= items.length * 2)) { cue('done'); addXp(8); if (step) mark(step); setEnd(true) } else { setI(i + 1); setOpen(false) }
   }
   if (end) return <div className="full end"><Art name="run" className="end-art" /><h1>{good} said out loud</h1><p className="scrawl">that’s how it gets quick</p><Button onClick={onExit}>Done</Button></div>
-  return <div className="full lesson"><header className="lesson-top"><button onClick={onExit} aria-label="Leave"><Icon n="close" size={26} /></button><Meter v={i / queue.length} label="Progress" /></header>
+  return <div className="full lesson"><header className="lesson-top"><button onClick={leave} aria-label="Leave"><Icon n="close" size={26} /></button><Meter v={i / queue.length} label="Progress" /></header>{leaving}
     <div className="stage-area" key={i}><p className="by">{name}</p><h2 className="ask">Say it in Chinese</h2><div className="prompt en">{x.en}</div>
-      <div className="mid speak">{!open ? <button className="timer" onClick={() => setOpen(true)} aria-label="Show the answer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" /><motion.circle cx="50" cy="50" r="44" transform="rotate(-90 50 50)" initial={{ pathLength: 1 }} animate={{ pathLength: 0 }} transition={{ duration: SECS, ease: 'linear' }} /></svg><Icon n="mic" size={44} /></button>
-        : <motion.div className="reveal" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}><Zh x={x} /><Say a={x.a} label="Hear it" /><Shadow a={x.a} /></motion.div>}</div>
+      <div className="mid speak">{!open ? <button className="timer" onClick={() => setOpen(true)} aria-label="Show the answer"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" />{secs > 0 && <motion.circle key={secs} cx="50" cy="50" r="44" transform="rotate(-90 50 50)" initial={{ pathLength: 1 }} animate={{ pathLength: 0 }} transition={{ duration: secs, ease: 'linear' }} />}</svg><Icon n="mic" size={44} /></button>
+        : <motion.div className="reveal" initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 20 }}><Zh x={x} /><Say a={x.a} label="Hear it" /></motion.div>}<Shadow key={i} a={x.a} /><p className="hint">Record while you speak, then hear the two side by side.</p></div>
       <div className="push" />{open ? <div className="pair two"><Button tone="paper" icon="close" onClick={() => done(false)}>Not yet</Button><Button icon="check" onClick={() => done(true)}>I said it</Button></div> : <Button icon={null} onClick={() => setOpen(true)}>Show me</Button>}</div></div>
 }
 

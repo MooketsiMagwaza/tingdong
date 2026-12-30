@@ -16,6 +16,7 @@
 
 ### Pictures
 
+- A new mark: an ear with a tick in it, which is also the sign of the third tone. The app, the course and the website wear the same one.
 - Every picture is painted in one style, the same as the course. The flat noodle stall is gone.
 
 ### Smaller
@@ -25,9 +26,11 @@
 ### Fixed
 
 - The navigation buttons on the main screen can be seen.
+- Mistakes in the course's own Chinese and its notes, found in a line by line check. Nine unsuitable sentences are gone.
 
 ### On the web
 
+- The home page follows one word through the app: met, written, heard in a video, and back as a card. Pictures and sheets slide in as you scroll.
 - [A website](https://mooketsimagwaza.github.io/tingdong/) with a short lesson to try, characters to write, and these documents with a search.
 - Three guides: learning with the course, using the captions, and what to do when something is wrong.
 
@@ -35,6 +38,14 @@
 
 The Android app opens on it now, with the captions one tap away. Its working name Manman is gone.
 
+- The day's plan puts reviews first, holds back new lessons when they pile up, and says how long it will take.
+- A two-minute check finds where to begin if you know some Chinese.
+- Sounds: what pinyin letters really say, in eight steps.
+- Seeing, hearing and producing a word are tracked apart, and a miss brings its card back the next day.
+- Pinyin fades from words you can read, and 不 and 一 are written the way they are said.
+- Pairs, a minute of matching against the clock.
+- The HSK 2 practice paper has the 2026 layout: 25 listening, 25 reading, 10 characters to write.
+- Back closes what is open, a lesson goes on where you left it, and a saved copy can be restored.
 - All 371 characters of HSK 1 and 2, with their parts, a memory hook, stroke order, and writing from memory.
 - Quizzes with eleven kinds of question that follow what you know, and a list of what you got wrong.
 - Tone training, speaking drills, hands-free listening, stories, survival phrases and a grammar guide.

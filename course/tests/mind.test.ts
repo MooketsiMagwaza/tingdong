@@ -28,7 +28,18 @@ test('someone who always answers gets harder questions, someone who misses gets 
     return d / n }
   // One run is a small sample of random questions, so compare the average of many.
   const mean = (ok: boolean) => { let t = 0; for (let i = 0; i < 12; i++) t += run(ok); return t / 12 }
-  assert.ok(mean(true) > mean(false) + 0.4)
+  const hi = mean(true), lo = mean(false); assert.ok(hi > lo + 0.4, `${hi} ${lo}`)
+})
+test('knowing a word by sight is not taken for being able to say it', () => {
+  const m = empty(); for (let i = 0; i < 6; i++) m.know['买'] = M.learn(m, '买', 'meaning', true, now)
+  assert.ok(M.chance(m, '买', 'meaning', now) > 0.85); assert.ok(M.chance(m, '买', 'type', now) < 0.3); assert.ok(M.recall(m, '买', now) < 0.6)
+})
+test('a long run of answers settles near the truth, a little on the careful side', () => {
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, sig = (x: number) => 1 / (1 + Math.exp(-x))
+  const guess = (s: import('../src/mind.ts').Skill) => { return (M.chance({ know: { 买: { v: -40, n: 1, ok: 0, run: 0, at: now } }, cards: {} }, '买', s, now)) }
+  for (const th of [0, 1, 2.5]) { let sum = 0
+    for (let w = 0; w < 120; w++) { const m = empty(); for (let i = 0; i < 30; i++) { const s = Q.MIXED[Math.floor(rnd() * Q.MIXED.length)], g = guess(s); m.know['买'] = M.learn(m, '买', s, rnd() < g + (1 - g) * sig(th - M.HARD[s]), now) } sum += M.recall(m, '买', now) }
+    const off = sum / 120 - sig(th - 0.2); assert.ok(off < 0.03 && off > -0.13, `${th}: ${off.toFixed(2)}`) }
 })
 test('a missed word comes back, but not straight away', () => {
   const past = [{ h: '买', ok: false, at: 0 }], pool = ['买', '卖', '书', '钱', '看', '听', '说', '写']

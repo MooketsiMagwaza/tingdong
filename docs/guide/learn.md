@@ -1,24 +1,34 @@
 # Learn with the course
 
-The course starts from nothing and covers HSK 1 and 2: 491 words, 371 characters. The Android app opens on it. It works without the internet, except for the headlines, the footage and the lesson videos.
+The course starts from nothing and covers HSK 1 and 2: 491 words, 371 characters, from the lists that took effect in 2026 (HSK 3.0). Older books and apps have about 300 words for the same two levels. The Android app opens on it. It works without the internet, except for the headlines, the footage and the lesson videos.
 
 ## A day
 
 The first page has a short plan. The parts are ticked off as you do them, in any order.
 
-1. **Cards that are due.** Words you met before, just before you would forget them.
-2. **A lesson.** A few new words, and questions on them.
-3. **Five characters.** Look, trace, then write.
-4. **Ears and voice.** Tones one day, whole sentences the next.
-5. **A quiz.** Ten questions, picked from what you are least sure of.
+1. **Cards that are due**, thirty at most. Words you met before, about when you would begin to forget them.
+2. **Lessons.** A few new words, a pattern, and questions on them.
+3. **Characters.** The ones that are due first, then five new ones.
+4. **Ears.** The sounds of pinyin to begin with, then tones.
+5. **Voice**, a **story** or a **quiz**, depending on the day.
 
-If you know some Chinese already, tap **Jump here** on a later unit. Ten right answers out of twelve open everything before it.
+At two lessons a day this takes 35 to 50 minutes once reviews have built up, and less in the first week. If more than sixty cards are waiting, new lessons pause until the pile is smaller.
+
+A lesson you leave halfway waits where you left it.
+
+If you know some Chinese already, choose **I know some** at the start. A few questions find your unit, and the words before it go into your cards, spread over two weeks. **Jump here** on a later unit does the same with a test of twelve.
+
+## Pinyin
+
+Pinyin uses our letters, but *q*, *x*, *zh* and *ü* are not our sounds. **Sounds**, under Practise, takes them a few at a time, each with a round of listening.
+
+In sentences 不 and 一 are written the way they are said: *bú shì*, *yí gè*. The pinyin above a word goes away once you have shown you can read it. Tap the sentence to see it again, or switch this off in the settings.
 
 ## Characters
 
 Nearly every character is made of smaller ones. 好, good, is 女 woman and 子 child. Learn the building blocks first and new characters stop looking random.
 
-For each one you see the parts, a small story to remember it by, and the strokes in order. Then the shape disappears and you write it. The stories are memory aids. They are often not the real history of the character.
+For each one you see the parts, a small story to remember it by, and the strokes in order. Then the shape disappears and you write it. The stories are memory aids. They are often not the real history of the character. Where one part hints at the sound, like 马 mǎ in 妈 mā, it says so.
 
 ## Flashcards
 
@@ -34,9 +44,13 @@ Words you save in the [captions](captions.md) join your cards on their own, with
 
 ## What it remembers
 
-The course keeps a chance of recall for every word: how likely it is that you still know it today. It is an estimate, not a mark.
+The course keeps a chance of recall for every word: how likely it is that you still know it today. Seeing a word, hearing it and producing it are counted apart. It is an estimate, not a mark, and it leans to the careful side.
 
-Quizzes go where the chance is low. When you do well the questions change from picking an answer to producing one. What you miss goes on a list with what you chose instead, and leaves it after two right answers.
+Quizzes go where the chance is low. When you do well the questions change from picking an answer to producing one. What you miss goes on a list with what you chose instead, and leaves it after two right answers of the same difficulty. Its card comes back the next day.
+
+**Pairs** is a minute of quick matching. It is for fun and for speed: only the misses count.
+
+Everything is on your device. Under **You**, *Save a copy of my progress* makes a file and *Bring back a saved copy* reads it on another phone or browser.
 
 ## Culture
 
@@ -44,6 +58,6 @@ Under **Practise** there is a wall of paintings: festivals, food, places, everyd
 
 ## Real Chinese
 
-The library has picture books, headlines, street footage and open textbooks, all free to share, and 554 sentences written by volunteers at [Tatoeba](https://tatoeba.org).
+The library has picture books, headlines, street footage and open textbooks, all free to share, and 545 sentences written by volunteers at [Tatoeba](https://tatoeba.org).
 
 When you know a few units, turn on [the captions](captions.md) and look for the words in peach. Those are the ones the course teaches.

@@ -1,14 +1,9 @@
 # HSK 2 | 60 | 60
 S|Listening 1|Listen, then decide what is true.
-L|男:我每天早上跑步。|What does he do every morning?|goes running;swims;plays football
 L|女:洗手间在右边。|Where is the toilet?|on the right;on the left;in front
 L|男:她在教室门口等你。|Where is she waiting?|at the classroom door;at the station;in the shop
 L|女:我不想吃肉，我想吃鱼。|What does she want?|fish;meat;noodles
-L|男:外面是阴天，可能要下雨。|How is the weather?|overcast;sunny;snowing
-L|女:我的手表坏了。|What is broken?|her watch;her phone;her computer
 L|男:这条红色的裤子太长了。|What's wrong with the trousers?|too long;too expensive;too small
-L|女:爷爷正在床上休息。|What is Grandpa doing?|resting in bed;walking;reading
-L|男:飞机票比火车票贵。|What costs more?|the plane ticket;the train ticket;they cost the same
 L|女:我头疼，想吃点儿药。|How does she feel?|her head hurts;her hand hurts;her eyes hurt
 S|Listening 2|Two speakers. Choose the right answer in Chinese.
 L|男:你喝咖啡还是绿茶？/女:绿茶吧。|女的想喝什么？|绿茶;咖啡;红茶
@@ -20,23 +15,18 @@ L|女:这是你画的吗？真漂亮！/男:不是，是我妹妹画的。|谁�
 L|男:机场离这儿远吗？/女:很远，打车要一个小时。|打车去机场要多长时间？|一个小时;半个小时;两个小时
 L|女:晚上一起去游泳吧？/男:不好意思，我晚上要准备考试。|男的晚上做什么？|准备考试;去游泳;去看电影
 L|男:你找到你的书包了吗？/女:找到了，在椅子后面。|书包在哪儿？|椅子后面;桌子上面;门口
-L|女:今天是你的生日？生日快乐！/男:谢谢，请吃水果。|今天是谁的生日？|男的;女的;他们的朋友
 S|Listening 3|Longer conversations.
 L|女:你好，请问你要什么？/男:我要十个饺子。/女:要喝的吗？/男:一杯奶茶。|他们可能在哪儿？|饭馆;药店;教室
 L|男:你在做什么？/女:我在网上买衣服。/男:什么颜色的？/女:白色的。|女的买什么颜色的衣服？|白色;黑色;绿色
 L|女:喂，你到了吗？/男:我还在路上。/女:快一点儿，电影要开始了。/男:五分钟就到。|男的在哪儿？|路上;电影院;家里
 L|男:你的中文说得真好！/女:谢谢，我学了两年了。/男:在哪儿学的？/女:在大学学的。|女的学了多长时间中文？|两年;一年;三年
-L|女:你丈夫做什么工作？/男:您问我妻子吧？她是老师。/女:教什么？/男:教汉语。|他妻子做什么工作？|教汉语;学汉语;看病
+L|女:您妻子做什么工作？/男:她是老师。/女:教什么？/男:教汉语。|他妻子做什么工作？|教汉语;学汉语;看病
 S|Listening 4|One speaker. Listen for the detail.
 L|男:我从小就喜欢打篮球。现在工作很忙，但是每个星期天我都跟朋友一起打球。|他什么时候打球？|星期天;星期六;每天
 L|女:这个酒店很不错，房间里很舒服，离车站也近，走路五分钟就到。|从酒店到车站怎么样？|很近;很远;要打车
-L|男:昨天晚上我十二点才睡觉，今天早上六点就起来了，所以现在很累。|他为什么累？|睡得少;运动了;走路太多
 L|女:大家好，我姓李，叫李月。我来介绍一下自己。我的爱好是旅游，我去过五个国家。|李月的爱好是什么？|旅游;跳舞;画画
-L|男:虽然今天是晴天，但是非常冷。出门的时候，请多穿一点儿衣服。|今天天气怎么样？|晴，很冷;阴，很冷;晴，很热
-L|女:哥哥送我一个新手机。我不喜欢黑色，所以他买了红色的。|手机是什么颜色的？|红色;黑色;白色
 L|男:王老师的班有二十个学生，十二个女孩儿，八个男孩儿。|班里有几个男孩儿？|八个;十二个;二十个
-L|女:我记得他的样子，也记得他住在哪儿，但是忘了他叫什么名字。|她忘了什么？|他的名字;他的电话;他住在哪儿
-L|男:过年的时候，我和妻子要回上海看爷爷奶奶，票已经买了。|他过年去哪儿？|上海;北京;外国
+L|男:过年的时候，我和妻子要回上海看爷爷奶奶，票已经买好了。|他过年去哪儿？|上海;北京;外国
 L|女:从这儿往前走，到商场的时候往左走，药店就在商场旁边。|药店在哪儿？|商场旁边;商场里面;车站前面
 S|Reading 1|Choose the meaning of the word.
 R|已经|What does it mean?|already;often;maybe
@@ -67,3 +57,14 @@ R|昨天是奶奶的生日，我们一家人去饭馆吃饭。爸爸送奶奶一
 R|我们学校旁边有一个小书店。书店里有书，也有咖啡。下课后，我经常跟同学去那儿坐一会儿。|书店里也有什么？|咖啡;面包;手机
 R|明天我要坐早上八点的飞机去旅游，所以六点就要出门。今天晚上我要早点儿睡觉。|他明天几点出门？|六点;八点;七点
 R|小明的房间里有很多画，都是他自己画的。他最喜欢画鸟和花。|房间里的画是谁画的？|小明;小明的爸爸;他的老师
+S|Writing|Write the missing character with your finger. The pinyin is in the brackets.
+W|我爸爸是（yī）生。|A doctor|医
+W|今天天（qì）很好。|The weather|气
+W|请（hē）茶。|To drink|喝
+W|我（mǎi）了一件衣服。|Bought|买
+W|他在学（xiào）工作。|At the school|校
+W|你（jiào）什么名字？|To be called|叫
+W|外面下（xuě）了。|Snow|雪
+W|我（xiǎng）去北京。|Would like to|想
+W|这（běn）书很有意思。|Measure word for books|本
+W|明天早上七（diǎn）见。|O'clock|点
