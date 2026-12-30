@@ -1,113 +1,233 @@
 # 1 | A 是 B | A is B | 是 joins two nouns. Don't use it with adjectives.
+@ A + 是 + B
+? 是 never changes: I am, you are and she is are all 是. Put 不 in front to say isn’t.
+x 我是很高兴。 | 我很高兴。 | 是 only links nouns. With an adjective, use 很.
 我 是 学生 。 = I'm a student.
 她 不 是 老师 。 = She isn't a teacher.
 # 1 | 很 + adjective | Describing | An adjective needs a word in front of it, and 很 is the quiet default. It often doesn't mean very.
+@ Who + 很 + adjective
+? There is no word for am, is or are here. 很 takes that place. To say you’re not happy, 不 replaces it: 我不高兴.
+x 我是高兴。 | 我很高兴。 | English needs “am”. Chinese needs 很.
 我 很 高兴 。 = I'm happy.
 他 很 好 。 = He's fine.
 # 1 | …吗？ | Yes or no questions | Say the statement, then add 吗. Nothing else moves.
+@ Statement + 吗？
+? English swaps words round: you are, are you? Chinese keeps the order and lets 吗 do the asking. To answer yes, repeat the verb: 是, or 不是.
+x 是你学生吗？ | 你是学生吗？ | Don’t move the verb to the front.
 你 是 学生 吗 ？ = Are you a student?
 他 叫 小波 吗 ？ = Is he called Xiaobo?
 # 2 | A 的 B | Belonging | 的 sits between the owner and the thing. With close family you can drop it: 我妈妈.
+@ Owner + 的 + thing
+? It works like ’s in English, and also for my, your and his: 我的, 你的, 他的. The owner always comes first.
+x 老师我的 | 我的老师 | The thing you own comes last.
 她 是 我 的 老师 。 = She's my teacher.
 他 是 谁 的 朋友 ？ = Whose friend is he?
 # 2 | …呢？ | And you? | Bounces the same question back without repeating it.
+@ Something new + 呢？
+? You said something about yourself. Now you hand the same question over: and you? What was said before fills in the rest.
+x 我是中国人，你吗？ | 我是中国人，你呢？ | 吗 needs a whole sentence. For “and you?” use 呢.
 我 是 中国 人 ， 你 呢 ？ = I'm Chinese. And you?
 # 3 | Number + measure word + noun | Counting | A number can't touch a noun directly. 个 works when you don't know the right measure word.
+@ Number + measure word + thing
+? English does this now and then: two cups of tea, three pieces of paper. Chinese does it with everything. Two before a measure word is 两, not 二.
+x 三人学生 | 三个学生 | There is always a measure word between the number and the thing.
 三 个 人 = three people
 两 个 学生 = two students
 # 4 | 有 / 没有 | Having | 有 means have, or there is. Its negative is always 没有, never 不有.
+@ Who + 有 + what
+? The same word says there is: 这里有人, there is somebody here. It stays the same for I, he and she.
+x 她不有孩子。 | 她没有孩子。 | 有 is the one verb that never takes 不.
 我 有 一 个 哥哥 。 = I have an older brother.
 她 没有 孩子 。 = She doesn't have children.
 # 5 | Time before the verb | When | Chinese puts when before what. Big units come first: year, month, day, hour.
+@ Who + when + does + what
+? The time can also come right at the start: 明天我去. Only the end is wrong. Think of setting the scene before anything happens.
+x 我去明天。 | 我明天去。 | In English “tomorrow” can come last. In Chinese it can’t.
 我 明天 去 。 = I'm going tomorrow.
 今天 是 五 月 六 号 。 = Today is May 6th.
 # 6 | Verb + 不 + verb | Is it or isn't it? | Another way to ask yes or no. Don't add 吗.
+@ Who + verb + 不 + the same verb？
+? You offer both answers and let the other person pick: busy, not busy? With a word of two characters you only double the first one: 喜不喜欢.
+x 你忙不忙吗？ | 你忙不忙？ | The question is already in the doubling, so 吗 is too much.
 你 忙 不 忙 ？ = Are you busy?
 你 明天 上 不 上班 ？ = Are you working tomorrow?
 # 7 | 想 and 要 | Would like, want | 想 is a wish, 要 is a decision. Order food with 要. Refuse with 不想, because 不要 can sound like an order.
+@ Who + 想 / 要 + verb
+? 想 before a verb is would like to. Before a person it means to miss: 我想你. 要 before a thing is I’ll have.
+x 我想一个面包。 | 我要一个面包。 | 想 needs a verb after it: 我想吃面包.
 我 想 喝 茶 。 = I'd like to drink tea.
 我 要 一 个 面包 。 = I want a bread roll.
 # 8 | 太…了 | Too much | Wrap the adjective. With good words it means so: 太好了, great!
+@ 太 + adjective + 了
+? 太 opens and 了 closes, like a pair of brackets. For not too, 了 goes away: 不太贵.
+x 太很贵了！ | 太贵了！ | 太 and 很 both say how much, so only one of them fits.
 太 贵 了 ！ = Too expensive!
 太 好 了 ！ = That's great!
 # 8 | …了 (finished) | Something got done | After a verb, 了 shows it was completed. It isn't a past tense: it works for the future too.
+@ Who + verb + 了 + how much + what
+? 了 comes right after the verb when you say how many. For didn’t, use 没 and drop the 了: 我没买.
+x 我没买了衣服。 | 我没买衣服。 | If it didn’t happen, nothing was finished, so there is no 了.
 我 买 了 两 件 衣服 。 = I bought two pieces of clothing.
 他 吃 了 三 个 苹果 。 = He ate three apples.
 # 8 | …了 (new) | Something changed | At the end of a sentence, 了 means the situation is new.
+@ New situation + 了
+? It wasn’t so before, and now it is. I’m eighteen now. There’s no water left. English often says now, any more or already.
+x 我十八岁。(on your birthday) | 我十八岁了。 | Without 了 it is a plain fact. With it, it’s news.
 我 十 八 岁 了 。 = I'm eighteen now.
 没有 水 了 。 = There's no more water.
 # 9 | 在 + place | Being somewhere | 在 on its own means to be at. Before a verb it says where the action happens.
+@ Who + 在 + place (+ verb)
+? First where you are, then what you do there. The order is always place, then action.
+x 我工作在公司。 | 我在公司工作。 | “At the office” comes before “work”.
 他 在 家 。 = He's at home.
 我 在 公司 工作 。 = I work at a company.
 # 9 | 在 + verb | Doing it right now | 在 or 正在 before a verb is like -ing.
+@ Who + 在 + verb + what
+? Verbs have no -ing. One small word in front does the job. To stress right now, say 正在.
+x 她是做饭。 | 她在做饭。 | “Is” in “is cooking” is not 是.
 她 在 做饭 。 = She's cooking.
 他们 在 吃饭 。 = They're eating.
 # 10 | 这 / 那 + measure word | This and that | 这 and 那 count like numbers do, so the measure word comes along.
+@ 这 / 那 + measure word + thing
+? This cup is this, unit, cup. In quick speech 这个 and 那个 often sound like zhèige and nèige.
+x 这书是我的。 | 这本书是我的。 | A book is counted with 本, and that word stays after this and that.
 这 个 杯子 很 漂亮 。 = This cup is pretty.
 那 本 书 是 我 的 。 = That book is mine.
 # 12 | How + verb | By bus, by train | Say the way of travelling first, then the verb.
+@ Who + 坐 + vehicle + 去 / 来
+? 坐 means to sit, so it is go by sitting in a train. How you do it always comes before doing it.
+x 我去坐火车。 | 我坐火车去。 | The first one says you’re going in order to sit on a train.
 我 坐 火车 去 。 = I'm going by train.
 你 怎么 来 的 ？ = How did you get here?
 # 12 | 给 + person | To and for someone | 给 with a person goes before the verb.
+@ Who + 给 + person + verb + what
+? English puts the person after the verb: call Mum. Chinese says first who it is for, then what you do.
+x 我打电话给妈妈。 | 我给妈妈打电话。 | You may hear the first one too. The second is the one to learn.
 我 给 妈妈 打 电话 。 = I'm calling my mum.
 他 给 我 买 了 一 本 书 。 = He bought me a book.
 # 13 | 会, 能, 可以 | Three kinds of can | 会 is a skill you learned. 能 is being able to. 可以 is being allowed.
+@ Who + 会 / 能 / 可以 + verb
+? Ask yourself which can it is. Did you learn it? 会. Is it possible today? 能. May I? 可以. All three are followed by a verb.
+x 我能说汉语。(I learned it) | 我会说汉语。 | Languages, swimming and driving are learned, so 会.
 我 会 说 汉语 。 = I can speak Chinese.
 我 可以 坐 这儿 吗 ？ = May I sit here?
 # 13 | Verb + 一下 | Softening | Makes a request lighter: just a moment, just a quick look.
+@ Verb + 一下
+? On its own, 等 sounds like an order: wait! With 一下 it becomes wait a moment. Together with 请 you can say it to anybody.
+x 请一下等。 | 请等一下。 | 一下 comes after the verb.
 请 等 一下 。 = Please wait a moment.
 你 看 一下 。 = Have a look.
 # 14 | 不 and 没 | Two kinds of no | 不 is for now, habits and the future. 没 is for things that didn't happen, and for 有.
+@ 不 + verb, or 没 + verb
+? I don’t go and I won’t go are 不去. I didn’t go is 没去. Adjectives nearly always take 不.
+x 我昨天不去。 | 我昨天没去。 | It’s about something that didn’t happen, so 没.
 我 不 去 。 = I'm not going.
 我 昨天 没 去 。 = I didn't go yesterday.
 # 14 | 都 and 也 | All, also | Both sit right before the verb, after everyone who is included.
+@ Who + 也 + 都 + verb
+? English can say we all, or all of us. In Chinese 都 looks back at the people named before it. If both are there, 也 comes first.
+x 都我们是学生。 | 我们都是学生。 | 都 can’t open the sentence. It sits before the verb.
 我们 都 是 学生 。 = We're all students.
 我 也 喜欢 茶 。 = I like tea too.
 # 15 | …吧 | Let's | Turns a statement into a suggestion, or a guess.
+@ Statement + 吧
+? With we it suggests: shall we go? With you it guesses: you’re Chinese, right? Your voice stays level, because it isn’t a real question.
+x 我们走吗？ | 我们走吧。 | 吗 asks for a yes or no. 吧 invites.
 我们 走 吧 。 = Let's go.
 你 是 中国 人 吧 ？ = You're Chinese, right?
 # 16 | A 比 B + adjective | Comparing | No 很 here. Add how much at the end: 一点儿, 多了.
+@ A + 比 + B + adjective + how much
+? There is no -er or more. The word 比 does it all. For not as tall, say 我没有他高.
+x 他比我很高。 | 他比我高。 | No 很 or 太 in a comparison. For much taller, say 高多了.
 他 比 我 高 。 = He's taller than me.
 今天 比 昨天 冷 一点儿 。 = Today is a bit colder than yesterday.
 # 16 | 最 + adjective | The most | Works with verbs of feeling too.
+@ 最 + adjective or feeling
+? There is no -est either. One word in front, whatever follows it: 最大, 最好, 最喜欢.
+x 最很贵 | 最贵 | 最 already says how much.
 这 件 衣服 最 贵 。 = This piece is the most expensive.
 我 最 喜欢 红色 。 = I like red the most.
 # 16 | 还是 | This or that? | Only for questions. In statements, or is 或者, which you'll meet later.
+@ A + 还是 + B？
+? It turns the sentence into a choice, so no 吗 at the end. Answer with the one you want: 茶.
+x 你喝茶还是咖啡吗？ | 你喝茶还是咖啡？ | 还是 already asks.
 你 喝 茶 还是 咖啡 ？ = Would you like tea or coffee?
 # 17 | 别 + verb | Don't | Softer than 不要. Add 了 to mean stop doing it.
+@ 别 + verb (+ 了)
+? 别走 is don’t go. With 了, the thing is already going on, and you want it to stop: 别说话了.
+x 不走！ | 别走！ | 不走 means I’m not going. To tell somebody else, use 别.
 别 走 ！ = Don't go!
 别 说话 了 。 = Stop talking.
 # 17 | 跟…一起 | Together with | The person comes before 一起, and both before the verb.
+@ Who + 跟 + person + 一起 + verb
+? Who you do it with is part of the scene, like time and place. So it comes before the verb.
+x 我吃饭跟朋友一起。 | 我跟朋友一起吃饭。 | “With a friend” can’t follow the verb.
 我 跟 朋友 一起 吃饭 。 = I'm eating with a friend.
 # 18 | A 离 B 远 | Distance | 离 measures the gap between two places.
+@ A + 离 + B + 远 / 近
+? English says from. Chinese has two words: 从 for where something starts, and 离 for how far apart two places are.
+x 我家从学校很近。 | 我家离学校很近。 | Nobody is travelling here. It is only a distance, so 离.
 我 家 离 学校 很 近 。 = My home is close to the school.
 # 18 | 从…到… | From… to… | For places and for times.
+@ 从 + start + 到 + end + verb
+? The stretch of time comes before what you do in it. It works for places just the same: 从北京到上海.
+x 我工作从九点到五点。 | 我从九点到五点工作。 | Time first, then the verb. Always.
 我 从 九 点 到 五 点 工作 。 = I work from nine to five.
 # 20 | Verb + 来 / 去 | Towards me, away from me | 来 if it moves towards the speaker, 去 if it moves away.
+@ Verb + 来 / 去
+? Imagine where the speaker is standing. 进来 is said by somebody inside, 进去 by somebody outside.
+x 请进去。(you’re inside) | 请进来。 | The guest moves towards you, so 来.
 请 进来 。 = Please come in.
 他 出去 了 。 = He went out.
 # 20 | Verb + 过 | Have you ever? | 过 marks an experience. The negative is 没…过.
+@ Who + verb + 过 + what
+? 了 says it got done. 过 says you’ve had the experience, at some time in your life. Ask with 吗: 你去过中国吗？
+x 我不去过中国。 | 我没去过中国。 | What never happened takes 没.
 我 去 过 中国 。 = I've been to China.
 我 没 吃 过 这 个 菜 。 = I've never eaten this dish.
 # 21 | Topic + comment | As for my head… | Name the topic first, then say something about it.
+@ Topic + what you say about it
+? English likes my head hurts. Chinese often names the person, then the part: me, head hurts. The whole thing comes first, the detail after it.
+x 我有头疼。 | 我头疼。 | You don’t have a headache in Chinese. Your head hurts.
 我 头 疼 。 = My head hurts.
 他 身体 很 好 。 = He's in good health.
 # 23 | Verb + 得 + how | Doing it well | 得 links an action to how well it goes. 很 usually comes along.
+@ Who + verb + 得 + how well
+? It comments on how something is done. If there is an object, say the verb twice: 他说汉语说得很快.
+x 他说很快。 | 他说得很快。 | 得 has to stand between the action and the comment.
 他 说 得 很 快 。 = He speaks fast.
 你 写 得 真 好 。 = You write really well.
 # 23 | Verb + 着 | A state that lasts | The state goes on: a door is open, someone is sitting, words are written.
+@ Thing or person + verb + 着
+? 在 shows somebody busy doing something. 着 shows how things are left: the door has been opened, and now it stays open.
+x 门在开。 | 门开着。 | The door isn’t doing anything. It’s a state.
 门 开 着 。 = The door is open.
 他 坐 着 看书 。 = He's reading, sitting down.
 # 23 | Adjective + 地 + verb | How you do it | 地 sits between the manner and the action. It sounds just like 的 and 得: de.
+@ Adjective + 地 + verb
+? This is -ly in English: happy, happily. All three de sound alike. 的 comes before a thing, 地 before an action, 得 after one.
+x 他慢慢的走。 | 他慢慢地走。 | You can’t hear this mistake, only see it.
 他 慢慢 地 走 。 = He walks slowly.
 她 高兴 地 说 ， 谢谢 ！ = She says happily, thank you!
 # 24 | 是…的 | The detail that matters | For something already done, it puts the spotlight on when, where or how.
+@ Who + 是 + detail + verb + 的
+? Both of you know that you came. The question is when, or how, or from where. That detail goes right after 是.
+x 我昨天来了。(when did you come?) | 我是昨天来的。 | The first one tells news. The second one answers when.
 我 是 昨天 来 的 。 = It was yesterday that I came.
 你 是 怎么 知道 的 ？ = How did you find out?
 # 25 | 因为…所以… | Because, so | They come in a pair, and in speech one of them is often dropped. Using both is always safe.
+@ 因为 + reason，所以 + result
+? English uses because or so, not both. Chinese likes the pair, and the reason usually comes first.
+x 所以我没去，因为下雨。 | 因为下雨，所以我没去。 | Reason first, result second.
 因为 下雨 ， 所以 我 没 去 。 = I didn't go because it rained.
 # 25 | 虽然…但是… | Although, but | With 虽然 in the first half, 但是 has to open the second.
+@ 虽然 + fact，但是 + surprise
+? In English, although and but in one sentence is a mistake. In Chinese, leaving out 但是 is the mistake.
+x 虽然很累，我很高兴。 | 虽然很累，但是我很高兴。 | 虽然 always needs its partner.
 虽然 很 累 ， 但是 我 很 高兴 。 = I'm tired, but I'm happy.
 # 25 | 要…了 | About to | Something is just around the corner. Add 就 or 快 to make it feel closer.
+@ 要 + verb + 了
+? 要 on its own is want or will. With 了 at the end it becomes any moment now. The train doesn’t want anything.
+x 火车要开。 | 火车要开了。 | Without 了 it is a plan. With it, hurry up.
 火车 要 开 了 。 = The train is about to leave.
 快 下雨 了 。 = It's about to rain.
