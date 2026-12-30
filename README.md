@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: a speech bubble with a sound wave on orange"></p>
+<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: an ear with a tick inside it, on orange"></p>
 <h1 align="center">Tingdong 听懂</h1>
 <p align="center"><b>Learn Chinese, then understand it when you hear it.</b><br>
 A course for beginners, and live captions over the videos you watch.</p>
@@ -37,17 +37,17 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 
 <img src="docs/images/course.webp" width="100%" alt="Four screens of the course: today's plan, a new character with its parts and a memory hook, a right answer in a quiz, and a chart of every word by its chance of being remembered">
 
-- **A path to follow.** 25 units and 491 words, from the 2026 word lists for HSK 1 and 2, with a short plan for each day.
+- **A path to follow.** 25 units and 491 words, from the 2026 word lists for HSK 1 and 2, with a plan for each day that puts what is due first. Know some already? Two minutes find your place.
 - **All 371 characters.** See the parts, hang a story on them, trace the strokes, then write it from memory.
 - **Quizzes that push back.** The app keeps a chance of recall for every word. Do well and the questions get harder; miss one and it returns.
-- **Cards that come back in time.** Chinese first, English first or by ear.
+- **Three skills for each word.** Seeing it, hearing it and producing it are kept apart, because knowing one is not knowing the others. Pinyin fades from words you can read.
 
 <img src="docs/images/practise.webp" width="100%" alt="Four more screens: the practice page, the four tones, a flashcard and a story told as a chat">
 
-- **Your ear and your voice.** Tones on their own, in words and in pairs, speaking drills against a clock, and a recording of yourself to compare.
-- **Real Chinese.** 554 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
+- **Your ear and your voice.** What pinyin letters really sound like, tones on their own, in words and in pairs, speaking drills against a clock, and a recording of yourself to compare.
+- **Real Chinese.** 545 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
 - **Culture.** 96 paintings, from hotpot to the Monkey King, each with its word and a short story.
-- **Stories, grammar and exams.** 13 short conversations, 39 grammar points and practice papers for both levels.
+- **Stories, grammar and exams.** 13 short conversations, 40 grammar points and practice papers for both levels.
 
 <img src="docs/images/culture.webp" width="100%" alt="Twelve paintings from the course: a lion dance, hotpot, the Great Wall, opera, Spring Festival, tea and more, each with its Chinese name">
 

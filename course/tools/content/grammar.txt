@@ -23,7 +23,7 @@
 今天 是 五 月 六 号 。 = Today is May 6th.
 # 6 | Verb + 不 + verb | Is it or isn't it? | Another way to ask yes or no. Don't add 吗.
 你 忙 不 忙 ？ = Are you busy?
-你 明天 上班 不 上班 ？ = Are you working tomorrow?
+你 明天 上 不 上班 ？ = Are you working tomorrow?
 # 7 | 想 and 要 | Would like, want | 想 is a wish, 要 is a decision. Order food with 要. Refuse with 不想, because 不要 can sound like an order.
 我 想 喝 茶 。 = I'd like to drink tea.
 我 要 一 个 面包 。 = I want a bread roll.
@@ -73,7 +73,7 @@
 这 件 衣服 最 贵 。 = This piece is the most expensive.
 我 最 喜欢 红色 。 = I like red the most.
 # 16 | 还是 | This or that? | Only for questions. In statements, or is 或者, which you'll meet later.
-你 喝 茶 还是 咖啡 ？ = Do you drink tea or coffee?
+你 喝 茶 还是 咖啡 ？ = Would you like tea or coffee?
 # 17 | 别 + verb | Don't | Softer than 不要. Add 了 to mean stop doing it.
 别 走 ！ = Don't go!
 别 说话 了 。 = Stop talking.
@@ -95,15 +95,18 @@
 # 23 | Verb + 得 + how | Doing it well | 得 links an action to how well it goes. 很 usually comes along.
 他 说 得 很 快 。 = He speaks fast.
 你 写 得 真 好 。 = You write really well.
-# 23 | Verb + 着 | A state that lasts | The action is over but the result is still there.
+# 23 | Verb + 着 | A state that lasts | The state goes on: a door is open, someone is sitting, words are written.
 门 开 着 。 = The door is open.
 他 坐 着 看书 。 = He's reading, sitting down.
+# 23 | Adjective + 地 + verb | How you do it | 地 sits between the manner and the action. It sounds just like 的 and 得: de.
+他 慢慢 地 走 。 = He walks slowly.
+她 高兴 地 说 ， 谢谢 ！ = She says happily, thank you!
 # 24 | 是…的 | The detail that matters | For something already done, it puts the spotlight on when, where or how.
 我 是 昨天 来 的 。 = It was yesterday that I came.
 你 是 怎么 知道 的 ？ = How did you find out?
-# 25 | 因为…所以… | Because, so | Chinese keeps both halves where English drops one.
+# 25 | 因为…所以… | Because, so | They come in a pair, and in speech one of them is often dropped. Using both is always safe.
 因为 下雨 ， 所以 我 没 去 。 = I didn't go because it rained.
-# 25 | 虽然…但是… | Although, but | Again, keep both halves.
+# 25 | 虽然…但是… | Although, but | With 虽然 in the first half, 但是 has to open the second.
 虽然 很 累 ， 但是 我 很 高兴 。 = I'm tired, but I'm happy.
 # 25 | 要…了 | About to | Something is just around the corner. Add 就 or 快 to make it feel closer.
 火车 要 开 了 。 = The train is about to leave.

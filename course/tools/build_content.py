@@ -13,7 +13,8 @@ WHO = ('f', 'm', 'en', 'lin', 'mei', 'an', 'bo', 'tao', 'kai')
 SAY = {'得': '跑得快', '地': '慢慢地', '着': '坐着', '了': '好了', '过': '去过', '还': '还有', '都': '都是', '长': '很长',
        '只': '只有', '教': '教中文', '们': '我们', '的': '我的', '吧': '走吧', '呢': '你呢', '吗': '好吗', '啊': '好啊', '好': '你好', '正': '正在'}
 EXTRA = {'小月': 'Xiǎoyuè', '北京': 'Běijīng', '上海': 'Shànghǎi', '每天': 'měitiān', '没': 'méi', '王': 'Wáng', '难': 'nán', '慢慢': 'mànmàn', '美国': 'Měiguó',
-         '吃饭': 'chīfàn', '一下': 'yíxià', '看书': 'kànshū', '回家': 'huíjiā', '下雪': 'xiàxuě',
+         '吃饭': 'chīfàn', '一下': 'yíxià', '看书': 'kànshū', '回家': 'huíjiā', '下雪': 'xiàxuě', '贵姓': 'guìxìng', '不用': 'búyòng', '又': 'yòu', '这种': 'zhèzhǒng',
+         '错过': 'cuòguò', '过生日': 'guò shēngrì', '些': 'xiē', '点儿': 'diǎnr', '十分': 'shífēn',
          '小林': 'Xiǎolín', '小波': 'Xiǎobō', '小美': 'Xiǎoměi', '小涛': 'Xiǎotāo'}
 MARKS = {'\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4}
 SPLIT = re.compile(r' (?=[^a-z ])')  # a part starts with its glyph; its gloss may hold spaces
@@ -35,6 +36,23 @@ def syllable_tones(py, n):
     if len(marks) == n:
         return marks
     return None
+
+
+NUMBER = set('一二三四五六七八九十百千两几零第')
+
+
+def as_said(t, p):
+    """不 and 一 change their tone before the next syllable. The pinyin over a sentence shows what is said."""
+    out = list(p)
+    for i, x in enumerate(t):
+        if x not in ('不', '一') or i + 1 >= len(t): continue
+        nxt = next((MARKS[c] for c in unicodedata.normalize('NFD', p[i + 1]) if c in MARKS), 0)
+        if x == '不':
+            if nxt == 4: out[i] = 'bú'
+        elif i and t[i - 1][-1] in NUMBER | set('周') or t[i + 1][0] in (NUMBER | set('月号')) - set('百千万'): continue  # counting: level
+        elif nxt == 4 or t[i + 1] == '个': out[i] = 'yí'
+        elif nxt: out[i] = 'yì'
+    return out
 
 
 def main():
@@ -66,8 +84,8 @@ def main():
     for u in units:
         for s in u['sentences']:
             plain = ''.join(s['t'])
-            s['p'] = [words[t]['p'] if t in words else EXTRA.get(t, t) for t in s['t']]
-            unknown = [t for t in s['t'] if t not in words and t not in EXTRA and not re.match(r'[，。？！]', t)]
+            s['p'] = as_said(s['t'], [words[t]['p'] if t in words else EXTRA.get(t, t) for t in s['t']])
+            unknown = [t for t in s['t'] if t not in words and t not in EXTRA and not re.match(r'[，。？！、]', t)]
             if unknown: print('no pinyin for', unknown)
             s['a'] = speak(plain, 'f' if len(plain) % 2 else 'm', '-15%')
             s['e'] = speak(re.sub(r' *\(.*?\)', '', s['en']), 'en', '+0%')
@@ -85,16 +103,17 @@ def main():
     for lv in (1, 2):
         head, *rows = (SRC / f'exam{lv}.txt').read_text().splitlines()
         _, mins, passmark = [x.strip() for x in head[1:].split('|')]
-        ex = dict(level=lv, minutes=int(mins) if lv == 1 else 55, pass_=int(passmark), sections=[])
+        ex = dict(level=lv, minutes=int(mins) if lv == 1 else 60, pass_=int(passmark), sections=[])
         for r in rows:
             k, *f = r.split('|')
             if k == 'S': ex['sections'].append(dict(title=f[0], how=f[1], qs=[])); continue
-            q = dict(q=f[1], o=f[2].split(';'))
+            q = dict(q=f[1], o=f[2].split(';')) if k != 'W' else dict(q=f[1], o=[f[2]])
             if k == 'L':
                 q['lines'] = []
                 for line in f[0].split('/'):
                     who, text = line.split(':', 1)
                     q['lines'].append(dict(who=who, zh=text, a=speak(text, 'f' if who == '女' else 'm', '-12%')))
+            elif k == 'W': q['text'], q['write'] = f[0], True
             else: q['text'] = f[0]
             ex['sections'][-1]['qs'].append(q)
         exams.append(ex)
@@ -123,13 +142,32 @@ def main():
 def tokens(zh, words, where):
     """Split a spaced sentence into words with their pinyin."""
     t = zh.split()
-    unknown = [x for x in t if x not in words and x not in EXTRA and not re.match(r'[，。？！]', x)]
+    unknown = [x for x in t if x not in words and x not in EXTRA and not re.match(r'[，。？！、]', x)]
     if unknown: print('no pinyin for', unknown, 'in', where)
-    return dict(t=t, p=[words[x]['p'] if x in words else EXTRA.get(x, x) for x in t])
+    return dict(t=t, p=as_said(t, [words[x]['p'] if x in words else EXTRA.get(x, x) for x in t]))
 
 
 def rows(name):
     return [ln for ln in (SRC / name).read_text().splitlines() if ln.strip()]
+
+
+MEANS = {'老': '耂', '士': '十', '比': '匕'}  # parts that only happen to sound alike
+
+
+def bare(p):
+    return ''.join(x for x in unicodedata.normalize('NFD', p.replace('ü', 'v')) if x not in MARKS)
+
+
+def parts_first(chars):
+    """The order of the units, except that a character comes after the ones it is built from."""
+    out = {}
+    def put(c, seen=()):
+        if c in out or c in seen: return
+        for q, _ in chars[c]['parts']:
+            if q in chars and q != c: put(q, (*seen, c))
+        out[c] = chars[c]
+    for c in sorted(chars, key=lambda c: chars[c]['u']): put(c)
+    return out
 
 
 def read_more(words):
@@ -143,6 +181,11 @@ def read_more(words):
         plain = ''.join(x for x in unicodedata.normalize('NFD', p.replace('ü', 'v').replace('ǜ', 'v\u0300').replace('ǚ', 'v\u030c')) if x not in MARKS)
         chars[c] = dict(c=c, p=p, g=g, u=first[c], hook=hook, s=plain + str(t[0] if t else 5),
                         parts=[(re.match(r'[^a-z]+', x)[0], re.sub(r'^[^a-z]+', '', x)) for x in SPLIT.split(parts)])
+        # A part said almost like the whole character is there for its sound.
+        said = {q: 'zǐ' if q == '子' else pinyin(q, style=Style.TONE)[0][0] for q, _ in chars[c]['parts'] if len(q) == 1 and '\u4e00' <= q <= '\u9fff' and q != c and q not in MEANS.get(c, '')}
+        near = [q for q, v in said.items() if bare(v) == bare(p)]
+        if near: chars[c]['by'] = [near[0], said[near[0]]]
+    chars = parts_first(chars)
     blocks = []
     for ln in rows('parts.txt'):
         if ln.startswith('#'): blocks.append(dict(title=ln[1:].strip(), items=[])); continue
@@ -179,15 +222,17 @@ def read_more(words):
         u, zh, en, i, by, ei, eby = ln.split('|')
         plain = zh.replace(' ', '')
         real.append(dict(tokens(zh, words, 'tatoeba'), u=int(u), en=en, id=int(i), by=by, eid=int(ei), eby=eby, a=speak(plain, 'f' if len(plain) % 2 else 'm', '-10%')))
-    sounds = dict(sets=[], pairs=[])
+    sounds = dict(sets=[], pairs=[], steps=[])
     for ln in rows('sounds.txt'):
         if ln.startswith('T '): sounds['sets'] = ln.split()[1:]
+        elif ln.startswith('S '): sounds['steps'].append(dict(zip(('name', 'tip'), [x.strip() for x in ln[2:].split('|')]), items=[]))
+        elif ln.startswith('- '): sounds['steps'][-1]['items'].append([x.strip() for x in ln[2:].split('|')])
         elif ln.startswith('P '):
             name, tip, pairs = [x.strip() for x in ln[2:].split('|')]
             sounds['pairs'].append(dict(name=name, tip=tip, pairs=[x.split(':') for x in pairs.split()]))
     # Human recordings of single syllables: Audio-CMN by Chen Wang, CC BY-SA 4.0.
     src, dst = ROOT / '.notes/scratch/cmn/repo/64k/syllabs', ROOT / 'public/syllables'
-    want = {v['s'] for v in chars.values()} | {s + str(t) for s in sounds['sets'] for t in range(1, 5)} | {x for q in sounds['pairs'] for pr in q['pairs'] for x in pr}
+    want = {v['s'] for v in chars.values()} | {s + str(t) for s in sounds['sets'] for t in range(1, 5)} | {i[1] for q in sounds['steps'] for i in q['items']} | {x for q in sounds['pairs'] for pr in q['pairs'] for x in pr}
     if src.exists():
         dst.mkdir(exist_ok=True)
         for s in sorted(want):
@@ -225,9 +270,9 @@ def read_stories(words):
             who, rest = ln.split(':', 1)
             zh, en = [x.strip() for x in rest.split('=')]
             t = zh.split()
-            early = [x for x in t if x not in EXTRA and not re.match(r'[，。？！…]', x) and words.get(x, dict(u=99))['u'] > stories[-1]['unit']]
+            early = [x for x in t if x not in EXTRA and not re.match(r'[，。？！…、]', x) and words.get(x, dict(u=99))['u'] > stories[-1]['unit']]
             if early: print('story', stories[-1]['id'], 'uses early:', early)
-            stories[-1]['lines'].append(dict(who=who, t=t, p=[words[x]['p'] if x in words else EXTRA.get(x, x) for x in t], en=en, a=speak(''.join(t), who, '-12%')))
+            stories[-1]['lines'].append(dict(who=who, t=t, p=as_said(t, [words[x]['p'] if x in words else EXTRA.get(x, x) for x in t]), en=en, a=speak(''.join(t), who, '-12%')))
     return stories
 
 

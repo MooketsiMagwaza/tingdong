@@ -5,7 +5,7 @@ import type { Exercise } from './lesson'
 import type { Skill } from './mind'
 import { bringIn, dueAll, dueChars, get, hearts, sample, streak, useStore, wordOf, type Step } from './store'
 import { phone, saved } from './phone'
-import { Digits, Filters, Icon, spring } from './ui'
+import { closeTop, Digits, Filters, Icon, spring, useTrap } from './ui'
 import { CardsTab, Deck } from './screens/Cards'
 import { CharRun, Characters } from './screens/Characters'
 import { GrammarPage } from './screens/Grammar'
@@ -19,6 +19,12 @@ import type { Say2 } from './screens/Speak'
 import type { ToneMode } from './screens/Tones'
 
 /** Screens that open from another one load after the first is on show, so the app starts sooner. */
+const loadPairs = () => import('./screens/Pairs')
+const Pairs = lazy(() => loadPairs().then((m) => ({ default: m.Pairs })))
+const loadPlace = () => import('./screens/Place')
+const Place = lazy(() => loadPlace().then((m) => ({ default: m.Place })))
+const loadSounds = () => import('./screens/Sounds')
+const Sounds = lazy(() => loadSounds().then((m) => ({ default: m.Sounds })))
 const loadCulture = () => import('./screens/Culture')
 const Culture = lazy(() => loadCulture().then((m) => ({ default: m.Culture })))
 const loadDictionary = () => import('./screens/Dictionary')
@@ -44,16 +50,16 @@ const ToneLab = lazy(() => loadTones().then((m) => ({ default: m.ToneLab })))
 const ToneRun = lazy(() => loadTones().then((m) => ({ default: m.ToneRun })))
 const loadWatch = () => import('./screens/Watch')
 const Watch = lazy(() => loadWatch().then((m) => ({ default: m.Watch })))
-const rest = [loadCulture, loadDictionary, loadLibrary, loadSpeak, loadMind, loadMistakes, loadStories, loadTests, loadTones, loadWatch]
+const rest = [loadPairs, loadPlace, loadSounds, loadCulture, loadDictionary, loadLibrary, loadSpeak, loadMind, loadMistakes, loadStories, loadTests, loadTones, loadWatch]
 
 type Tab = 'path' | 'chars' | 'cards' | 'practise' | 'me'
-export type QuizPlan = { name: string; pool: string[]; skills: Skill[]; count: number; seconds?: number; fixed?: Exercise[]; push?: number; step?: Step; level?: 1 | 2 }
-export type Page = 'quiz' | 'tones' | 'speak' | 'listen' | 'phrases' | 'stories' | 'grammar' | 'mistakes' | 'mind' | 'library' | 'watch' | 'exams' | 'dictionary' | 'culture'
+export type QuizPlan = { name: string; pool: string[]; skills: Skill[]; count: number; fixed?: Exercise[]; push?: number; step?: Step; level?: 1 | 2 }
+export type Page = 'quiz' | 'tones' | 'speak' | 'listen' | 'phrases' | 'stories' | 'grammar' | 'mistakes' | 'mind' | 'library' | 'watch' | 'exams' | 'dictionary' | 'culture' | 'sounds' | 'pairs'
 export type Task = { t: 'node'; node: PathNode } | { t: 'skip'; unit: number } | { t: 'deck'; list: string[]; id?: string; step?: Step } | { t: 'exam'; level: 1 | 2; relaxed: boolean }
-  | { t: 'chars'; list: string[]; mode: 'learn' | 'review' } | { t: 'quizrun'; plan: QuizPlan } | { t: 'tonerun'; mode: ToneMode } | { t: 'speakrun'; name: string; items: Say2[]; step?: Step } | { t: 'page'; page: Page }
+  | { t: 'chars'; list: string[]; mode: 'learn' | 'review'; then?: string[] } | { t: 'quizrun'; plan: QuizPlan } | { t: 'tonerun'; mode: ToneMode } | { t: 'speakrun'; name: string; items: Say2[]; step?: Step } | { t: 'page'; page: Page; open?: string } | { t: 'sounds'; at: number } | { t: 'place' }
 export type Go = (t: Task) => void
 const TABS: [Tab, string][] = [['path', 'Path'], ['chars', 'Characters'], ['cards', 'Cards'], ['practise', 'Practise'], ['me', 'You']]
-const PAGES: Page[] = ['quiz', 'tones', 'speak', 'listen', 'phrases', 'stories', 'grammar', 'mistakes', 'mind', 'library', 'watch', 'exams', 'dictionary', 'culture']
+const PAGES: Page[] = ['quiz', 'tones', 'speak', 'listen', 'phrases', 'stories', 'grammar', 'mistakes', 'mind', 'library', 'watch', 'exams', 'dictionary', 'culture', 'sounds', 'pairs']
 
 /** Where the last press happened, so a panel can grow out of the thing that opened it. */
 let from: DOMRect | null = null
@@ -63,10 +69,13 @@ const inset = (r: DOMRect | null) => {
   if (!r || r.bottom < 0 || r.top > h) return `inset(${m(h * 0.4)} ${m(w * 0.2)} ${m(h * 0.4)} ${m(w * 0.2)} round 14px)`
   return `inset(${m(r.top)} ${m(left + w - r.right)} ${m(h - r.bottom)} ${m(r.left - left)} round 14px)`
 }
-function Panel({ children }: { children: ReactNode }) {
+const NAMES: Partial<Record<Task['t'], string>> = { node: 'Lesson', skip: 'Test', deck: 'Flashcards', exam: 'Exam', chars: 'Characters', quizrun: 'Quiz', tonerun: 'Tone training', speakrun: 'Speaking', sounds: 'Sounds', place: 'Finding your level' }
+const nameOf = (t: Task) => (t.t === 'page' ? t.page[0].toUpperCase() + t.page.slice(1) : NAMES[t.t] ?? 'Practice')
+function Panel({ children, name }: { children: ReactNode; name: string }) {
+  const ref = useTrap(true)
   const still = useReducedMotion(), start = useRef(inset(from)).current, full = 'inset(0px 0px 0px 0px round 0px)'
-  if (still) return <div className="overlay" role="dialog" aria-modal>{children}</div>
-  return <motion.div className="overlay" role="dialog" aria-modal initial={{ clipPath: start }} animate={{ clipPath: full, transition: { duration: 0.48, ease: [0.2, 0.9, 0.25, 1] } }} exit={{ clipPath: start, opacity: [1, 1, 0], transition: { duration: 0.34, ease: [0.4, 0, 0.2, 1], opacity: { times: [0, 0.8, 1], duration: 0.34 } } }}>
+  if (still) return <div ref={ref} tabIndex={-1} className="overlay" role="dialog" aria-modal aria-label={name}>{children}</div>
+  return <motion.div ref={ref} tabIndex={-1} className="overlay" role="dialog" aria-modal aria-label={name} initial={{ clipPath: start }} animate={{ clipPath: full, transition: { duration: 0.48, ease: [0.2, 0.9, 0.25, 1] } }} exit={{ clipPath: start, opacity: [1, 1, 0], transition: { duration: 0.34, ease: [0.4, 0, 0.2, 1], opacity: { times: [0, 0.8, 1], duration: 0.34 } } }}>
     <motion.div className="overlay-in" initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1, transition: { delay: 0.1, duration: 0.3 } }}>{children}</motion.div></motion.div>
 }
 
@@ -85,7 +94,7 @@ export function App() {
     return () => { document.removeEventListener('visibilitychange', look); removeEventListener('focus', look) }
   }, [])
   // The phone's own back button closes what is on top, then goes to the first tab, then leaves the app.
-  useEffect(() => { (window as { goBack?: () => boolean }).goBack = () => { if (document.querySelector('.culture-card')) { dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true } if (stack.length) { setStack((s) => s.slice(0, -1)); return true } if (tab !== 'path') { setTab('path'); return true } return false } }, [stack.length, tab])
+  useEffect(() => { (window as { goBack?: () => boolean }).goBack = () => { if (closeTop()) return true; if (stack.length) { setStack((s) => s.slice(0, -1)); return true } if (tab !== 'path') { setTab('path'); return true } return false } }, [stack.length, tab])
   const top = stack[stack.length - 1]?.task
   useEffect(() => { history.replaceState(null, '', `#${top?.t === 'page' ? top.page : tab}`) }, [tab, top])
   useEffect(() => { document.documentElement.classList.remove('scrolled') }, [tab, top])
@@ -95,14 +104,14 @@ export function App() {
   const back = () => setStack((s) => s.slice(0, -1))
   const swap: Go = (task) => setStack((s) => [...s.slice(0, -1), { id: next.current++, task }])
   const toCards = () => { const s = get(), list = [...new Set([...dueAll(s), ...Object.keys(s.cards)])].filter((k) => wordOf(k)).slice(0, 10); if (list.length) swap({ t: 'deck', list }); else back() }
-  const page = (p: Page) => {
+  const page = (p: Page, open?: string) => {
     switch (p) {
       case 'quiz': return <QuizSetup go={go} onBack={back} />
       case 'tones': return <ToneLab go={go} onBack={back} />
       case 'speak': return <Speak go={go} onBack={back} />
       case 'phrases': return <Phrases go={go} onBack={back} />
       case 'listen': return <Listen onBack={back} />
-      case 'stories': return <Stories onBack={back} />
+      case 'stories': return <Stories open={open} onBack={back} />
       case 'grammar': return <GrammarPage go={go} onBack={back} />
       case 'mistakes': return <Mistakes go={go} onBack={back} />
       case 'mind': return <MindPage go={go} onBack={back} />
@@ -110,6 +119,8 @@ export function App() {
       case 'watch': return <Watch onBack={back} />
       case 'exams': return <Tests go={go} onBack={back} />
       case 'culture': return <Culture onBack={back} />
+      case 'sounds': return <Sounds go={go} onBack={back} />
+      case 'pairs': return <Pairs onBack={back} />
       case 'dictionary': return <Dictionary onBack={back} />
     }
   }
@@ -119,25 +130,27 @@ export function App() {
       case 'skip': return <Lesson skip={task.unit} onExit={back} toCards={toCards} />
       case 'deck': return <Deck list={task.list} nodeId={task.id} step={task.step} onExit={back} />
       case 'exam': return <ExamRun level={task.level} relaxed={task.relaxed} onExit={back} />
-      case 'chars': return <CharRun list={task.list} mode={task.mode} onExit={back} />
+      case 'chars': return <CharRun list={task.list} mode={task.mode} onExit={back} more={task.then?.length ? () => swap({ t: 'chars', list: task.then!, mode: 'learn' }) : undefined} />
       case 'quizrun': return <QuizRun plan={task.plan} onExit={back} again={(plan) => swap({ t: 'quizrun', plan })} />
       case 'tonerun': return <ToneRun mode={task.mode} onExit={back} again={() => swap(task)} />
       case 'speakrun': return <SpeakRun name={task.name} items={task.items} step={task.step} onExit={back} />
-      case 'page': return page(task.page)
+      case 'sounds': return <Sounds at={task.at} go={go} onBack={back} />
+      case 'place': return <Place onExit={back} />
+      case 'page': return page(task.page, task.open)
     }
   }
   const busy = stack.length > 0
   return <>
     <Filters />
     <div className="shell">
-      {!ready ? <Welcome /> : <>
+      {!ready ? <Welcome go={go} /> : <>
         <header className="top" inert={busy}><button className="logo" onClick={() => setTab('path')}><span lang="zh-CN">听懂</span> Tingdong</button>{sample && <span className="sample">Sample data</span>}
           {phone && <button className="stat live" onClick={() => phone!.captions()}><Icon n="sound" /> Captions</button>}
-          <button className="stat" onClick={() => go({ t: 'page', page: 'dictionary' })} aria-label="Search the dictionary"><Icon n="search" /></button>
+          <button className="stat find" onClick={() => go({ t: 'page', page: 'dictionary' })} aria-label="Search the dictionary"><Icon n="search" /></button>
           <span className="stat" aria-label={`${days} day streak`}><Icon n="flame" fill /> <Digits n={days} /></span>{lives && <span className="stat heart" aria-label={`${life} hearts`}><Icon n="heart" fill /> {life}</span>}</header>
         <main key={tab} inert={busy}>{tab === 'path' ? <Path go={go} /> : tab === 'chars' ? <Characters go={go} /> : tab === 'cards' ? <CardsTab go={go} /> : tab === 'practise' ? <Practise go={go} /> : <Me go={go} />}</main>
         <nav className="tabs" inert={busy}>{TABS.map(([t, n]) => { const b = t === 'cards' ? due : t === 'chars' ? dueC : 0; return <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>{tab === t && <motion.i layoutId="tab" transition={spring} />}<Icon n={t} size={26} /><span>{n}</span>{b > 0 && <b className="badge">{b > 99 ? '99+' : b}</b>}</button> })}</nav>
       </>}
-      <AnimatePresence>{stack.map(({ id, task }) => <Panel key={id}><Suspense fallback={null}>{view(task)}</Suspense></Panel>)}</AnimatePresence>
+      <AnimatePresence>{stack.map(({ id, task }) => <Panel key={id} name={nameOf(task)}><Suspense fallback={null}>{view(task)}</Suspense></Panel>)}</AnimatePresence>
     </div></>
 }

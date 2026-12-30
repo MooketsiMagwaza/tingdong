@@ -1,17 +1,17 @@
 import { motion } from 'motion/react'
 import { useEffect, useMemo, useState } from 'react'
 import { cue, play, stop } from '../audio'
-import { allWords, type Word } from '../content'
-import { canTone, shuffle } from '../lesson'
+import { allWords, units, words, type Word } from '../content'
+import { canTone, shuffle, toneSpots } from '../lesson'
 import { sounds } from '../more'
 import { markTone } from '../pinyin'
 import { praise, verdictOn } from '../praise'
-import { addXp, get, keepScore, mark, toneAnswer, useStore } from '../store'
-import { Button, Digits, Icon, Mark, Meter, Ring, Say, Shadow, Sub } from '../ui'
+import { addXp, get, keepScore, mark, set, toneAnswer, useStore } from '../store'
+import { Button, Digits, Icon, Mark, Meter, Ring, Say, Shadow, Sub, useBack } from '../ui'
 import { Options, ToneOptions } from './Lesson'
 import type { Go } from '../App'
 
-export type ToneMode = 'one' | 'word' | 'pair' | 'rule' | 'sound'
+export type ToneMode = 'one' | 'word' | 'pair' | 'rule' | 'sound' | `s:${number}`
 const SHAPE = ['', 'M6 8h36', 'M8 30L40 6', 'M6 10c8 26 24 26 36 0', 'M8 6l32 24', 'M22 18h4']
 export const Shape = ({ t, w = 48 }: { t: number; w?: number }) => <svg width={w} height={w * 0.75} viewBox="0 0 48 36" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" aria-hidden><motion.path d={SHAPE[t]} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.45 }} /></svg>
 const FOUR = [['1st', 'High and level. Hold it like a sung note.'], ['2nd', 'Rises, like asking “huh?”'], ['3rd', 'Low and creaky. It only dips and rises when it stands alone.'], ['4th', 'Falls fast, like a firm “no!”']]
@@ -20,6 +20,8 @@ const VOWEL: Record<string, string> = { qing: 'i', shu: 'u', guo: 'o', jie: 'e',
 export const pretty = (s: string, t: number) => { const v = VOWEL[s] ?? (s.match(/[ae]/)?.[0] ?? s.match(/o/)?.[0] ?? s.match(/[iuv](?=[^iuv]*$)/)?.[0] ?? ''); return s.replace(v, markTone(v === 'v' ? 'ü' : v, t)).replace('v', 'ü') }
 const DEMO = ['ma', 'yi', 'tang', 'qing', 'shu', 'guo']
 
+/** The clip of a word, or of a short line of the course. */
+const clip = (t: string) => units.flatMap((u) => u.sentences).find((s) => s.t.join('').replace(/[，。？！、]/g, '') === t)?.a ?? words[t]?.a ?? ''
 export function ToneLab({ go, onBack }: { go: Go; onBack: () => void }) {
   const [syl, setSyl] = useState('ma'), [on, setOn] = useState(0), t = useStore((s) => s.tones), acc = t.map((r, i) => { const n = r.reduce((a, b) => a + b, 0); return n ? r[i] / n : null })
   const hear = (n: number) => { setOn(n); void play(`syllables/${syl}${n}`) }
@@ -29,13 +31,14 @@ export function ToneLab({ go, onBack }: { go: Go; onBack: () => void }) {
     <h2>The four tones</h2><div className="pick">{DEMO.map((s) => <button key={s} aria-pressed={s === syl} onClick={() => setSyl(s)}>{s}</button>)}</div>
     <div className="four">{FOUR.map(([n, d], i) => <motion.button key={n} className={on === i + 1 ? 'on' : ''} onClick={() => hear(i + 1)} whileTap={{ scale: 0.95 }}><Shape key={`${syl}${on === i + 1}`} t={i + 1} /><b>{pretty(syl, i + 1)}</b><small>{d}</small></motion.button>)}</div>
     <button className="pill" onClick={() => void all()}><Icon n="play" size={18} /> Hear all four</button>
+    <button className="game" onClick={() => go({ t: 'page', page: 'sounds' })}><span><b>The sounds of Mandarin</b><small>What q, x, zh and ü really are, a few at a time</small></span><Icon n="arrow" /></button>
     <h2>Train your ear</h2>
     {game('one', 'One syllable', 'Recorded by a person. Which tone was it?')}{game('word', 'Inside a word', 'Name the tone of one character')}{game('pair', 'Tone pairs', 'Two syllables, two tones, one shape')}{game('rule', 'Tones that change', '你好 isn’t said the way it’s written')}{game('sound', 'Sounds you mix up', 'zh or j, sh or x, u or ü')}
     <h2>How you’re doing</h2><div className="tone-acc">{acc.map((a, i) => <div key={i}><Shape t={i + 1} w={34} /><Meter v={a ?? 0} label={`${FOUR[i][0]} tone`} /><b>{a === null ? '–' : `${Math.round(a * 100)}%`}</b></div>)}</div><p className="hint">Rounds lean towards the tones you miss.</p>
     <h2>Three rules that change tones</h2>
-    <div className="rule"><b lang="zh-CN">你好</b><p>Two third tones in a row: the first one rises. Written nǐ hǎo, said ní hǎo.</p><Say small a="syllables/hao3" label="hao, third tone" /></div>
-    <div className="rule"><b lang="zh-CN">不</b><p>不 falls, until another falling tone follows. Then it rises: bù hǎo, but bú yào.</p></div>
-    <div className="rule"><b lang="zh-CN">一</b><p>一 is level when you count. Before a falling tone it rises, yí gè. Before the others it falls, yì tiān.</p></div>
+    <div className="rule"><b lang="zh-CN">你好</b><p>Two third tones in a row: the first one rises. Written nǐ hǎo, said ní hǎo.</p><Say small a={clip('你好')} label="nǐ hǎo" /></div>
+    <div className="rule"><b lang="zh-CN">不</b><p>不 falls, until another falling tone follows. Then it rises: bù hǎo, but bú shì.</p><Say small a={clip('不')} label="bù" /></div>
+    <div className="rule"><b lang="zh-CN">一</b><p>一 is level when you count. Before a falling tone it rises, yí gè. Before the others it falls, yì tiān.</p><Say small a={clip('一起')} label="yìqǐ" /></div>
     <h2>Say it yourself</h2><p>Record a word, then hear it next to the real thing. It never leaves this device.</p><Practice />
   </Sub>
 }
@@ -56,20 +59,22 @@ function make(mode: ToneMode): Q[] {
   const met = allWords.filter((w) => get().cards[w.h] && canTone(w)), pool = met.length >= 20 ? met : allWords.filter((w) => w.u <= 6 && canTone(w)), out: Q[] = [], used = new Set<string>()
   for (let guard = 0; out.length < 10 && guard < 400; guard++) {
     if (mode === 'one') { const s = rand(sounds.sets), t = weakTone(), k = `${s}${t}`; if (used.has(k)) continue; used.add(k); out.push({ ask: 'Which tone do you hear?', a: `syllables/${k}`, right: String(t), real: t, show: s, note: pretty(s, t) }) }
-    else if (mode === 'word') { const t = weakTone(), w = rand(pool.filter((x) => x.t.includes(t))); if (!w || used.has(w.h)) continue; used.add(w.h); const at = w.t.indexOf(t), c = [...w.h][at]; out.push({ ask: <>Which tone is <b lang="zh-CN">{c}</b>?</>, a: w.a, right: String(t), real: t, show: w.h, note: `${w.p}, ${w.g}` }) }
-    else if (mode === 'pair') { const w = rand(allWords.filter((x) => x.t.length === 2 && canTone(x) && !(x.t[0] === 3 && x.t[1] === 3))); if (used.has(w.h)) continue; used.add(w.h); const k = w.t.join(), alts = new Set<string>(); while (alts.size < 3) { const x = [...w.t]; const at = x[1] === 5 || Math.random() < 0.5 ? 0 : 1; x[at] = 1 + Math.floor(Math.random() * 4); if (Math.random() < 0.3 && x[1] !== 5) x[1] = 1 + Math.floor(Math.random() * 4); if (x.join() !== k) alts.add(x.join()) } out.push({ ask: 'Which shape did you hear?', a: w.a, right: k, options: shuffle([k, ...alts]).map((o) => ({ id: o, node: contour(o.split(',').map(Number)) })), show: w.h, note: `${w.p}, ${w.g}` }) }
+    else if (mode === 'word') { const t = weakTone(), w = rand(pool.filter((x) => toneSpots(x).some((i) => x.t[i] === t))); if (!w || used.has(w.h)) continue; used.add(w.h); const at = toneSpots(w).find((i) => w.t[i] === t)!, c = [...w.h][at]; out.push({ ask: <>Which tone is <b lang="zh-CN">{c}</b>?</>, a: w.a, right: String(t), real: t, show: w.h, note: `${w.p}, ${w.g}` }) }
+    else if (mode === 'pair') { const w = rand(allWords.filter((x) => x.t.length === 2 && canTone(x) && !(x.t[0] === 3 && x.t[1] === 3))); if (used.has(w.h)) continue; used.add(w.h); const k = w.t.join(), alts = new Set<string>(); while (alts.size < 3) { const x = [...w.t]; const at = x[1] === 5 || Math.random() < 0.5 ? 0 : 1; x[at] = 1 + Math.floor(Math.random() * 4); if (Math.random() < 0.3 && x[1] !== 5) x[1] = 1 + Math.floor(Math.random() * 4); if (x.join() !== k && !(x[0] === 3 && x[1] === 3)) alts.add(x.join()) } out.push({ ask: 'Which shape did you hear?', a: w.a, right: k, options: shuffle([k, ...alts]).map((o) => ({ id: o, node: contour(o.split(',').map(Number)) })), show: w.h, note: `${w.p}, ${w.g}` }) }
     else if (mode === 'rule') { const w = rand(ruleWords); if (used.has(w.h)) continue; used.add(w.h); const t = spokenFirst(w); out.push({ ask: <>How is <b lang="zh-CN">{[...w.h][0]}</b> said here?</>, a: w.a, right: String(t), show: w.h, note: w.t[0] === 3 ? `Written ${w.p}. Two third tones, so the first one rises.` : `${w.p}, ${w.g}` }) }
+    else if (mode.startsWith('s:')) { const l = sounds.steps[Number(mode.slice(2))].items, it = rand(l); if (used.size >= l.length) used.clear(); if (used.has(it[0])) continue; used.add(it[0]); out.push({ ask: 'Which one do you hear?', a: `syllables/${it[1]}`, right: it[0], options: shuffle([it, ...shuffle(l.filter((x) => x !== it && x[1] !== it[1])).slice(0, 3)]).map((x) => ({ id: x[0], node: <span className="py">{x[0]}</span> })), show: '', note: `${it[0]}: ${it[2]}.` }) }
     else { const g = rand(sounds.pairs), p = rand(g.pairs), k = p.join(); if (used.has(k)) continue; used.add(k); const r = rand(p); out.push({ ask: g.name, a: `syllables/${r}`, right: r, options: p.map((x) => ({ id: x, node: <span className="py">{pretty(x.slice(0, -1), Number(x.slice(-1)))}</span> })), show: '', note: `${g.name}: ${g.tip}.` }) }
   }
   return out
 }
-const NAME: Record<ToneMode, string> = { one: 'One syllable', word: 'Tones in words', pair: 'Tone pairs', rule: 'Changing tones', sound: 'Sounds' }
+const NAME: Record<string, string> = { one: 'One syllable', word: 'Tones in words', pair: 'Tone pairs', rule: 'Changing tones', sound: 'Sounds' }
 
 export function ToneRun({ mode, onExit, again }: { mode: ToneMode; onExit: () => void; again: () => void }) {
   const list = useMemo(() => make(mode), []), [i, setI] = useState(0), [got, setGot] = useState<string | null>(null), [marks, setMarks] = useState<boolean[]>([]), [say, setSay] = useState(''), [run, setRun] = useState(0)
   const q = list[i], over = !q
+  useBack(true, onExit)
   useEffect(() => { if (q) { const t = setTimeout(() => void play(q.a), 350); return () => clearTimeout(t) } }, [i]); useEffect(() => () => stop(), [])
-  useEffect(() => { if (over) { const r = marks.filter(Boolean).length; keepScore(NAME[mode], r, marks.length); addXp(5 + r); mark('ears'); cue('done') } }, [over])
+  useEffect(() => { if (over) { const r = marks.filter(Boolean).length; keepScore(NAME[mode] ?? 'Sounds', r, marks.length); if (mode.startsWith('s:')) set((s) => ({ heard: [...new Set([...s.heard, `s-${mode.slice(2)}`])] })); addXp(5 + r); mark('ears'); cue('done') } }, [over])
   if (over) { const r = marks.filter(Boolean).length, pct = Math.round((r / marks.length) * 100); return <div className="full end"><Ring pct={pct}><h1><Digits n={r} />/{marks.length}</h1></Ring><p className="scrawl">{verdictOn(pct)}</p><div className="dots">{marks.map((m, k) => <Mark key={k} ok={m} size={26} still />)}</div><Button icon="again" onClick={again}>Another round</Button><button className="later" onClick={onExit}>Done</button></div> }
   const pick = (id: string) => { const ok = id === q.right; setGot(id); setMarks([...marks, ok]); if (q.real) toneAnswer(q.real, Number(id)); cue(ok ? 'right' : 'wrong'); setRun(ok ? run + 1 : 0); setSay(praise(ok, { run: ok ? run + 1 : 0, n: i })); setTimeout(() => void play(q.a, 0.75), 350) }
   const ok = got === q.right

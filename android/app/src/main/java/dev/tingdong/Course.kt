@@ -11,6 +11,7 @@ import android.speech.tts.TextToSpeech
 import android.view.ViewGroup
 import android.webkit.JavascriptInterface
 import android.webkit.PermissionRequest
+import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
@@ -27,10 +28,11 @@ import java.util.Locale
  * except what says so, like the news and the videos, and those open their own pages.
  */
 @SuppressLint("SetJavaScriptEnabled")
-class Course(private val activity: Activity, private val askMicrophone: () -> Unit, private val captions: () -> Unit) {
+class Course(private val activity: Activity, private val askMicrophone: () -> Unit, private val pickCopy: () -> Unit, private val captions: () -> Unit) {
     /** Frames from other sites can call the bridge too. Only the course's own page is told this word, and nothing answers without it. */
     private val word = ByteArray(16).also { SecureRandom().nextBytes(it) }.joinToString("") { "%02x".format(it) }
     private var waiting: PermissionRequest? = null
+    private var copy: ValueCallback<Array<Uri>>? = null
     private var voice: TextToSpeech? = null
 
     val view = WebView(activity).apply {
@@ -43,7 +45,7 @@ class Course(private val activity: Activity, private val askMicrophone: () -> Un
         settings.allowFileAccess = false
         settings.allowContentAccess = false
         // The course has sizes of its own that follow the phone's text size, up to where its pages still fit.
-        settings.textZoom = (100 * activity.resources.configuration.fontScale).toInt().coerceIn(100, 130)
+        settings.textZoom = (100 * activity.resources.configuration.fontScale).toInt().coerceIn(100, 160)
         addJavascriptInterface(Bridge(), "tingdongApp")
         webViewClient = object : WebViewClient() {
             override fun onPageFinished(v: WebView, url: String) = v.evaluateJavascript(edges, null)
@@ -60,12 +62,20 @@ class Course(private val activity: Activity, private val askMicrophone: () -> Un
                 waiting?.deny(); waiting = r
                 if (activity.checkSelfPermission(RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) microphone(true) else askMicrophone()
             }
+            override fun onShowFileChooser(v: WebView, done: ValueCallback<Array<Uri>>, p: FileChooserParams): Boolean {
+                copy?.onReceiveValue(null); copy = done
+                // The page waits for an answer for good, so it gets one even when the phone has no file picker.
+                runCatching(pickCopy).onFailure { copied(null) }
+                return true
+            }
         }
         loadUrl("https://$HOST/index.html")
     }
 
     /** The answer to a recording the course asked for. */
     fun microphone(yes: Boolean) { val r = waiting ?: return; waiting = null; if (yes) r.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) else r.deny() }
+    /** The saved copy of the progress that was chosen, or nothing. */
+    fun copied(file: Uri?) { val c = copy ?: return; copy = null; c.onReceiveValue(if (file == null) null else arrayOf(file)) }
     /** True when the course had something open to close. */
     fun back(leave: () -> Unit) = view.evaluateJavascript("!!(window.goBack&&window.goBack())") { if (it != "true") leave() }
     /** The course draws under Android's bars and leaves the room itself. */
@@ -73,7 +83,7 @@ class Course(private val activity: Activity, private val askMicrophone: () -> Un
     private var edges = ""
     /** Has it look for words that were saved in the meantime. */
     fun look() = view.evaluateJavascript("window.dispatchEvent(new Event('focus'))", null)
-    fun close() { waiting?.deny(); voice?.shutdown(); view.destroy() }
+    fun close() { waiting?.deny(); copied(null); voice?.shutdown(); view.destroy() }
 
     private fun serve(url: Uri): WebResourceResponse {
         val path = url.path.orEmpty().trimStart('/').ifEmpty { "index.html" }

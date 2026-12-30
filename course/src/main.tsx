@@ -16,6 +16,9 @@ import './styles.css'
 if (!phone) registerSW({ immediate: true })
 startReminders()
 if (import.meta.env.PROD && !phone) void collect()
+// The phone's text size enlarges letters but nothing a style sheet could ask about, so a line of text is measured.
+const line = document.createElement('i'); line.style.cssText = 'position:absolute;visibility:hidden;font:100px/1 sans-serif'; line.textContent = 'a'
+document.body.append(line); document.documentElement.classList.toggle('large', line.offsetHeight > 115); line.remove()
 createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><App /></MotionConfig>)
 // In the Android app the page runs under the clock. Once something is scrolled, a strip keeps the two apart.
 if (phone) addEventListener('scroll', (e) => { const t = e.target === document ? document.scrollingElement! : (e.target as Element); if (t.clientHeight > innerHeight / 2) document.documentElement.classList.toggle('scrolled', t.scrollTop > 30) }, { capture: true, passive: true })

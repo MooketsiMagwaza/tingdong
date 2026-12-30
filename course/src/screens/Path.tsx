@@ -1,42 +1,50 @@
 import { motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { nodes, units, words, type PathNode, type Unit } from '../content'
-import { dueAll, get, newChars, plan, reached, today, useStore } from '../store'
+import { CARDS_AT_ONCE, CHARS_AT_ONCE, dueAll, dueChars, FULL, get, minutes, newChars, plan, reached, sayable, today, useStore, type Todo } from '../store'
 import { shuffle } from '../lesson'
-import { grammar, drills, charList } from '../more'
+import { grammar, charList } from '../more'
 import { MIXED } from '../quiz'
 import { Art, Button, Digits, Icon, Mark, Ring, Sheet, Say, spring } from '../ui'
 import { Point } from './Grammar'
 import { poolFor } from './Quiz'
 import { WordSheet } from './Words'
+import type { ToneMode } from './Tones'
 import type { Go } from '../App'
 
 const TONES = ['orange', 'green', 'pink', 'sage', 'ink']
 const X = [0, 62, 88, 40, -34, -76]
 
 export function Path({ go }: { go: Go }) {
-  const at = useStore(reached), done = useStore((s) => s.done), goal = useStore((s) => s.goal), day = useStore(today)
+  const at = useStore(reached), done = useStore((s) => s.done), day = useStore(today)
   const [pick, setPick] = useState<PathNode | null>(null), [tips, setTips] = useState<Unit | null>(null), [word, setWord] = useState<string | null>(null), [jump, setJump] = useState<Unit | null>(null)
   const here = useRef<HTMLDivElement>(null)
-  const next = nodes[at], left = Math.max(0, goal - day.xp)
+  const next = nodes[at]
   const steps = useStore(plan), todo = steps.find((x) => !x.done), open = (n: PathNode) => go(n.kind === 'cards' ? { t: 'deck', list: n.words, id: n.id, step: 'lesson' } : { t: 'node', node: n })
-  const doneN = steps.filter((x) => x.done).length
-  const begin = (x: (typeof steps)[number]) => {
+  const doneN = steps.filter((x) => x.done).length, left = minutes(steps), owed = useStore((s) => dueAll(s).length), full = !steps.some((x) => x.id === 'lesson')
+  const begin = (x: Todo) => {
     const s = get()
-    if (x.id === 'cards') { const list = dueAll(s).slice(0, 30); return list.length ? go({ t: 'deck', list, step: 'cards' }) : undefined }
+    if (x.id === 'cards') { const list = dueAll(s).slice(0, CARDS_AT_ONCE); return list.length ? go({ t: 'deck', list, step: 'cards' }) : undefined }
     if (x.id === 'lesson') return open(next)
-    if (x.id === 'chars') { const list = newChars(s, 5); return go(list.length ? { t: 'chars', list, mode: 'learn' } : { t: 'chars', list: shuffle(charList).slice(0, 5).map((c) => c.c), mode: 'review' }) }
-    if (x.id === 'ears') { const odd = 'odd' in x ? x.odd : 0; return go(odd === 0 ? { t: 'tonerun', mode: 'one' } : odd === 1 ? { t: 'tonerun', mode: 'sound' } : { t: 'speakrun', name: 'Say it out loud', items: shuffle(drills.filter((d) => d.u <= Math.max(6, next.unit)).flatMap((d) => d.lines)).slice(0, 8), step: 'ears' }) }
+    if (x.id === 'chars') {
+      const due = dueChars(s), fresh = due.length > 30 ? [] : newChars(s, 5)
+      if (due.length) return go({ t: 'chars', list: due.slice(0, CHARS_AT_ONCE), mode: 'review', then: fresh })
+      return go(fresh.length ? { t: 'chars', list: fresh, mode: 'learn' } : { t: 'chars', list: shuffle(charList).slice(0, 5).map((c) => c.c), mode: 'review' })
+    }
+    if (x.id === 'ears') return go(x.mode!.startsWith('s:') ? { t: 'sounds', at: Number(x.mode!.slice(2)) } : { t: 'tonerun', mode: x.mode as ToneMode })
+    if (x.id === 'speak') { const all = sayable(s), u = next.unit, near = all.filter((l) => l.t.some((h) => words[h] && words[h].u >= u - 2)); return go({ t: 'speakrun', name: 'Say it out loud', items: shuffle([...shuffle(near).slice(0, 7), ...shuffle(all.filter((l) => !near.includes(l)))].slice(0, 10)), step: 'speak' }) }
+    if (x.id === 'story') return go({ t: 'page', page: 'stories', open: x.mode })
     go({ t: 'quizrun', plan: { name: 'Picked for you', pool: poolFor('need', 1), skills: MIXED, count: 10, step: 'quiz' } })
   }
   return (
     <div className="path">
       <section className="today">
-        <div className="today-top"><div><h1>{!todo ? 'Today is done.' : left === 0 ? 'Goal reached.' : day.xp ? (left <= goal / 2 ? 'Nearly there.' : 'Good start.') : 'Ready when you are.'}</h1>
-          <p className="scrawl">{!todo ? 'see you tomorrow!' : left === 0 ? `${steps.length - doneN} more would finish the set` : `${left} points to go today`}</p></div>
+        <div className="today-top"><div><h1>{!todo ? 'Today is done.' : !doneN && !day.xp ? 'Ready when you are.' : steps.length - doneN <= 2 ? 'Nearly there.' : 'Good start.'}</h1>
+          <p className="scrawl">{!todo ? 'see you tomorrow!' : `about ${left} minutes ${doneN ? 'to go' : 'today'}`}</p></div>
           <Ring pct={(doneN / steps.length) * 100} size={96} thick={12}><b><Digits n={doneN} />/{steps.length}</b></Ring></div>
-        <ol className="plan-list">{steps.map((x) => <li key={x.id}><button className={x.done ? 'done' : x === todo ? 'now' : ''} onClick={() => begin(x)}><span className="tick">{x.done ? <Mark ok size={30} still /> : <i />}</span><b>{x.name}</b>{x.id === 'lesson' && !x.done && <small>Unit {next.unit}, {next.label.toLowerCase()}</small>}<Icon n="arrow" size={18} /></button></li>)}</ol>
-        <Button onClick={() => (todo ? begin(todo) : open(next))}>{todo ? (doneN ? 'Keep going' : 'Start today') : 'One more lesson'}</Button>
+        <ol className="plan-list">{steps.map((x) => <li key={x.id}><button className={x.done ? 'done' : x === todo ? 'now' : ''} onClick={() => begin(x)}><span className="tick">{x.done ? <Mark ok size={30} still /> : <i />}</span><b>{x.name}</b>{!x.done && (x.id === 'lesson' || x.note) && <small>{x.id === 'lesson' ? `Unit ${next.unit}, ${next.label.toLowerCase()}` : x.note}</small>}<Icon n="arrow" size={18} /></button></li>)}</ol>
+        {full && <p className="hint">{owed > FULL ? `${owed} cards are due, so there’s no new lesson in today’s plan. Reviews keep what you have. You can still open one on the path.` : 'Reviews came first today. New lessons are back tomorrow.'}</p>}
+        <Button onClick={() => (todo ? begin(todo) : open(next))}>{todo ? (doneN || day.xp ? 'Keep going' : 'Start today') : 'One more lesson'}</Button>
         {at > 3 && <button className="later" onClick={() => here.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })}>Show my place on the path</button>}
       </section>
       {units.map((u) => {
