@@ -1,0 +1,4 @@
+<resources>
+    <string name="word_name">Word of the day</string>
+    <string name="word_about">A new Chinese word every day, with its pinyin and meaning. Tap it to hear it.</string>
+</resources>

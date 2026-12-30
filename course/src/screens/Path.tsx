@@ -8,6 +8,7 @@ import { MIXED } from '../quiz'
 import { Art, Button, Digits, Icon, Mark, Ring, Sheet, Say, spring } from '../ui'
 import { Pal } from '../pal'
 import { Keep } from '../keep'
+import { Daily } from '../daily'
 import { Point } from './Grammar'
 import { poolFor } from './Quiz'
 import { WordSheet } from './Words'
@@ -51,7 +52,7 @@ export function Path({ go }: { go: Go }) {
         <div className="go-row"><Button onClick={() => (todo ? begin(todo) : open(next))}>{todo ? (doneN || day.xp ? 'Keep going' : 'Start today') : 'One more lesson'}</Button><button className="swipe-btn" onClick={() => go({ t: 'page', page: 'flow' })} aria-label="Swipe through words"><Icon n="up" size={26} /><small>Swipe</small></button></div>
         {at > 3 && <button className="later" onClick={() => here.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })}>Show my place on the path</button>}
       </section>
-      <Pal /><Keep /></div>
+      <Pal /><Daily onWord={setWord} /><Keep /></div>
       {units.map((u) => {
         const own = nodes.map((n, i) => [n, i] as const).filter(([n]) => n.unit === u.n), first = own[0][1], locked = first > at
         return (

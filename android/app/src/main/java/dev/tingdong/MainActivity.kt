@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
     /** The screen is always cream, also at night, so Android's own icons must always be dark. */
     private val paper = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
     override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(paper, paper); Live.load(this); Model.look(this)
-        if (Course.isIn(this)) { course = Course(this, { microphone.launch(RECORD_AUDIO) }, { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { onCourse = false }; onCourse = !wantsCaptions(intent) }
+        if (Course.isIn(this)) { course = Course(this, { microphone.launch(RECORD_AUDIO) }, { pick.launch(arrayOf("application/json", "text/plain", "application/octet-stream")) }) { onCourse = false }; onCourse = !wantsCaptions(intent); if (b == null) word(intent) }
         if (!wantsCaptions(intent) && !getSharedPreferences("app", MODE_PRIVATE).getBoolean("setup", false)) onSetup = true
         setContent {
             val c = course
@@ -69,7 +69,9 @@ class MainActivity : ComponentActivity() {
     private fun toCourse() { onCourse = true; course?.look() }
     /** The notification of the captions leads back to the captions. */
     private fun wantsCaptions(i: Intent?) = i?.getBooleanExtra("captions", false) == true
-    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (wantsCaptions(i)) { onCourse = false; onSetup = false } }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); if (wantsCaptions(i)) { onCourse = false; onSetup = false }; word(i) }
+    /** Tapping the word of the day opens that word in the course. */
+    private fun word(i: Intent?) { val zh = i?.getStringExtra("word") ?: return; if (zh.length > 12) return; onCourse = true; onSetup = false; course?.open(zh) }
     override fun onDestroy() { course?.close(); super.onDestroy() }
 
     @Composable private fun Lessons(c: Course) {

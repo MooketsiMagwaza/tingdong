@@ -10,7 +10,7 @@ A course for beginners, and live captions over the videos you watch.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f5eee2?style=flat-square&labelColor=1b1918" alt="MIT licence"></a>
 </p>
 
-<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a painted video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
+<p align="center"><img src="docs/images/tilt.webp" width="100%" alt="Tingdong on a tablet and a phone: the practice page, and the word 茶, tea, with its sound, tone and parts"></p>
 
 <p align="center">
   <a href="https://mooketsimagwaza.github.io/tingdong/"><b>Website</b></a> ·
@@ -47,7 +47,8 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 - **Swipe through words with one thumb.** Up for the next, a tap for the meaning, big buttons to hear it or say it. Run it against a clock, or let it roll by itself.
 - **It tells you which tone was off.** Say a word and each syllable is checked on the device. On recordings it had never heard it caught about eight wrong tones in ten, and doubted a right one about one time in sixteen.
 - **Eight places to talk.** Order noodles, bargain for fruit, explain a headache. Often more than one answer is right, and a wrong one says why.
-- **Your ear.** What pinyin letters really sound like, and tones on their own, in words and in pairs. Single words are recordings of people.
+- **A word a day.** On the home screen of your phone, with its pinyin and meaning. Tap it to hear it.
+- **Your ear.** What pinyin letters really sound like, and tones on their own, in words and in pairs. Most single words are recordings of people. The app says when it is a computer voice, and links to people saying it.
 - **Real Chinese.** 545 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
 - **Culture.** 96 paintings, from hotpot to the Monkey King, each with its word and a short story.
 - **Stories, grammar and exams.** 13 short conversations, 40 grammar points and practice papers for both levels.
@@ -57,6 +58,8 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 <sub>The course as it is today, with a made-up learner.</sub>
 
 ## Catch it in the wild
+
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a painted video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
 
 <img align="right" src="docs/images/word.png" width="250" alt="The floating box with a tapped word, 辣椒, and its meaning">
 

@@ -18,6 +18,7 @@ import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.core.content.FileProvider
+import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.File
 import java.security.SecureRandom
@@ -48,7 +49,7 @@ class Course(private val activity: Activity, private val askMicrophone: () -> Un
         settings.textZoom = (100 * activity.resources.configuration.fontScale).toInt().coerceIn(100, 160)
         addJavascriptInterface(Bridge(), "tingdongApp")
         webViewClient = object : WebViewClient() {
-            override fun onPageFinished(v: WebView, url: String) = v.evaluateJavascript(edges, null)
+            override fun onPageFinished(v: WebView, url: String) { v.evaluateJavascript(edges, null); ready = true; wanted?.let { open(it) } }
             override fun shouldInterceptRequest(v: WebView, r: WebResourceRequest) = if (r.url.host == HOST) serve(r.url) else null
             override fun shouldOverrideUrlLoading(v: WebView, r: WebResourceRequest): Boolean {
                 if (r.url.host == HOST || !r.isForMainFrame) return false
@@ -81,6 +82,9 @@ class Course(private val activity: Activity, private val askMicrophone: () -> Un
     /** The course draws under Android's bars and leaves the room itself. */
     fun room(top: Int, bottom: Int) { edges = "document.documentElement.style.setProperty('--top','${top}px');document.documentElement.style.setProperty('--safe','${bottom}px')"; view.evaluateJavascript(edges, null) }
     private var edges = ""
+    private var ready = false; private var wanted: String? = null
+    /** Shows a word and says it, for the word of the day. Before the page is there it waits. */
+    fun open(zh: String) { if (!ready) { wanted = zh; return }; wanted = null; view.evaluateJavascript("window.openWord&&window.openWord(${JSONObject.quote(zh)})", null) }
     /** Has it look for words that were saved in the meantime. */
     fun look() = view.evaluateJavascript("window.dispatchEvent(new Event('focus'))", null)
     fun close() { waiting?.deny(); copied(null); voice?.shutdown(); view.destroy() }
@@ -97,6 +101,9 @@ class Course(private val activity: Activity, private val askMicrophone: () -> Un
     private inner class Bridge {
         @JavascriptInterface fun saved(w: String): String = if (w != word) "[]" else File(activity.filesDir, "saved.json").takeIf { it.exists() }?.readText() ?: "[]"
         @JavascriptInterface fun captions(w: String) { if (w == word) activity.runOnUiThread(captions) }
+        /** Whether the word of the day is on the home screen, and asking for it to be put there. */
+        @JavascriptInterface fun placed(w: String): Boolean = w != word || Daily.placed(activity)
+        @JavascriptInterface fun place(w: String) { if (w == word) activity.runOnUiThread { Daily.place(activity) } }
         @JavascriptInterface fun say(w: String, text: String) { if (w == word) activity.runOnUiThread { speak(text.take(200)) } }
         @JavascriptInterface fun share(w: String, name: String, text: String) { if (w == word) activity.runOnUiThread { send(name, text) } }
     }

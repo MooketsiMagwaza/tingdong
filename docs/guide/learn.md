@@ -32,6 +32,14 @@ In sentences 不 and 一 are written the way they are said: *bú shì*, *yí gè
 
 In the settings you choose the words, a clock of one, three or five minutes, what to show first, the hand you hold the phone in, and whether it rolls on by itself.
 
+## Word of the day
+
+A new word every day on your phone's home screen, with its pinyin and meaning. Tap it to hear it and see how it is used. On the first page of the app press **Put it on my home screen**, or hold a finger on the home screen, choose **Widgets** and look for Tingdong. The same word is on the first page of the course, also in a browser.
+
+## Is that a person?
+
+Open a word and it says so: a person, or a computer voice. Sentences are always a computer voice. Its tones are checked, but it is not a person. The links there let you hear people say the word: [YouGlish](https://youglish.com/chinese) finds it in videos, [Forvo](https://forvo.com/languages/zh/) has it recorded on its own. To compare every syllable in all four tones, by six speakers, use [Tone Perfect](https://tone.lib.msu.edu/).
+
 ## Characters
 
 Nearly every character is made of smaller ones. 好, good, is 女 woman and 子 child. Learn the building blocks first and new characters stop looking random.
