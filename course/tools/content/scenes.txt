@@ -1,0 +1,153 @@
+# Places to talk. "# id | after unit | title | who speaks | whose voice you have"
+# Then turns: what they say, replies that work (+), and replies that don't (~) with the reason.
+# Pals: "! name voice" and then their lines.
+# market | 15 | At the fruit stall | 买水果 | kai | lin
+kai: 你 好 ！ 买 点儿 什么 ？ = Hello! What can I get you?
++ 苹果 多少 钱 ？ = How much are the apples?
++ 我 想 买 苹果 。 = I'd like to buy some apples.
+~ 我 卖 苹果 。 = I sell apples. | He's the one selling. 买 mǎi is to buy, 卖 mài is to sell.
+kai: 三 块 钱 一 个 。 = Three kuai each.
++ 太 贵 了 ！ 便宜 一点儿 吧 。 = Too expensive! A bit cheaper, please.
++ 好 ， 我 要 四 个 。 = OK, I'll have four.
+~ 现在 三 点 。 = It's three o'clock. | 块 counts money. The time is 点.
+kai: 好 ！ 还 要 什么 ？ = OK! Anything else?
++ 不要 了 ， 谢谢 。 = No, that's all, thanks.
++ 再 要 两 个 。 = Two more, please.
+~ 我 还 好 。 = I'm all right. | That is how you feel, not an answer in a shop. "No thanks" is 不要了.
+kai: 给 你 。 慢 走 ！ = Here you are. Take care!
++ 谢谢 ， 再见 ！ = Thanks, bye!
++ 谢谢 你 ！ = Thank you!
+~ 我 走 得 很 慢 。 = I walk very slowly. | 慢走 isn't about your speed. It's how shops say goodbye.
+# noodles | 17 | Ordering noodles | 吃面 | mei | bo
+mei: 你 好 ！ 你 想 吃 什么 ？ = Hi! What would you like to eat?
++ 我 要 鸡蛋 面 。 = I'll have egg noodles.
++ 有 没有 饺子 ？ = Do you have dumplings?
+~ 我 吃 完 了 。 = I've finished eating. | You haven't ordered yet.
+mei: 有 ！ 要 喝 点儿 什么 吗 ？ = We have that! Anything to drink?
++ 我 喝 水 ， 谢谢 。 = Water, thank you.
++ 不要 ， 谢谢 。 = No, thank you.
+~ 我 喝 米饭 。 = I'll drink rice. | 喝 is for drinks. Rice goes with 吃.
+mei: 你 一 个 人 吗 ？ = Just you?
++ 对 ， 一 个 人 。 = Yes, just me.
++ 不 ， 我 朋友 一会儿 来 。 = No, my friend is coming in a bit.
+~ 我 是 学生 。 = I'm a student. | She asked how many of you there are.
+mei: 好吃 吗 ？ = Is it good?
++ 很 好吃 ！ = Very good!
++ 非常 好吃 ， 谢谢 ！ = Delicious, thank you!
+~ 很 好看 ！ = Very pretty! | 好看 is for things you look at. Food that tastes good is 好吃.
+# taxi | 18 | In a taxi | 坐出租车 | tao | lin
+tao: 你 好 ！ 去 哪儿 ？ = Hello! Where to?
++ 去 火车 站 。 = To the railway station.
++ 我 去 机场 。 = I'm going to the airport.
+~ 我 从 美国 来 。 = I come from America. | He asked where you're going, not where you're from.
+tao: 好 。 现在 路上 车 很 多 ， 会 有点儿 慢 。 = OK. There's a lot of traffic now, so it'll be a bit slow.
++ 没关系 ， 我 不 忙 。 = That's all right, I'm not in a hurry.
++ 要 多 长 时间 ？ = How long will it take?
+~ 不客气 。 = You're welcome. | That answers a thank you, and nobody said one.
+tao: 四 十 分钟 。 你 的 汉语 真 好 ！ = Forty minutes. Your Chinese is really good!
++ 谢谢 ！ 我 还 在 学 。 = Thanks! I'm still learning.
++ 哪里 ， 哪里 ！ = Oh, not at all!
+~ 我 不 认识 他 。 = I don't know him. | 汉语 hànyǔ is the Chinese language, not a person.
+tao: 到 了 ！ 四 十 五 块 。 = Here we are! Forty-five kuai.
++ 好 ， 给 你 五 十 。 = OK, here's fifty.
++ 给 你 ， 谢谢 ！ = Here you are, thanks!
+~ 太 大 了 ！ = Too big! | A price can be 贵, but not 大.
+# lost | 20 | Asking the way | 地铁站在哪儿？ | tao | lin
+tao: 你 好 ， 你 找 什么 ？ = Hello, what are you looking for?
++ 请问 ， 地铁 站 在 哪儿 ？ = Excuse me, where's the underground station?
++ 我 找 地铁 站 。 = I'm looking for the underground station.
+~ 我 找 到 了 。 = I've found it. | Then you wouldn't need any help.
+tao: 往 前 走 ， 到 路 口 往 左 走 。 = Go straight on, then left at the crossing.
++ 往 左 走 ， 对 吗 ？ = Turn left, is that right?
++ 好 ， 离 这儿 远 吗 ？ = OK. Is it far from here?
+~ 往 右 走 ， 对 吗 ？ = Go right, is that it? | He said 左 zuǒ, left. 右 yòu is right.
+tao: 对 ， 不 远 ， 走路 五 分钟 。 = Yes. It's not far, five minutes on foot.
++ 太 好 了 ， 谢谢 您 ！ = Great, thank you!
++ 那 我 走路 去 。 = Then I'll walk.
+~ 五 个 小时 ？ 太 远 了 ！ = Five hours? Too far! | 分钟 is minutes. Hours are 小时.
+tao: 你 看 我 的 鸟 ， 好看 吗 ？ = Look at my bird. Isn't it pretty?
++ 很 漂亮 ！ = Very beautiful!
++ 它 会 唱 歌 吗 ？ = Can it sing?
+~ 很 好吃 ！ = Delicious! | He won't like that. 好看 is pretty, 好吃 is tasty.
+# clothes | 21 | Trying on a jacket | 买衣服 | an | mei
+an: 你 好 ！ 喜欢 这 件 衣服 吗 ？ = Hello! Do you like this jacket?
++ 喜欢 ， 多少 钱 ？ = I do. How much is it?
++ 有 没有 黑色 的 ？ = Is there a black one?
+~ 喜欢 ， 我 要 这 个 衣服 。 = I do, I'll take this clothes. | Clothes are counted with 件: 这件衣服.
+an: 三 百 块 ， 也 有 黑色 的 。 = It's 300 kuai, and there's a black one too.
++ 有点儿 贵 。 = That's a bit expensive.
++ 不 贵 ， 我 很 喜欢 ！ = That's not much. I really like it!
+~ 有点儿 便宜 。 = It's a bit too cheap. | 有点儿 is for what you don't like. For a good price say 很便宜.
+an: 这 件 大 吗 ？ = Is this one too big?
++ 有点儿 大 ， 有 小 的 吗 ？ = A bit big. Is there a smaller one?
++ 不 大 ， 很 舒服 ！ = It's not, it's very comfortable!
+~ 我 很 大 。 = I'm very big. | That's you, not the jacket.
+an: 你 穿 这 件 真 漂亮 ！ = You look great in this one!
++ 谢谢 ， 我 买 这 件 ！ = Thanks, I'll buy it!
++ 谢谢 ！ 我 再 看看 。 = Thanks! I'll look around a bit more.
+~ 谢谢 ， 我 卖 这 件 ！ = Thanks, I'll sell it! | 买 mǎi, low, is to buy. 卖 mài, falling, is to sell.
+# doctor | 23 | At the doctor's | 看医生 | an | bo
+an: 你 好 ， 你 怎么 了 ？ = Hello, what's the matter?
++ 我 头 疼 。 = I have a headache.
++ 我 身体 不 舒服 。 = I don't feel well.
+~ 我 很 好 ， 你 呢 ？ = I'm fine, and you? | 怎么了 asks what is wrong. A doctor means it.
+an: 什么 时候 开始 的 ？ = When did it start?
++ 昨天 晚上 。 = Last night.
++ 今天 早上 。 = This morning.
+~ 两 个 小时 后 。 = In two hours. | 后 is still to come. She asks about the past.
+an: 你 觉得 冷 吗 ？ = Do you feel cold?
++ 有点儿 冷 。 = A little cold.
++ 不 冷 ， 很 热 。 = Not cold, very hot.
+~ 今天 天气 很 冷 。 = It's cold today. | She's asking about you, not the weather.
+an: 没 事 。 吃 点儿 药 ， 多 喝 水 ， 多 休息 。 = It's nothing serious. Take some medicine, drink plenty of water and get lots of rest.
++ 好 ， 谢谢 医生 ！ = OK, thank you, doctor!
++ 这 个 药 什么 时候 吃 ？ = When do I take this medicine?
+~ 对不起 ， 医生 。 = I'm sorry, doctor. | You haven't done anything wrong. 谢谢 is the word here.
+# hotel | 24 | Checking in | 住酒店 | kai | an
+kai: 你 好 ！ 请问 ， 您 贵姓 ？ = Hello! May I have your surname?
++ 我 姓 王 。 = My surname is Wang.
+~ 我 贵姓 王 。 = My honourable surname is Wang. | 贵 is polite, so it's only for other people's names.
+~ 我 很 贵 。 = I'm very expensive. | 贵姓 is about your name, not your price.
+kai: 您 住 几 天 ？ = How many days are you staying?
++ 两 天 。 = Two days.
++ 我 住 三 天 。 = I'm staying three days.
+~ 二 天 。 = Two days. | Two of something is 两: 两天.
+kai: 好 。 您 的 房间 在 八 楼 。 = Right. Your room is on the eighth floor.
++ 好 ， 谢谢 。 = OK, thank you.
++ 太 好 了 ！ = Great!
+~ 我 有 八 个 房间 。 = I have eight rooms. | 楼 is a floor. He gave you one room.
+kai: 这 是 早饭 的 票 ， 七 点 开始 。 = This is your breakfast ticket. It starts at seven.
++ 谢谢 ， 明天 见 ！ = Thanks, see you tomorrow!
++ 七 点 ？ 太 早 了 ！ = Seven? That's too early!
+~ 我 七 岁 。 = I'm seven years old. | 点 is the time. Age is 岁.
+# party | 25 | A birthday party | 生日快乐！ | bo | an
+bo: 你 来 了 ！ 快 进来 ！ = You're here! Come in, quick!
++ 生日 快乐 ！ = Happy birthday!
++ 不好意思 ， 我 来 晚 了 。 = Sorry, I'm late.
+~ 过年 好 ！ = Happy New Year! | Right mood, wrong day.
+bo: 没关系 ， 谢谢 你 来 ！ 你 想 喝 什么 ？ = Don't worry, thanks for coming! What would you like to drink?
++ 我 喝 茶 ， 谢谢 。 = Tea, thanks.
++ 有 咖啡 吗 ？ = Is there any coffee?
+~ 我 喝 面包 。 = I'll drink bread. | Bread goes with 吃.
+bo: 给 你 。 这 是 我 妹妹 ， 她 也 学 中文 。 = Here you are. This is my little sister. She's learning Chinese too.
++ 你 好 ， 认识 你 很 高兴 ！ = Hi, nice to meet you!
++ 你 好 ！ 你 叫 什么 名字 ？ = Hi! What's your name?
+~ 再见 ！ = Goodbye! | You've only just met.
+bo: 大家 一起 唱 生日 歌 吧 ！ = Let's all sing Happy Birthday!
++ 好 啊 ！ 一 ， 二 ， 三 ！ = All right! One, two, three!
++ 我 唱 得 不 好 ， 但是 我 喜欢 唱 ！ = I don't sing well, but I like to!
+~ 我 一起 你 唱 。 = I together you sing. | "With you" comes first: 我跟你一起唱.
+! cat lin
+慢慢 来 。 = Little by little.
+想 喝 茶 吗 ？ = Fancy some tea?
+再 来 一 次 ！ = One more time!
+你 今天 真 早 ！ = You're early today!
+! panda kai
+你 好 ！ 吃 包子 吗 ？ = Hi! Want a bun?
+你 学 得 真 快 ！ = You learn really fast!
+我 有点儿 累 。 = I'm a bit tired.
+! goose tao
+快 ！ 快 ！ 快 ！ = Quick! Quick! Quick!
+我 都 知道 ！ = I know everything!
+别 看 手机 了 ！ = Stop looking at your phone!
+我 最 漂亮 。 = I'm the prettiest.

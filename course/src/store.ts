@@ -4,6 +4,7 @@ import { allWords, nodes, stories, units, words, type Sentence, type Word } from
 import { HARD, learn, type Know, type Skill } from './mind.ts'
 import { charList, sounds } from './more.ts'
 import type { Mix } from './quiz.ts'
+import { learnVoice, NEW_VOICE, type Heard, type Track, type Voice } from './tone.ts'
 import { DAY, newCard, review, startOfDay, strength, type Card, type Grade } from './srs.ts'
 
 /** `did` counts the parts of the daily session finished that day. */
@@ -29,7 +30,10 @@ export type State = {
   lives: boolean; speed: number; write: boolean; heard: string[]
   /** Words and lines saved from videos. The card key is the text itself. */
   own: Record<string, Own>
+  flow: FlowSet; /** The middle of the learner's voice, for telling tones. */ voice: Voice; /** Tones said aloud: `spoken[wanted - 1][heard - 1]`. */ spoken: number[][]
 }
+/** How the endless cards run. */
+export type FlowSet = { src: 'mix' | 'new' | 'weak' | '1' | '2' | 'all'; mins: number; front: 'zh' | 'en' | 'ear'; sound: boolean; roll: boolean; left: boolean }
 
 export const MAX_HEARTS = 5
 export const HEART_MS = 20 * 60_000
@@ -39,6 +43,7 @@ const fresh = (): State => ({
   tones: [0, 1, 2, 3].map(() => [0, 0, 0, 0]), hearts: MAX_HEARTS, heartAt: 0,
   remind: { on: false, time: '19:00', lastShown: '' }, notes: {}, clips: [], results: [], pinyin: true, fade: true, secs: 6,
   sides: {}, chars: {}, both: true, know: {}, mix: {}, slips: {}, fixed: 0, scores: [], lives: false, speed: 1, write: true, heard: [], own: {},
+  flow: { src: 'mix', mins: 0, front: 'zh', sound: true, roll: false, left: false }, voice: NEW_VOICE, spoken: [0, 1, 2, 3].map(() => [0, 0, 0, 0]),
 })
 
 /** `?sample` shows a made-up learner so the charts can be judged. It never touches saved progress. */
@@ -137,6 +142,11 @@ export function keepScore(name: string, right: number, total: number) { if (tota
 export function toneAnswer(real: number, given: number) {
   const t = state.tones.map((r) => [...r]); t[real - 1][given - 1]++; set({ tones: t })
 }
+/** Tones the learner said aloud, and what they sounded like. */
+export function heardTones(m: Heard[], t: Track) {
+  const spoken = state.spoken.map((r) => [...r]); for (const x of m) if (x.want < 5 && x.got < 5) spoken[x.want - 1][x.got - 1]++
+  set({ spoken, voice: learnVoice(state.voice, t) })
+}
 export function addCards(list: string[]) {
   dawn()
   const cards = { ...state.cards }
@@ -204,7 +214,8 @@ const byDue = (all: Record<string, Card>, now: number) => Object.keys(all).filte
 export const dueAll = (s: State, now = Date.now()) => [...dueCards(s, now), ...(s.both ? byDue(s.sides, now) : [])].filter((k) => cardWord(s, wordOf(k)))
 export const dueChars = (s: State, now = Date.now()) => byDue(s.chars, now)
 /** The words said most often come first, whichever unit they are in. */
-export const newWords = (s: State, n: number) => allWords.filter((w) => !s.cards[w.h]).sort((a, b) => b.f - a.f).slice(0, n).map((w) => w.h)
+/** The words people say most come first. Somebody who is just beginning gets them in the order of the lessons: 你 and 好 before 的. */
+export const newWords = (s: State, n: number) => allWords.filter((w) => !s.cards[w.h]).sort((a, b) => (Object.keys(s.cards).length < 40 ? a.u - b.u : b.f - a.f)).slice(0, n).map((w) => w.h)
 export const newChars = (s: State, n: number) => charList.filter((c) => !s.chars[c.c]).slice(0, n).map((c) => c.c)
 
 /** Lines made only of words already met, for saying aloud. */
@@ -214,6 +225,8 @@ export function sayable(s: State): Sentence[] {
 /** Above this many cards due, reviews come before anything new. */
 export const FULL = 60
 export const CARDS_AT_ONCE = 30, CHARS_AT_ONCE = 15
+/** Whether tones were ever explained. Nothing asks about them before that. */
+export const knowsTones = (s: State) => s.heard.includes('first-tones') || Object.keys(s.cards).length >= 20
 export type Todo = { id: Step; name: string; note?: string; done: boolean; min: number; mode?: string }
 
 /** Today's guided session. Lessons follow the daily goal: 20 points is one, 40 two, 80 four. What was due when the day began decides what is in it. */
@@ -222,10 +235,11 @@ export function plan(s: State): Todo[] {
   const lessons = Math.max(1, Math.round(s.goal / 20)), full = owed > FULL, day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / DAY)
   const dueC = dueChars(s).length, freshC = dueC > 30 ? 0 : Math.min(5, newChars(s, 5).length), now = Math.min(owed, CARDS_AT_ONCE)
   const list: (Todo | false)[] = [
+    !knowsTones(s) && { id: 'ears', done: false, name: 'The four tones', note: 'Before your first words', mode: 'first', min: 4 },
     had > 0 && { id: 'cards', done: due === 0 || (did.cards ?? 0) > 0, name: now ? `Review ${now} card${now === 1 ? '' : 's'}` : 'Flashcards reviewed', note: owed > now ? `${owed} are due. The rest can wait` : undefined, min: Math.ceil((now * 8) / 60) },
     full ? false : { id: 'lesson', done: d.lessons >= lessons, name: lessons === 1 ? 'One lesson' : `${Math.min(d.lessons, lessons)} of ${lessons} lessons`, min: lessons * 6 },
     { id: 'chars', done: (did.chars ?? 0) > 0, name: dueC ? `Write ${Math.min(dueC, CHARS_AT_ONCE)} again` : freshC ? 'Five characters' : 'Write five characters', note: dueC && freshC ? 'Then five new ones, if you like' : undefined, min: 5 },
-    { id: 'ears', done: (did.ears ?? 0) > 0, min: 3, ...ears(s, day) },
+    knowsTones(s) && { id: 'ears', done: (did.ears ?? 0) > 0, min: 3, ...ears(s, day) },
     sayable(s).length >= 5 && had > 0 && { id: 'speak', done: (did.speak ?? 0) > 0, name: 'Say ten sentences', min: 3 },
     ...[stories.find((x) => !s.heard.includes(x.id) && s.done[`u${x.unit}-3`])].map((x) => (x && day % 2 === 0) || did.story ? { id: 'story' as const, done: (did.story ?? 0) > 0, name: x ? `Story: ${x.en}` : 'A story', mode: x?.id, min: 4 } : false),
     had >= 4 && { id: 'quiz', done: (did.quiz ?? 0) > 0, name: 'Ten questions picked for you', min: 3 },
@@ -236,6 +250,7 @@ export function plan(s: State): Todo[] {
 function ears(s: State, day: number): { name: string; mode: string } {
   const step = sounds.steps.findIndex((_, i) => !s.heard.includes(`s-${i}`))
   if (step >= 0 && !(today(s).did?.ears)) return { name: `Sounds: ${sounds.steps[step].name.toLowerCase()}`, mode: `s:${step}` }
+  if (step === 0) return { name: 'The four tones', mode: 'one' }
   const modes: [string, string][] = [['Tone training', 'one'], ['Two tones together', 'pair'], ['Sounds that trip you up', 'sound'], ['Tones inside words', 'word'], ['Tones that change', 'rule']]
   const [name, mode] = modes[day % modes.length]
   return { name, mode }
@@ -281,6 +296,7 @@ function sampleState(): State {
   s.scores = [11, 13, 12, 15, 14, 16, 15, 17, 18].map((right, i) => ({ at: Date.now() - (9 - i) * DAY, name: 'Quiz', right, total: 20 }))
   s.days[dayKey()] = { xp: 26, lessons: 1, cards: 18, right: 21, wrong: 3, did: { chars: 1 } }
   s.tones = [[46, 3, 1, 5], [4, 31, 14, 2], [2, 17, 28, 3], [6, 1, 2, 52]]
+  s.heard = [...s.heard, 'first-tones']; s.spoken = [[21, 2, 0, 3], [1, 15, 6, 0], [0, 7, 13, 2], [2, 0, 0, 24]]; s.voice = { mid: 9, n: 40 }
   s.results = [{ level: 1, date: Date.now() - 9 * DAY, right: 27, total: 40 }, { level: 1, date: Date.now() - 2 * DAY, right: 33, total: 40 }]
   return s
 }

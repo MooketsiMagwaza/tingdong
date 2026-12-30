@@ -11,7 +11,8 @@ const P = await import('../src/place.ts')
 const late = () => ({ ...newCard(Date.now() - DAY), ivl: 5, reps: 3 }), ids = () => S.plan(S.get()).map((x) => x.id)
 
 test('the first day has a lesson, characters and sounds, and stays the same once it has begun', () => {
-  S.reset(); assert.deepEqual(ids(), ['lesson', 'chars', 'ears'])
+  S.reset(); assert.deepEqual(ids(), ['ears', 'lesson', 'chars']); assert.equal(S.plan(S.get())[0].name, 'The four tones', 'nothing asks about tones before they were explained')
+  S.set({ heard: ['first-tones'] }); assert.deepEqual(ids(), ['lesson', 'chars', 'ears'])
   S.finish('u1-0', units[0].words.slice(0, 5), 20)
   assert.deepEqual(ids(), ['lesson', 'chars', 'ears'], 'finishing a lesson adds nothing to the same day')
 })

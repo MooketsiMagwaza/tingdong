@@ -7,7 +7,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 const files: Plugin = {
   name: 'course-files', apply: 'build',
   generateBundle() {
-    const list = ['audio', 'syllables', 'strokes', 'library', 'culture'].flatMap((d) => (readdirSync(`public/${d}`, { recursive: true }) as string[]).filter((f) => /\.\w+$/.test(f)).map((f) => `${d}/${f}`))
+    const list = ['audio', 'people', 'syllables', 'strokes', 'library', 'culture', 'scenes'].flatMap((d) => (readdirSync(`public/${d}`, { recursive: true }) as string[]).filter((f) => /\.\w+$/.test(f)).map((f) => `${d}/${f}`))
     this.emitFile({ type: 'asset', fileName: 'files.json', source: JSON.stringify(list) })
   },
 }
@@ -24,7 +24,7 @@ export default defineConfig({
     workbox: {
       // The app itself. The sounds are a hundred times as many files, and nobody should wait for them.
       globPatterns: ['*.{html,svg,png,json}', 'assets/*', 'fonts/*'],
-      runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(audio|syllables|strokes|library|culture)\//.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'course', rangeRequests: true, cacheableResponse: { statuses: [200] } } }, { urlPattern: /^https:\/\/i\.ytimg\.com\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'thumbs', expiration: { maxEntries: 80 } } }],
+      runtimeCaching: [{ urlPattern: ({ url, sameOrigin }) => sameOrigin && /\/(audio|people|syllables|strokes|library|culture|scenes)\//.test(url.pathname), handler: 'CacheFirst', options: { cacheName: 'course', rangeRequests: true, cacheableResponse: { statuses: [200] } } }, { urlPattern: /^https:\/\/i\.ytimg\.com\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'thumbs', expiration: { maxEntries: 80 } } }],
     },
   })],
 })

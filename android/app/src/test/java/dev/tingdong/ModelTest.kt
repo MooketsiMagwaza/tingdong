@@ -41,6 +41,10 @@ class ModelTest {
         val had = File(to, "a.onnx.part").length(); assertTrue("kept $had, $why", had in 1 until body.size); assertFalse(File(to, "a.onnx").exists())
         cut = false; get(); assertThere(); assertEquals("bytes=$had-", asked.last())
     }
+    @Test fun stopsWhenTold() {
+        assertTrue(runCatching { Model.get(to, listOf(part), from, { File(to, "a.onnx.part").length() < 60_000 }) {} }.isFailure)
+        val had = File(to, "a.onnx.part").length(); assertTrue("kept $had", had in 1 until body.size); get(); assertThere(); assertEquals("bytes=$had-", asked.last())
+    }
     @Test fun startsAgainWithoutRanges() { File(to, "a.onnx.part").writeBytes(ByteArray(500)); ranges = false; get(); assertThere() }
     @Test fun wrongFileIsThrownAway() { send = body.copyOf().also { it[7] = 0 }; assertTrue(runCatching { get() }.isFailure); assertTrue(to.list()!!.isEmpty()); send = body; get(); assertThere() }
     @Test fun saysHowFar() { val seen = mutableListOf<Float>(); Model.get(to, listOf(part), from) { seen += it }; assertEquals(1f, seen.last()); assertEquals(seen.sorted(), seen) }

@@ -43,7 +43,7 @@ abstract class Screens {
     protected var model = true
     @Before fun fresh() = with(Live) {
         running = false; loading = false; paused = false; partial = ""; microphone = false; blocked = false; problem = null; showEnglish = true; showPinyin = true
-        lines.clear(); saved.clear(); Model.progress = null; Model.problem = null; model = true
+        lines.clear(); saved.clear(); Model.progress = null; Model.problem = null; Model.waiting = false; Model.busy = false; Model.mobile = false; model = true
     }
     /** The same talk as it comes in: the words grow, then the sentence stands, then its English arrives. */
     protected fun film(): List<() -> Unit> {
@@ -62,21 +62,21 @@ abstract class Screens {
     protected fun line(id: Long, zh: String, en: String) = Line(id, zh, dict.split(zh)).also { it.en = en }
     protected fun keep() { for (w in listOf("牛肉", "辣椒", "老板")) dict[w]!!.let { Live.saved += Saved(it.word, it.pinyin, it.meaning, 0) } }
 
-    protected fun home(name: String, allowed: Boolean = true) {
+    protected fun home(name: String, allowed: Boolean = true, captions: Boolean = true) {
         val app = RuntimeEnvironment.getApplication()
         if (allowed) shadowOf(app as Application).grantPermissions(RECORD_AUDIO)
         ShadowSettings.setCanDrawOverlays(allowed)
-        draw(name, emptyList()) {}
+        draw(name, emptyList(), captions = captions) {}
     }
     protected fun box(name: String, vararg taps: Pair<String, String>, film: List<() -> Unit> = emptyList()) = draw(name, taps.asList(), film) { a ->
         a.findViewById<ViewGroup>(android.R.id.content).removeAllViews()
         a.setContent { Box(Modifier.fillMaxSize()) { Image(painterResource(R.drawable.video), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop); Box(Modifier.offset(10.dp, 52.dp)) { Box({ _, _ -> }, {}) } } }
     }
-    private fun draw(name: String, taps: List<Pair<String, String>>, film: List<() -> Unit> = emptyList(), prepare: (MainActivity) -> Unit) {
+    private fun draw(name: String, taps: List<Pair<String, String>>, film: List<() -> Unit> = emptyList(), captions: Boolean = true, prepare: (MainActivity) -> Unit) {
         // Empty files of the right size are enough to be counted as there.
         val asr = Model.folder(RuntimeEnvironment.getApplication()).apply { mkdirs() }
         if (model) for (p in Model.parts) java.io.RandomAccessFile(File(asr, p.name), "rw").use { it.setLength(p.size) }
-        val driver = Robolectric.buildActivity(MainActivity::class.java, android.content.Intent().putExtra("captions", true)).setup()
+        val driver = Robolectric.buildActivity(MainActivity::class.java, android.content.Intent().putExtra("captions", captions)).setup()
         try {
             prepare(driver.get())
             val view = driver.get().findViewById<View>(android.R.id.content)
@@ -109,9 +109,21 @@ abstract class Screens {
 }
 
 class ScreensTest : Screens() {
+    /** The first start opens the setup, whatever comes after it. */
+    @Test fun setup() { model = false; home("setup", allowed = false, captions = false) }
+    @Test fun setupDone() = home("setup-done", captions = false)
     @Test fun first() = home("first", allowed = false)
     @Test fun modelFirst() { model = false; home("model", allowed = false) }
-    @Test fun modelComing() { model = false; Model.progress = .43f; home("model-coming", allowed = false) }
+    @Test fun modelComing() { model = false; Model.progress = .43f; Model.busy = true; Model.left = "about 4 minutes left"; home("model-coming", allowed = false) }
+    /** Android gets the job, so it goes on without the app, and only over Wi-Fi until somebody says otherwise. */
+    @Test fun downloadIsAndroids() {
+        val c = RuntimeEnvironment.getApplication(); val jobs = c.getSystemService(android.app.job.JobScheduler::class.java)
+        Model.fetch(c); val job = jobs.getPendingJob(Model.JOB)!!
+        @Suppress("DEPRECATION") assertEquals(android.app.job.JobInfo.NETWORK_TYPE_UNMETERED, job.networkType); assertTrue(job.isPersisted)
+        Model.progress = null; Model.look(c); assertNotNull("still shown after a restart", Model.progress)
+        Model.fetch(c, mobile = true); @Suppress("DEPRECATION") assertEquals(android.app.job.JobInfo.NETWORK_TYPE_ANY, jobs.getPendingJob(Model.JOB)!!.networkType)
+        Model.pause(c); assertNull(jobs.getPendingJob(Model.JOB)); assertNull(Model.progress)
+    }
     @Test fun home() { keep(); home("home") }
     @Test fun listening() { Live.running = true; keep(); home("listening") }
     @Test fun chineseOnly() { talk(); Live.showEnglish = false; Live.showPinyin = false; box("chinese-only") }

@@ -6,20 +6,22 @@ import type { Go, Page } from '../App'
 type Tile = [Page, string, string, string, string]
 const GROUPS: [string, Tile[]][] = [
   ['Test yourself', [
-    ['quiz', 'Quiz', 'Questions that get harder as you do better', 'quiz', 'green wide'],
+    ['flow', 'Swipe', 'Words one after another, all with one thumb', 'goose_run', 'orange wide'],
+    ['quiz', 'Quiz', 'Questions that get harder as you do better', 'quiz', 'amber wide'],
     ['mistakes', 'Mistakes', '', 'oops', 'sage'],
-    ['pairs', 'Pairs', 'One minute, as many as you can', 'today', 'orange'],
-    ['exams', 'Exams', 'HSK 1 and 2 practice papers', 'exam', 'pink wide'],
+    ['pairs', 'Pairs', 'One minute, as many as you can', 'cat_timer', 'pink'],
+    ['exams', 'Exams', 'HSK 1 and 2 practice papers', 'exam', 'cream wide'],
   ]],
   ['Listen and speak', [
-    ['sounds', 'Sounds', 'What pinyin letters really say', 'listen', 'pink'],
-    ['tones', 'Tones', 'Hear them, name them, say them', 'tones', 'green'],
-    ['speak', 'Speak', 'Whole sentences, out loud', 'run', 'orange'],
+    ['scenes', 'Out and about', 'Order, ask, bargain: eight places to talk', 'panda_scooter', 'pink wide'],
+    ['sounds', 'Sounds', 'What pinyin letters really say', 'cat_listen', 'cream'],
+    ['tones', 'Tones', 'Hear them, name them, say them', 'tones', 'amber'],
+    ['speak', 'Speak', 'Whole sentences, out loud', 'cat_sing', 'orange'],
     ['listen', 'Hands free', 'Sentences read out while you walk', 'desk', 'sage'],
-    ['phrases', 'Survival phrases', 'What to say when you’re stuck', 'street', 'cream wide'],
+    ['phrases', 'Survival phrases', 'What to say when you’re stuck', 'goose_horn', 'cream wide'],
   ]],
   ['Read and explore', [
-    ['stories', 'Stories', '13 short conversations', 'story', 'green wide'],
+    ['stories', 'Stories', '13 short conversations', 'story', 'amber wide'],
     ['culture', 'Culture', 'Festivals, food, places and old stories', 'lantern', 'orange wide'],
     ['grammar', 'Grammar', 'How sentences fit together', 'blocks', 'cream'],
     ['library', 'Library', 'Real books, news and footage', 'search', 'pink'],

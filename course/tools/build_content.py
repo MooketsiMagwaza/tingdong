@@ -12,7 +12,7 @@ WHO = ('f', 'm', 'en', 'lin', 'mei', 'an', 'bo', 'tao', 'kai')
 # One character, several readings: say a short phrase so the right one is heard.
 SAY = {'得': '跑得快', '地': '慢慢地', '着': '坐着', '了': '好了', '过': '去过', '还': '还有', '都': '都是', '长': '很长',
        '只': '只有', '教': '教中文', '们': '我们', '的': '我的', '吧': '走吧', '呢': '你呢', '吗': '好吗', '啊': '好啊', '好': '你好', '正': '正在'}
-EXTRA = {'小月': 'Xiǎoyuè', '北京': 'Běijīng', '上海': 'Shànghǎi', '每天': 'měitiān', '没': 'méi', '王': 'Wáng', '难': 'nán', '慢慢': 'mànmàn', '美国': 'Měiguó',
+EXTRA = {'小月': 'Xiǎoyuè', '北京': 'Běijīng', '上海': 'Shànghǎi', '每天': 'měitiān', '没': 'méi', '王': 'Wáng', '难': 'nán', '慢慢': 'mànmàn', '看看': 'kànkan', '美国': 'Měiguó',
          '吃饭': 'chīfàn', '一下': 'yíxià', '看书': 'kànshū', '回家': 'huíjiā', '下雪': 'xiàxuě', '贵姓': 'guìxìng', '不用': 'búyòng', '又': 'yòu', '这种': 'zhèzhǒng',
          '错过': 'cuòguò', '过生日': 'guò shēngrì', '些': 'xiē', '点儿': 'diǎnr', '十分': 'shífēn',
          '小林': 'Xiǎolín', '小波': 'Xiǎobō', '小美': 'Xiǎoměi', '小涛': 'Xiǎotāo'}
@@ -53,6 +53,9 @@ def as_said(t, p):
         elif nxt == 4 or t[i + 1] == '个': out[i] = 'yí'
         elif nxt: out[i] = 'yì'
     return out
+
+# Recordings that say something else than the course teaches.
+NOT_BY_PEOPLE = {'喂'}  # said wèi, as when calling out to somebody
 
 
 def main():
@@ -98,6 +101,15 @@ def main():
         plain = ''.join(x for x in unicodedata.normalize('NFD', w['p'].replace('ü', 'v').replace('ǚ', 'v\u030c').replace('ǜ', 'v\u0300')) if x not in MARKS)
         if (ROOT / f"public/syllables/{plain}{w['t'][0]}.mp3").exists():
             old = w['a']; w['a'] = f"syllables/{plain}{w['t'][0]}"; names.pop(old, None)
+    # Longer words are said by a person too: Audio-CMN by Yue Tan, CC BY-SA 4.0. The build of these clips only runs where there is a clone of it.
+    src, dst = ROOT / '.notes/scratch/cmn/repo/64k/hsk', ROOT / 'public/people'
+    for w in words.values():
+        if w['h'] in SAY or w['a'].startswith('syllables/') or w['h'] in NOT_BY_PEOPLE: continue
+        f = dst / (hashlib.sha1(w['h'].encode()).hexdigest()[:10] + '.mp3')
+        if not f.exists() and (src / f"cmn-{w['h']}.mp3").exists():
+            dst.mkdir(exist_ok=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src / f"cmn-{w['h']}.mp3"), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', str(f)], check=True)
+        if f.exists(): old = w['a']; w['a'] = f'people/{f.stem}'; not any(x['a'] == old for x in words.values()) and names.pop(old, None)  # 们 is heard in 我们
     stories = read_stories(words)
     exams = []
     for lv in (1, 2):
@@ -119,6 +131,8 @@ def main():
         exams.append(ex)
     out = dict(units=units, words=words, exams=exams, stories=stories)
     more = read_more(words)
+    talk = read_scenes(words)
+    (ROOT / 'src/data/scenes.json').write_text(json.dumps(talk, ensure_ascii=False, separators=(',', ':')))
     culture = read_culture()
     library = json.loads((ROOT / 'src/data/library.json').read_text()) if (ROOT / 'src/data/library.json').exists() else []
     (ROOT / 'src/data').mkdir(exist_ok=True)
@@ -128,7 +142,7 @@ def main():
     print({k: len(v) for k, v in more.items()}, 'culture', sum(len(g['items']) for g in culture))
     print(len(units), 'units', len(words), 'words', sum(len(u['sentences']) for u in units), 'sentences', len(names), 'clips')
 
-    chars = set(json.dumps([out, more, library, culture], ensure_ascii=False)) | set((ROOT / 'tools/content/extra-chars.txt').read_text())
+    chars = set(json.dumps([out, more, library, culture, talk], ensure_ascii=False)) | set((ROOT / 'tools/content/extra-chars.txt').read_text())
     for p in (ROOT / 'src').rglob('*.[ts][sv][xg]*'): chars |= set(p.read_text())
     for p in (ROOT / 'src').rglob('*.ts'): chars |= set(p.read_text())
     txt = ROOT / '.notes/scratch/chars.txt'; txt.parent.mkdir(parents=True, exist_ok=True)
@@ -196,6 +210,11 @@ def read_more(words):
         if ln.startswith('#'):
             u, title, name, tip = [x.strip() for x in ln[1:].split('|')]
             grammar.append(dict(u=int(u), title=title, name=name, tip=tip, eg=[])); continue
+        # @ the pattern, ? why it is so, x what beginners say | what it should be | because
+        if ln[0] in '@?x' and ln[1] == ' ':
+            if ln[0] == 'x': wrong, right, note = [x.strip() for x in ln[2:].split('|')]; grammar[-1]['slip'] = dict(wrong=wrong, right=right, note=note)
+            else: grammar[-1]['form' if ln[0] == '@' else 'why'] = ln[2:].strip()
+            continue
         zh, en = [x.strip() for x in ln.split('=')]
         plain = zh.replace(' ', '')
         grammar[-1]['eg'].append(dict(tokens(zh, words, 'grammar'), en=en, a=speak(plain, 'f' if len(plain) % 2 else 'm', '-15%')))
@@ -274,6 +293,29 @@ def read_stories(words):
             if early: print('story', stories[-1]['id'], 'uses early:', early)
             stories[-1]['lines'].append(dict(who=who, t=t, p=as_said(t, [words[x]['p'] if x in words else EXTRA.get(x, x) for x in t]), en=en, a=speak(''.join(t), who, '-12%')))
     return stories
+
+
+def read_scenes(words):
+    """Places to talk, and what the three animals say when they are tapped."""
+    scenes, pals = [], {}
+    def line(x, voice, unit, **more):
+        zh, en = [y.strip() for y in x.split('=', 1)]
+        t = zh.split()
+        early = [y for y in t if y not in EXTRA and not re.match(r'[，。？！]', y) and words.get(y, dict(u=99))['u'] > unit]
+        if early: print('scene uses early:', early, zh)
+        return dict(t=t, p=as_said(t, [words[y]['p'] if y in words else EXTRA.get(y, y) for y in t]), en=en, **(dict(a=speak(''.join(t), voice, '-12%')) if voice else {}), **more)
+    pal = None
+    for ln in rows('scenes.txt'):
+        if ln.startswith('# ') and ln.count('|') == 5:
+            i, unit, en, zh, who, you = [x.strip() for x in ln[1:].split('|')]
+            scenes.append(dict(id=i, unit=int(unit), en=en, zh=zh, who=who, turns=[]))
+        elif ln.startswith('#'): continue
+        elif ln.startswith('! '): pal, voice = ln[2:].split(); pals[pal] = []
+        elif pal: pals[pal].append(line(ln, voice, 25))
+        elif ln[0] == '+': scenes[-1]['turns'][-1]['good'].append(line(ln[1:], you, scenes[-1]['unit']))
+        elif ln[0] == '~': x, why = ln[1:].split('|'); scenes[-1]['turns'][-1]['poor'].append(line(x, None, scenes[-1]['unit'], why=why.strip()))
+        else: scenes[-1]['turns'].append(dict(line(ln.split(':', 1)[1], who, scenes[-1]['unit']), good=[], poor=[]))
+    return dict(scenes=scenes, pals=pals)
 
 
 def spare():

@@ -97,3 +97,13 @@ The worst was in the numbers. Choosing 买 from four English words raised the sa
 The daily plan never mentioned characters that were due. A miss in a quiz did not reach the flashcards. A third tone before another third tone was marked wrong when you answered what you had just heard. Pressing Back on an open sheet left the whole lesson.
 
 Some advice I did not take. Writing fewer characters from memory would be quicker, but learning all of them is the point for me.
+
+## Telling tones
+
+I wanted the course to say which tone was wrong. The plan was to measure what each tone looks like on clips made by the speech model in ten voices, then compare. It caught half of the wrong tones, and I thought the method was bad.
+
+It was the clips. Asked for 名 on its own, a rising tone, the made voices often fall. The course had been teaching from the same voice. The collection its recorded syllables came from also has 8,596 words said by a person, so the shapes are now measured on those, and 232 words of the course are now heard from a person too.
+
+The rest was in following the pitch. A voice that falls fast or creaks at the bottom of a third tone loses its pitch for a moment, and that is exactly where the tone is. Looking for the smoothest way through several guesses, instead of trusting the best guess for each moment, found most of it again.
+
+On words it had not learned from it now accepts 94 right tones in 100 and catches about 80 wrong ones in 100. I chose the balance on purpose: being told off for a tone you said well is worse than a mistake that slips through.

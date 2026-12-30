@@ -4,7 +4,7 @@ The captions are an Android app. A box floats over whatever you are watching and
 
 ## Start
 
-1. Open Tingdong and tap **Set up and start**. Allow audio, and let it float over other apps.
+1. Open Tingdong and go through **Set up your phone**. It explains each permission, and fetches the speech model in the background. You find it again under *permissions and setup*.
 2. Android asks to share your screen. Choose the **entire screen**. It asks every time, and an app cannot skip that. Tingdong takes only the sound.
 3. Open a video with someone talking.
 
