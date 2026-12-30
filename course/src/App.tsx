@@ -5,7 +5,7 @@ import type { Exercise } from './lesson'
 import type { Skill } from './mind'
 import { bringIn, dueAll, dueChars, get, hearts, sample, streak, useStore, wordOf, type Step } from './store'
 import { phone, saved } from './phone'
-import { closeTop, Digits, Filters, Icon, spring, useTrap } from './ui'
+import { Art, closeTop, Digits, Filters, Icon, spring, useTrap } from './ui'
 import { CardsTab, Deck } from './screens/Cards'
 import { CharRun, Characters } from './screens/Characters'
 import { GrammarPage } from './screens/Grammar'
@@ -155,10 +155,10 @@ export function App() {
       {!ready ? <Welcome go={go} /> : <>
         <header className="top" inert={busy}><button className="logo" onClick={() => setTab('path')}><span lang="zh-CN">听懂</span> Tingdong</button>{sample && <span className="sample">Sample data</span>}
           {phone && <button className="stat live" onClick={() => phone!.captions()}><Icon n="sound" /> Captions</button>}
-          <button className="stat find" onClick={() => go({ t: 'page', page: 'dictionary' })} aria-label="Search the dictionary"><Icon n="search" /></button>
-          <span className="stat" aria-label={`${days} day streak`}><Icon n="flame" fill /> <Digits n={days} /></span>{lives && <span className="stat heart" aria-label={`${life} hearts`}><Icon n="heart" fill /> {life}</span>}</header>
+          <button className="stat find" onClick={() => go({ t: 'page', page: 'dictionary' })} aria-label="Search the dictionary"><Icon n="search" /><em>Search a word</em></button>
+          <span className="stat streak" aria-label={`${days} day streak`}><Icon n="flame" fill /> <Digits n={days} /><em>{days === 1 ? 'day in a row' : 'days in a row'}</em></span>{lives && <span className="stat heart" aria-label={`${life} hearts`}><Icon n="heart" fill /> {life}</span>}</header>
         <main key={tab} inert={busy}>{tab === 'path' ? <Path go={go} /> : tab === 'chars' ? <Characters go={go} /> : tab === 'cards' ? <CardsTab go={go} /> : tab === 'practise' ? <Practise go={go} /> : <Me go={go} />}</main>
-        <nav className="tabs" inert={busy}>{TABS.map(([t, n]) => { const b = t === 'cards' ? due : t === 'chars' ? dueC : 0; return <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>{tab === t && <motion.i layoutId="tab" transition={spring} />}<Icon n={t} size={26} /><span>{n}</span>{b > 0 && <b className="badge">{b > 99 ? '99+' : b}</b>}</button> })}</nav>
+        <nav className="tabs" inert={busy}>{TABS.map(([t, n]) => { const b = t === 'cards' ? due : t === 'chars' ? dueC : 0; return <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>{tab === t && <motion.i layoutId="tab" transition={spring} />}<Icon n={t} size={26} /><span>{n}</span>{b > 0 && <b className="badge">{b > 99 ? '99+' : b}</b>}</button> })}<Art name="cat_listen" className="tabs-art" /></nav>
       </>}
       <AnimatePresence>{stack.map(({ id, task }) => <Panel key={id} name={nameOf(task)}><Suspense fallback={null}>{view(task)}</Suspense></Panel>)}</AnimatePresence>
     </div></>
