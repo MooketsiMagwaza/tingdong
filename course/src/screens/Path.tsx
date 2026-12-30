@@ -1,18 +1,21 @@
 import { motion } from 'motion/react'
 import { useRef, useState } from 'react'
 import { nodes, units, words, type PathNode, type Unit } from '../content'
-import { CARDS_AT_ONCE, CHARS_AT_ONCE, dueAll, dueChars, FULL, get, minutes, newChars, plan, reached, sayable, today, useStore, type Todo } from '../store'
+import { CARDS_AT_ONCE, CHARS_AT_ONCE, dueAll, dueChars, FULL, get, knowsTones, minutes, newChars, plan, reached, sayable, today, useStore, type Todo } from '../store'
 import { shuffle } from '../lesson'
 import { grammar, charList } from '../more'
 import { MIXED } from '../quiz'
 import { Art, Button, Digits, Icon, Mark, Ring, Sheet, Say, spring } from '../ui'
+import { Pal } from '../pal'
+import { Keep } from '../keep'
 import { Point } from './Grammar'
 import { poolFor } from './Quiz'
 import { WordSheet } from './Words'
 import type { ToneMode } from './Tones'
-import type { Go } from '../App'
+import type { Go, Task } from '../App'
+import { Rail } from './Rail'
 
-const TONES = ['orange', 'green', 'pink', 'sage', 'ink']
+const TONES = ['orange', 'amber', 'pink', 'sage', 'ink']
 const X = [0, 62, 88, 40, -34, -76]
 
 export function Path({ go }: { go: Go }) {
@@ -20,7 +23,7 @@ export function Path({ go }: { go: Go }) {
   const [pick, setPick] = useState<PathNode | null>(null), [tips, setTips] = useState<Unit | null>(null), [word, setWord] = useState<string | null>(null), [jump, setJump] = useState<Unit | null>(null)
   const here = useRef<HTMLDivElement>(null)
   const next = nodes[at]
-  const steps = useStore(plan), todo = steps.find((x) => !x.done), open = (n: PathNode) => go(n.kind === 'cards' ? { t: 'deck', list: n.words, id: n.id, step: 'lesson' } : { t: 'node', node: n })
+  const steps = useStore(plan), todo = steps.find((x) => !x.done), open = (n: PathNode) => { const t: Task = n.kind === 'cards' ? { t: 'deck', list: n.words, id: n.id, step: 'lesson' } : { t: 'node', node: n }; go(knowsTones(get()) ? t : { t: 'first', then: t }) }
   const doneN = steps.filter((x) => x.done).length, left = minutes(steps), owed = useStore((s) => dueAll(s).length), full = !steps.some((x) => x.id === 'lesson')
   const begin = (x: Todo) => {
     const s = get()
@@ -31,6 +34,7 @@ export function Path({ go }: { go: Go }) {
       if (due.length) return go({ t: 'chars', list: due.slice(0, CHARS_AT_ONCE), mode: 'review', then: fresh })
       return go(fresh.length ? { t: 'chars', list: fresh, mode: 'learn' } : { t: 'chars', list: shuffle(charList).slice(0, 5).map((c) => c.c), mode: 'review' })
     }
+    if (x.mode === 'first') return go({ t: 'first' })
     if (x.id === 'ears') return go(x.mode!.startsWith('s:') ? { t: 'sounds', at: Number(x.mode!.slice(2)) } : { t: 'tonerun', mode: x.mode as ToneMode })
     if (x.id === 'speak') { const all = sayable(s), u = next.unit, near = all.filter((l) => l.t.some((h) => words[h] && words[h].u >= u - 2)); return go({ t: 'speakrun', name: 'Say it out loud', items: shuffle([...shuffle(near).slice(0, 7), ...shuffle(all.filter((l) => !near.includes(l)))].slice(0, 10)), step: 'speak' }) }
     if (x.id === 'story') return go({ t: 'page', page: 'stories', open: x.mode })
@@ -38,19 +42,20 @@ export function Path({ go }: { go: Go }) {
   }
   return (
     <div className="path">
-      <section className="today">
-        <div className="today-top"><div><h1>{!todo ? 'Today is done.' : !doneN && !day.xp ? 'Ready when you are.' : steps.length - doneN <= 2 ? 'Nearly there.' : 'Good start.'}</h1>
+      <div className="side"><section className="today">
+        <div className="today-top"><div><h1>{!todo ? 'Today is done.' : !doneN && !day.xp ? 'Ready when you are.' : doneN > 1 && steps.length - doneN <= 2 ? 'Nearly there.' : 'Good start.'}</h1>
           <p className="scrawl">{!todo ? 'see you tomorrow!' : `about ${left} minutes ${doneN ? 'to go' : 'today'}`}</p></div>
           <Ring pct={(doneN / steps.length) * 100} size={96} thick={12}><b><Digits n={doneN} />/{steps.length}</b></Ring></div>
         <ol className="plan-list">{steps.map((x) => <li key={x.id}><button className={x.done ? 'done' : x === todo ? 'now' : ''} onClick={() => begin(x)}><span className="tick">{x.done ? <Mark ok size={30} still /> : <i />}</span><b>{x.name}</b>{!x.done && (x.id === 'lesson' || x.note) && <small>{x.id === 'lesson' ? `Unit ${next.unit}, ${next.label.toLowerCase()}` : x.note}</small>}<Icon n="arrow" size={18} /></button></li>)}</ol>
         {full && <p className="hint">{owed > FULL ? `${owed} cards are due, so there’s no new lesson in today’s plan. Reviews keep what you have. You can still open one on the path.` : 'Reviews came first today. New lessons are back tomorrow.'}</p>}
-        <Button onClick={() => (todo ? begin(todo) : open(next))}>{todo ? (doneN || day.xp ? 'Keep going' : 'Start today') : 'One more lesson'}</Button>
+        <div className="go-row"><Button onClick={() => (todo ? begin(todo) : open(next))}>{todo ? (doneN || day.xp ? 'Keep going' : 'Start today') : 'One more lesson'}</Button><button className="swipe-btn" onClick={() => go({ t: 'page', page: 'flow' })} aria-label="Swipe through words"><Icon n="up" size={26} /><small>Swipe</small></button></div>
         {at > 3 && <button className="later" onClick={() => here.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })}>Show my place on the path</button>}
       </section>
+      <Pal /><Keep /></div>
       {units.map((u) => {
         const own = nodes.map((n, i) => [n, i] as const).filter(([n]) => n.unit === u.n), first = own[0][1], locked = first > at
         return (
-          <section key={u.n} className="unit">
+          <section key={u.n} className="unit" id={`unit-${u.n}`}>
             {(u.n === 1 || u.n === 16) && <h2 className="stage">HSK {u.level}<span className="scrawl">{u.level === 1 ? 'first 294 words' : '197 words more'}</span></h2>}
             <header className={`banner ${TONES[(u.n - 1) % 5]}`}>
               <div><h3>{u.n}. {u.title}</h3><p>{u.blurb}</p><b className="hz" lang="zh-CN">{u.zh}</b></div><Art name={`u${u.n}`} className="unit-art" />
@@ -75,6 +80,7 @@ export function Path({ go }: { go: Go }) {
             </div>
           </section>)
       })}
+      <Rail here={next?.unit ?? 1} />
       <Sheet open={!!pick} onClose={() => setPick(null)} label="Lesson">
         {pick && <div className="stack"><h2>{units[pick.unit - 1].title}, {pick.label.toLowerCase()}</h2>
           <p>{pick.kind === 'cards' ? 'Flip through the words so far in this unit.' : pick.kind === 'check' ? 'Everything in the unit, mixed up.' : 'New in this lesson:'}</p>

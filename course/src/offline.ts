@@ -8,10 +8,14 @@ const tell = (s: Partial<Saved>) => { now = { ...now, ...s }; heard.forEach((f) 
 export const useOffline = () => useSyncExternalStore((f) => { heard.add(f); return () => heard.delete(f) }, () => now)
 
 const AT_ONCE = 5
+/** The answer to "keep it on this device?". Nothing is fetched ahead before somebody says yes. */
+const KEY = 'offline'
+export const answer = () => { try { return localStorage.getItem(KEY) } catch { return 'no' } }
+export function decide(yes: boolean) { try { localStorage.setItem(KEY, yes ? 'yes' : 'no') } catch { /* private window */ } tell({}); if (yes) void collect(true) }
 let running = false
 /** Mobile data is never used for this unless `asked`. */
 export async function collect(asked = false) {
-  if (running || !('serviceWorker' in navigator) || !('caches' in window)) return
+  if ((!asked && answer() !== 'yes') || running || !('serviceWorker' in navigator) || !('caches' in window)) return
   running = true
   try {
     await navigator.serviceWorker.ready

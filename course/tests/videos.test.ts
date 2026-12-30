@@ -24,8 +24,9 @@ test('taking it off the list takes its cards too, but not those of the course', 
   assert.equal(S.get().cards['辣椒'], undefined); assert.ok(S.get().cards['谢谢'])
   assert.ok(!S.dueAll(S.get(), Date.now() + 400 * DAY).some((k) => k.includes('辣椒')))
 })
-test('the words said most often come first', () => {
-  const first = S.newWords({ ...S.get(), cards: {} }, 25), f = first.map((h) => words[h].f)
+test('somebody who begins gets the words of the first lesson', () => { assert.deepEqual(S.newWords({ ...S.get(), cards: {} }, 2), ['你', '好']) })
+test('later the words said most often come first', () => {
+  const odd = Object.fromEntries([...allWords].sort((a, b) => a.f - b.f).slice(0, 40).map((w) => [w.h, S.get().cards[w.h]])), first = S.newWords({ ...S.get(), cards: odd }, 25), f = first.map((h) => words[h].f)
   assert.deepEqual(f, [...f].sort((a, b) => b - a))
   for (const h of ['在', '这', '说', '知道', '去', '就']) assert.ok(first.includes(h), h)
   assert.ok(share(first) > 0.28, `25 words are ${share(first)} of speech`)

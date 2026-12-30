@@ -13,9 +13,9 @@ export function Welcome({ go }: { go: Go }) {
   const done = () => set({ onboarded: true })
   return (
     <AnimatePresence mode="wait" initial={false}>
-      {step === 0 && <motion.section key="a" className="welcome" {...slide}>
+      {step === 0 && <motion.section key="a" className="welcome first" {...slide}>
         <div className="scribble tl">慢慢来<br />little by<br />little<i /></div>
-        <motion.div initial={{ y: 40, scale: 0.94 }} animate={{ y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 15 }}><Art name="hero" className="hero" alt="A reader peeking over a book titled 你好, surrounded by floating Chinese books" /></motion.div>
+        <motion.div className="hero-room" initial={{ y: 40, scale: 0.94 }} animate={{ y: 0, scale: 1 }} transition={{ type: 'spring', stiffness: 160, damping: 15 }}><Art name="hero" className="hero" alt="A reader peeking over a book titled 你好, surrounded by floating Chinese books" /></motion.div>
         <h1>People who<br />speak Chinese <em>started with nǐ hǎo.</em></h1>
         <p>All of HSK 1 and 2: 491 words, 371 characters, every tone. From the 2026 word lists, a little each day.</p>
         <Button onClick={() => setStep(1)}>Let's go</Button>

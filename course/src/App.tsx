@@ -19,6 +19,12 @@ import type { Say2 } from './screens/Speak'
 import type { ToneMode } from './screens/Tones'
 
 /** Screens that open from another one load after the first is on show, so the app starts sooner. */
+const loadFirst = () => import('./screens/First')
+const First = lazy(() => loadFirst().then((m) => ({ default: m.First })))
+const loadFlow = () => import('./screens/Flow')
+const Flow = lazy(() => loadFlow().then((m) => ({ default: m.Flow })))
+const loadScenes = () => import('./screens/Scenes')
+const Scenes = lazy(() => loadScenes().then((m) => ({ default: m.Scenes })))
 const loadPairs = () => import('./screens/Pairs')
 const Pairs = lazy(() => loadPairs().then((m) => ({ default: m.Pairs })))
 const loadPlace = () => import('./screens/Place')
@@ -50,22 +56,22 @@ const ToneLab = lazy(() => loadTones().then((m) => ({ default: m.ToneLab })))
 const ToneRun = lazy(() => loadTones().then((m) => ({ default: m.ToneRun })))
 const loadWatch = () => import('./screens/Watch')
 const Watch = lazy(() => loadWatch().then((m) => ({ default: m.Watch })))
-const rest = [loadPairs, loadPlace, loadSounds, loadCulture, loadDictionary, loadLibrary, loadSpeak, loadMind, loadMistakes, loadStories, loadTests, loadTones, loadWatch]
+const rest = [loadFirst, loadFlow, loadScenes, loadPairs, loadPlace, loadSounds, loadCulture, loadDictionary, loadLibrary, loadSpeak, loadMind, loadMistakes, loadStories, loadTests, loadTones, loadWatch]
 
 type Tab = 'path' | 'chars' | 'cards' | 'practise' | 'me'
 export type QuizPlan = { name: string; pool: string[]; skills: Skill[]; count: number; fixed?: Exercise[]; push?: number; step?: Step; level?: 1 | 2 }
-export type Page = 'quiz' | 'tones' | 'speak' | 'listen' | 'phrases' | 'stories' | 'grammar' | 'mistakes' | 'mind' | 'library' | 'watch' | 'exams' | 'dictionary' | 'culture' | 'sounds' | 'pairs'
+export type Page = 'quiz' | 'tones' | 'speak' | 'listen' | 'phrases' | 'stories' | 'grammar' | 'mistakes' | 'mind' | 'library' | 'watch' | 'exams' | 'dictionary' | 'culture' | 'sounds' | 'pairs' | 'flow' | 'scenes'
 export type Task = { t: 'node'; node: PathNode } | { t: 'skip'; unit: number } | { t: 'deck'; list: string[]; id?: string; step?: Step } | { t: 'exam'; level: 1 | 2; relaxed: boolean }
-  | { t: 'chars'; list: string[]; mode: 'learn' | 'review'; then?: string[] } | { t: 'quizrun'; plan: QuizPlan } | { t: 'tonerun'; mode: ToneMode } | { t: 'speakrun'; name: string; items: Say2[]; step?: Step } | { t: 'page'; page: Page; open?: string } | { t: 'sounds'; at: number } | { t: 'place' }
+  | { t: 'chars'; list: string[]; mode: 'learn' | 'review'; then?: string[] } | { t: 'quizrun'; plan: QuizPlan } | { t: 'tonerun'; mode: ToneMode } | { t: 'speakrun'; name: string; items: Say2[]; step?: Step } | { t: 'page'; page: Page; open?: string } | { t: 'sounds'; at: number } | { t: 'place' } | { t: 'first'; then?: Task }
 export type Go = (t: Task) => void
 const TABS: [Tab, string][] = [['path', 'Path'], ['chars', 'Characters'], ['cards', 'Cards'], ['practise', 'Practise'], ['me', 'You']]
-const PAGES: Page[] = ['quiz', 'tones', 'speak', 'listen', 'phrases', 'stories', 'grammar', 'mistakes', 'mind', 'library', 'watch', 'exams', 'dictionary', 'culture', 'sounds', 'pairs']
+const PAGES: Page[] = ['quiz', 'tones', 'speak', 'listen', 'phrases', 'stories', 'grammar', 'mistakes', 'mind', 'library', 'watch', 'exams', 'dictionary', 'culture', 'sounds', 'pairs', 'flow', 'scenes']
 
 /** Where the last press happened, so a panel can grow out of the thing that opened it. */
 let from: DOMRect | null = null
 if (typeof document !== 'undefined') document.addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest?.('button, [role=button]'); if (b) from = b.getBoundingClientRect() }, true)
 const inset = (r: DOMRect | null) => {
-  const w = Math.min(460, innerWidth), left = (innerWidth - w) / 2, h = innerHeight, m = (n: number) => `${Math.max(0, Math.round(n))}px`
+  const w = innerWidth < 760 ? Math.min(460, innerWidth) : innerWidth, left = (innerWidth - w) / 2, h = innerHeight, m = (n: number) => `${Math.max(0, Math.round(n))}px`
   if (!r || r.bottom < 0 || r.top > h) return `inset(${m(h * 0.4)} ${m(w * 0.2)} ${m(h * 0.4)} ${m(w * 0.2)} round 14px)`
   return `inset(${m(r.top)} ${m(left + w - r.right)} ${m(h - r.bottom)} ${m(r.left - left)} round 14px)`
 }
@@ -120,12 +126,15 @@ export function App() {
       case 'exams': return <Tests go={go} onBack={back} />
       case 'culture': return <Culture onBack={back} />
       case 'sounds': return <Sounds go={go} onBack={back} />
+      case 'flow': return <Flow onExit={back} />
+      case 'scenes': return <Scenes onBack={back} />
       case 'pairs': return <Pairs onBack={back} />
       case 'dictionary': return <Dictionary onBack={back} />
     }
   }
   const view = (task: Task) => {
     switch (task.t) {
+      case 'first': return <First onExit={back} onDone={() => (task.then ? swap(task.then) : back())} />
       case 'node': return <Lesson node={task.node} onExit={back} toCards={toCards} />
       case 'skip': return <Lesson skip={task.unit} onExit={back} toCards={toCards} />
       case 'deck': return <Deck list={task.list} nodeId={task.id} step={task.step} onExit={back} />

@@ -27,9 +27,20 @@ Open `/?sample` to see it with a made-up learner. That never touches saved progr
 
 ## Content
 
-Everything taught lives in `tools/content/*.txt`. After an edit, `npm run content` rebuilds the data and the fonts, and says how many clips are new. It needs `uv`, the Noto CJK fonts and, for the syllables, a clone of Audio-CMN in `.notes/scratch/cmn/repo`.
+Everything taught lives in `tools/content/*.txt`. After an edit, `npm run content` rebuilds the data and the fonts, and says how many clips are new. It needs `uv`, the Noto CJK fonts and, for the recorded syllables and words, a clone of Audio-CMN in `.notes/scratch/cmn/repo`.
 
-New clips are made with `tools/open_voices.py`, on your own computer. It uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), and has each clip written down again by the captions' speech model to catch the ones that went wrong. Words of one syllable are not made: a person says them.
+New clips are made with `tools/open_voices.py`, on your own computer. It uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), and has each clip written down again by the captions' speech model to catch the ones that went wrong. Most single words are not made: a person says them.
+
+## Tones
+
+`src/tone.ts` follows the pitch of a recording and holds each syllable against the shape of the four tones. The shapes come from recordings of a person, measured by `tools/tone_shapes.mjs`, which also tests them on 330 words it did not learn from and on a second voice:
+
+| First time it hears the voice | Right tones accepted | Wrong tones caught |
+|---|---|---|
+| New words | 94.4% | 81.8% |
+| New words, another speaker (single syllables) | 93.1% | 79.3% |
+
+A wrong tone here is a right recording held against another tone. How it does with learners has not been measured. Both speakers sound clear and recorded in quiet, so expect less in a noisy room.
 
 ## Where it comes from
 
@@ -38,7 +49,7 @@ New clips are made with `tools/open_voices.py`, on your own computer. It uses [K
 | Word lists | [complete-hsk-vocabulary](https://github.com/drkameleon/complete-hsk-vocabulary), checked against it | MIT |
 | Example sentences | [Tatoeba](https://tatoeba.org), 545 checked one by one, each linked to its original | CC BY 2.0 FR |
 | How often a word is said | [FrequencyWords](https://github.com/hermitdave/FrequencyWords), from film and television | CC BY-SA 4.0 |
-| Recorded syllables | [Audio-CMN](https://github.com/hugolpz/audio-cmn) | CC BY-SA 4.0 |
+| Recorded syllables and words | [Audio-CMN](https://github.com/hugolpz/audio-cmn) | CC BY-SA 4.0 |
 | The other voices | [Kokoro 82M v1.1 zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | Apache 2.0 |
 | Picture books | [Global African Storybook Project](https://github.com/global-asp) | CC BY |
 | Headlines | [Chinese Wikipedia](https://zh.wikipedia.org), fetched when the Library opens | CC BY-SA 4.0 |

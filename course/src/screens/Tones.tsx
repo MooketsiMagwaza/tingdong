@@ -23,7 +23,7 @@ const DEMO = ['ma', 'yi', 'tang', 'qing', 'shu', 'guo']
 /** The clip of a word, or of a short line of the course. */
 const clip = (t: string) => units.flatMap((u) => u.sentences).find((s) => s.t.join('').replace(/[，。？！、]/g, '') === t)?.a ?? words[t]?.a ?? ''
 export function ToneLab({ go, onBack }: { go: Go; onBack: () => void }) {
-  const [syl, setSyl] = useState('ma'), [on, setOn] = useState(0), t = useStore((s) => s.tones), acc = t.map((r, i) => { const n = r.reduce((a, b) => a + b, 0); return n ? r[i] / n : null })
+  const [syl, setSyl] = useState('ma'), [on, setOn] = useState(0), t = useStore((s) => s.tones), said = useStore((s) => s.spoken), acc = t.map((r, i) => { const n = r.reduce((a, b) => a + b, 0); return n ? r[i] / n : null })
   const hear = (n: number) => { setOn(n); void play(`syllables/${syl}${n}`) }
   const all = async () => { for (const n of [1, 2, 3, 4]) { setOn(n); await play(`syllables/${syl}${n}`) } }
   const game = (mode: ToneMode, title: string, note: string) => <button className="game" onClick={() => go({ t: 'tonerun', mode })}><span><b>{title}</b><small>{note}</small></span><Icon n="arrow" /></button>
@@ -35,6 +35,7 @@ export function ToneLab({ go, onBack }: { go: Go; onBack: () => void }) {
     <h2>Train your ear</h2>
     {game('one', 'One syllable', 'Recorded by a person. Which tone was it?')}{game('word', 'Inside a word', 'Name the tone of one character')}{game('pair', 'Tone pairs', 'Two syllables, two tones, one shape')}{game('rule', 'Tones that change', '你好 isn’t said the way it’s written')}{game('sound', 'Sounds you mix up', 'zh or j, sh or x, u or ü')}
     <h2>How you’re doing</h2><div className="tone-acc">{acc.map((a, i) => <div key={i}><Shape t={i + 1} w={34} /><Meter v={a ?? 0} label={`${FOUR[i][0]} tone`} /><b>{a === null ? '–' : `${Math.round(a * 100)}%`}</b></div>)}</div><p className="hint">Rounds lean towards the tones you miss.</p>
+    {said.some((r) => r.some(Boolean)) && <><h2>When you say them</h2><div className="tone-acc">{said.map((r, i) => { const n = r.reduce((a, b) => a + b, 0), a = n ? r[i] / n : null; return <div key={i}><Shape t={i + 1} w={34} /><Meter v={a ?? 0} label={`${FOUR[i][0]} tone said`} /><b>{a === null ? '–' : `${Math.round(a * 100)}%`}</b></div> })}</div></>}
     <h2>Three rules that change tones</h2>
     <div className="rule"><b lang="zh-CN">你好</b><p>Two third tones in a row: the first one rises. Written nǐ hǎo, said ní hǎo.</p><Say small a={clip('你好')} label="nǐ hǎo" /></div>
     <div className="rule"><b lang="zh-CN">不</b><p>不 falls, until another falling tone follows. Then it rises: bù hǎo, but bú shì.</p><Say small a={clip('不')} label="bù" /></div>
@@ -82,5 +83,5 @@ export function ToneRun({ mode, onExit, again }: { mode: ToneMode; onExit: () =>
     <motion.div className="stage-area" key={i} initial={{ x: 40, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 320, damping: 30 }}><h2 className="ask">{q.ask}</h2>
       <div className="prompt">{q.show && <span className={/[a-z]/.test(q.show) ? 'py big-py' : 'hz big'} lang="zh-CN">{q.show}</span>}<Say a={q.a} label="Play it again" /></div>
       {q.options ? <Options locked={!!got} right={q.right} items={q.options} onPick={pick} /> : <ToneOptions right={Number(q.right)} locked={!!got} onPick={(t) => pick(String(t))} />}</motion.div>
-    {got && <motion.footer className={`verdict ${ok ? 'ok' : 'no'}`} initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }} role="status"><div className="verdict-top"><Mark ok={ok} /><h2>{say}</h2></div><p>{q.note}</p><Button tone={ok ? 'paper' : 'ink'} onClick={() => { setGot(null); setI(i + 1) }}>Continue</Button></motion.footer>}</div>
+    {got && <motion.footer className={`verdict ${ok ? 'ok' : 'no'}`} initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }} role="status"><div className="verdict-top"><Mark ok={ok} /><h2>{say}</h2></div><p>{q.note}</p><Button onClick={() => { setGot(null); setI(i + 1) }}>Continue</Button></motion.footer>}</div>
 }
