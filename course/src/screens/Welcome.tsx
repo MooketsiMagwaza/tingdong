@@ -21,7 +21,7 @@ export function Welcome({ go }: { go: Go }) {
         <Button onClick={() => setStep(1)}>Let's go</Button>
       </motion.section>}
       {step === 1 && <motion.section key="b" className="welcome plan" {...slide}>
-        <h1>Where do you<br />want to begin?</h1>
+        <h1>Where do you <br />want to begin?</h1>
         <Choices go={go} />
         <Button onClick={() => (phone ? done() : setStep(2))}>Sounds good</Button>
       </motion.section>}

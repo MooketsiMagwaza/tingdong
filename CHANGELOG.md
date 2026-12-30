@@ -11,7 +11,7 @@
 - **Your tones, checked**: say a word and see which syllable was off, and what it sounded like.
 - **Out and about**: eight places where somebody talks to you and you answer.
 - Most single words are now said by a person instead of a speech model. Everybody who talks keeps one voice.
-- On a tablet the tabs stand at the side, and on a laptop today's plan is beside the path. Buttons have smooth edges.
+- On a tablet the tabs stand at the side. On a laptop today's plan is beside the path, answers stand two by two, and a lesson fits a low window without scrolling. Buttons have smooth edges.
 
 ### While you watch
 
