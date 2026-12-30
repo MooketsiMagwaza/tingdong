@@ -21,7 +21,7 @@ magick "$work/course.png" -quality 88 $out/course.webp; magick "$work/practise.p
 for f in home live word chinese-only blocked small; do magick $screens/$f.png -resize 540x -colors 256 -strip -define png:exclude-chunks=date,time $out/$f.png; done
 # For the portfolio, which has a repository of its own.
 mkdir -p dist/portfolio
-for f in cover course screens word saved; do page "portfolio-$f" 1440,1080 "portfolio.html?$f"; done
-for f in cover course screens word saved; do magick "$work/portfolio-$f.png" -quality 86 dist/portfolio/$f.webp; done
+for f in cover course screens word saved culture; do page "portfolio-$f" 1440,1080 "portfolio.html?$f"; done
+for f in cover course screens word saved culture; do magick "$work/portfolio-$f.png" -quality 86 dist/portfolio/$f.webp; done
 magick "$work/portfolio-cover.png" -resize 640x -quality 84 dist/portfolio/cover-sm.webp
 ls -la $out dist/portfolio
