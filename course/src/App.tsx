@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { PathNode } from './content'
+import { words, type PathNode } from './content'
+import { play } from './audio'
 import type { Exercise } from './lesson'
 import type { Skill } from './mind'
 import { bringIn, dueAll, dueChars, get, hearts, sample, streak, useStore, wordOf, type Step } from './store'
@@ -15,6 +16,7 @@ import { Path } from './screens/Path'
 import { Practise } from './screens/Practise'
 import { QuizRun, QuizSetup } from './screens/Quiz'
 import { Welcome } from './screens/Welcome'
+import { WordSheet } from './screens/Words'
 import type { Say2 } from './screens/Speak'
 import type { ToneMode } from './screens/Tones'
 
@@ -101,6 +103,9 @@ export function App() {
   }, [])
   // The phone's own back button closes what is on top, then goes to the first tab, then leaves the app.
   useEffect(() => { (window as { goBack?: () => boolean }).goBack = () => { if (closeTop()) return true; if (stack.length) { setStack((s) => s.slice(0, -1)); return true } if (tab !== 'path') { setTab('path'); return true } return false } }, [stack.length, tab])
+  // Tapping the word of the day on the phone's home screen lands here.
+  const [word, setWord] = useState<string | null>(null)
+  useEffect(() => { (window as { openWord?: (h: string) => void }).openWord = (h) => { if (!get().onboarded || !words[h]) return; setWord(h); void play(words[h].a) } }, [])
   const top = stack[stack.length - 1]?.task
   useEffect(() => { history.replaceState(null, '', `#${top?.t === 'page' ? top.page : tab}`) }, [tab, top])
   useEffect(() => { document.documentElement.classList.remove('scrolled') }, [tab, top])
@@ -161,5 +166,5 @@ export function App() {
         <nav className="tabs" inert={busy}>{TABS.map(([t, n]) => { const b = t === 'cards' ? due : t === 'chars' ? dueC : 0; return <button key={t} aria-current={tab === t ? 'page' : undefined} onClick={() => setTab(t)}>{tab === t && <motion.i layoutId="tab" transition={spring} />}<Icon n={t} size={26} /><span>{n}</span>{b > 0 && <b className="badge">{b > 99 ? '99+' : b}</b>}</button> })}<Art name="cat_listen" className="tabs-art" /></nav>
       </>}
       <AnimatePresence>{stack.map(({ id, task }) => <Panel key={id} name={nameOf(task)}><Suspense fallback={null}>{view(task)}</Suspense></Panel>)}</AnimatePresence>
-    </div></>
+    </div><WordSheet h={word} onClose={() => setWord(null)} /></>
 }

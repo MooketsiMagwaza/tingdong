@@ -29,7 +29,13 @@ Open `/?sample` to see it with a made-up learner. That never touches saved progr
 
 Everything taught lives in `tools/content/*.txt`. After an edit, `npm run content` rebuilds the data and the fonts, and says how many clips are new. It needs `uv`, the Noto CJK fonts and, for the recorded syllables and words, a clone of Audio-CMN in `.notes/scratch/cmn/repo`.
 
-New clips are made with `tools/open_voices.py`, on your own computer. It uses [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh), and has each clip written down again by the captions' speech model to catch the ones that went wrong. Most single words are not made: a person says them.
+Most single words are recordings of a person. The sentences are made on your own computer with [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh):
+
+- `tools/lines.py` collects them with their pinyin.
+- `tools/spoken.py` turns the pinyin into the tones people say, such as *hén hǎo* for 很好.
+- `tools/record.py` gives the voice exactly those sounds. Left to itself it reads character by character and gets some wrong. The captions' speech model then writes each clip down again, and the tones of short ones are heard by the course's own check. What went wrong is said again.
+
+`tools/open_voices.py` is only for the English lines.
 
 ## Tones
 
@@ -50,6 +56,7 @@ A wrong tone here is a right recording held against another tone. How it does wi
 | Example sentences | [Tatoeba](https://tatoeba.org), 545 checked one by one, each linked to its original | CC BY 2.0 FR |
 | How often a word is said | [FrequencyWords](https://github.com/hermitdave/FrequencyWords), from film and television | CC BY-SA 4.0 |
 | Recorded syllables and words | [Audio-CMN](https://github.com/hugolpz/audio-cmn) | CC BY-SA 4.0 |
+| Ten more words | [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Lingua_Libre_pronunciation-cmn), named in `THIRD_PARTY.md` | CC0, CC BY-SA 4.0 |
 | The other voices | [Kokoro 82M v1.1 zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | Apache 2.0 |
 | Picture books | [Global African Storybook Project](https://github.com/global-asp) | CC BY |
 | Headlines | [Chinese Wikipedia](https://zh.wikipedia.org), fetched when the Library opens | CC BY-SA 4.0 |

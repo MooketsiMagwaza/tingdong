@@ -6,7 +6,7 @@ import { mixedWith } from '../quiz'
 import { inWords, strength } from '../srs'
 import { addCards, useStore } from '../store'
 import { canHear, SayIt } from '../ear'
-import { Ruby, Say, Shadow, Sheet, ToneMarks } from '../ui'
+import { Icon, Ruby, Say, Shadow, Sheet, ToneMarks } from '../ui'
 
 export const LEVELS = ['Not met', 'New', 'Learning', 'Familiar', 'Solid']
 export function WordSheet({ h, onClose }: { h: string | null; onClose: () => void }) {
@@ -21,6 +21,7 @@ export function WordSheet({ h, onClose }: { h: string | null; onClose: () => voi
         <div className="py">{w.p}</div>
         <div className="gl">{w.g}</div>
         <Say a={w.a} label={w.h} />
+        <p className="voice">{w.a.includes('/') ? <><Icon n="check" size={15} /> Said by a person.</> : 'Computer voice.'} Hear people use it: <a href={`https://youglish.com/pronounce/${encodeURIComponent(w.h)}/chinese`} target="_blank" rel="noreferrer">in videos</a>, <a href={`https://forvo.com/word/${encodeURIComponent(w.h)}/#zh`} target="_blank" rel="noreferrer">word by word</a></p>
         {w.say && <p className="hint">Heard in a phrase, because this word is light on its own: {w.say}</p>}
         <ToneMarks w={w} />
         {(card || know) && <p className="sure"><i style={{ width: `${recall(s, w.h, Date.now()) * 100}%` }} /><span>{Math.round(recall(s, w.h, Date.now()) * 100)}% sure you’d know it today{know ? `, ${know.ok} of ${know.n} right` : ''}</span></p>}

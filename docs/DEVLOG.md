@@ -107,3 +107,17 @@ It was the clips. Asked for 名 on its own, a rising tone, the made voices often
 The rest was in following the pitch. A voice that falls fast or creaks at the bottom of a third tone loses its pitch for a moment, and that is exactly where the tone is. Looking for the smoothest way through several guesses, instead of trusting the best guess for each moment, found most of it again.
 
 On words it had not learned from it now accepts 94 right tones in 100 and catches about 80 wrong ones in 100. I chose the balance on purpose: being told off for a tone you said well is worse than a mistake that slips through.
+
+## The wrong tones were mine
+
+A friend who tried the course loved the look and wouldn't use it: some words had the wrong tone, and hearing them again and again would teach them wrong. They were right.
+
+There were two mistakes. The speech model was given characters and worked out the tones by itself, one character at a time. 很长 came out with the *zhǎng* that means to grow, 朋友 lost its light ending, and 很好 kept two low tones that nobody says. In 454 of 1,161 lines at least one tone it was told differed from what people say. The course knows its own pinyin, so the voice is now told exactly that.
+
+That changed almost nothing. With exact tones the course's own tone check still heard only 68 in 100 as right, where it hears 95 in 100 for a person. I first suspected the check, but a second program for measuring pitch drew the same picture: the voice dropped at the end of nearly every clip, so a high level tone ended like a falling one.
+
+The model has a hundred Chinese voices, and I had chosen by whether the words were understood, never by the tones. The voice I used most got 34 in 100 right. The best ones get between 80 and 90. Those speak now, and a short line whose tones are heard wrong is said again.
+
+On 103 short lines the check now hears 92.5 tones in 100 as right, where the old recordings of the same lines got 68.9. That flatters it a little, because the same check chose the best take. Longer sentences it cannot judge, and a computer voice is still not a person, so the app says which one you hear and links to people saying the word.
+
+The check had been in the project for days. I had only ever pointed it at the learner.

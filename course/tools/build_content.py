@@ -10,8 +10,7 @@ SRC = ROOT / 'tools/content'
 AUDIO = ROOT / 'public/audio'
 WHO = ('f', 'm', 'en', 'lin', 'mei', 'an', 'bo', 'tao', 'kai')
 # One character, several readings: say a short phrase so the right one is heard.
-SAY = {'得': '跑得快', '地': '慢慢地', '着': '坐着', '了': '好了', '过': '去过', '还': '还有', '都': '都是', '长': '很长',
-       '只': '只有', '教': '教中文', '们': '我们', '的': '我的', '吧': '走吧', '呢': '你呢', '吗': '好吗', '啊': '好啊', '好': '你好', '正': '正在'}
+SAY = {'得': '跑得快', '地': '慢慢地', '着': '坐着', '了': '好了', '过': '去过', '们': '我们', '的': '我的', '吧': '走吧', '呢': '你呢', '吗': '好吗', '啊': '好啊'}
 EXTRA = {'小月': 'Xiǎoyuè', '北京': 'Běijīng', '上海': 'Shànghǎi', '每天': 'měitiān', '没': 'méi', '王': 'Wáng', '难': 'nán', '慢慢': 'mànmàn', '看看': 'kànkan', '美国': 'Měiguó',
          '吃饭': 'chīfàn', '一下': 'yíxià', '看书': 'kànshū', '回家': 'huíjiā', '下雪': 'xiàxuě', '贵姓': 'guìxìng', '不用': 'búyòng', '又': 'yòu', '这种': 'zhèzhǒng',
          '错过': 'cuòguò', '过生日': 'guò shēngrì', '些': 'xiē', '点儿': 'diǎnr', '十分': 'shífēn',
@@ -19,7 +18,7 @@ EXTRA = {'小月': 'Xiǎoyuè', '北京': 'Běijīng', '上海': 'Shànghǎi', '
 MARKS = {'\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4}
 SPLIT = re.compile(r' (?=[^a-z ])')  # a part starts with its glyph; its gloss may hold spaces
 
-names: dict[str, tuple[str, str]] = {}  # every clip: its text and who says it, for tools/open_voices.py
+names: dict[str, tuple[str, str]] = {}  # every clip: its text and who says it, for tools/record.py
 
 
 def speak(text, voice='f', rate='-10%'):
@@ -102,13 +101,15 @@ def main():
         if (ROOT / f"public/syllables/{plain}{w['t'][0]}.mp3").exists():
             old = w['a']; w['a'] = f"syllables/{plain}{w['t'][0]}"; names.pop(old, None)
     # Longer words are said by a person too: Audio-CMN by Yue Tan, CC BY-SA 4.0. The build of these clips only runs where there is a clone of it.
+    # The words it lacks are from Wikimedia Commons where somebody said them, put there by hand. THIRD_PARTY.md names the speakers.
     src, dst = ROOT / '.notes/scratch/cmn/repo/64k/hsk', ROOT / 'public/people'
     for w in words.values():
-        if w['h'] in SAY or w['a'].startswith('syllables/') or w['h'] in NOT_BY_PEOPLE: continue
-        f = dst / (hashlib.sha1(w['h'].encode()).hexdigest()[:10] + '.mp3')
-        if not f.exists() and (src / f"cmn-{w['h']}.mp3").exists():
+        said_as = SAY.get(w['h'], w['h'])
+        if w['a'].startswith('syllables/'): continue
+        f = dst / (hashlib.sha1(said_as.encode()).hexdigest()[:10] + '.mp3')
+        if not f.exists() and said_as not in NOT_BY_PEOPLE and (src / f"cmn-{said_as}.mp3").exists():
             dst.mkdir(exist_ok=True)
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src / f"cmn-{w['h']}.mp3"), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', str(f)], check=True)
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(src / f"cmn-{said_as}.mp3"), '-af', 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,loudnorm=I=-18:TP=-2', '-ar', '24000', '-ac', '1', '-b:a', '48k', '-map_metadata', '-1', str(f)], check=True)
         if f.exists(): old = w['a']; w['a'] = f'people/{f.stem}'; not any(x['a'] == old for x in words.values()) and names.pop(old, None)  # 们 is heard in 我们
     stories = read_stories(words)
     exams = []
@@ -138,6 +139,14 @@ def main():
     (ROOT / 'src/data').mkdir(exist_ok=True)
     (ROOT / 'src/data/content.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     (ROOT / 'src/data/more.json').write_text(json.dumps(more, ensure_ascii=False, separators=(',', ':')))
+    # One word a day, for the card on the path and for the phone's home screen. Words that mean nothing on their own are left out.
+    light = set('的 了 吗 呢 吧 啊 得 地 着 过 们 个 件 本 条 位 次 块 元 岁 号 第 完 喂 往 从 离 被 把 就 才 再 只 都 也 还 和 跟'.split())
+    def line(h):
+        own = [s for u in units for s in u['sentences'] if h in s['t']] + [s for s in more['real'] if h in s['t']]
+        return ''.join(min(own, key=lambda s: abs(len(''.join(s['t'])) - 7))['t']) if own else ''
+    daily = [[h, w['p'], w['g'].split(';')[0].strip(), line(h)] for h, w in words.items() if h not in light and 'measure word' not in w['g'].split(';')[0]]
+    daily.sort(key=lambda w: hashlib.sha1(w[0].encode()).hexdigest())
+    (ROOT / 'public/daily.json').write_text(json.dumps(daily, ensure_ascii=False, separators=(',', ':')))
     (ROOT / 'src/data/culture.json').write_text(json.dumps(culture, ensure_ascii=False, separators=(',', ':')))
     print({k: len(v) for k, v in more.items()}, 'culture', sum(len(g['items']) for g in culture))
     print(len(units), 'units', len(words), 'words', sum(len(u['sentences']) for u in units), 'sentences', len(names), 'clips')
@@ -323,7 +332,7 @@ def spare():
     AUDIO.mkdir(parents=True, exist_ok=True)
     for f in AUDIO.glob('*.mp3'):
         if f.stem not in names: f.unlink()
-    print(len([k for k in names if not (AUDIO / f'{k}.mp3').exists()]), 'clips to record with tools/open_voices.py')
+    print(len([k for k in names if not (AUDIO / f'{k}.mp3').exists()]), 'clips to record with tools/lines.py and tools/record.py')
 
 
 main()

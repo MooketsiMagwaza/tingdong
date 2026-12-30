@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/card" android:backgroundTint="#FBD48C" android:clipToOutline="true" android:orientation="vertical" android:padding="14dp">
+        <TextView android:id="@+id/word" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="24sp" android:autoSizeMaxTextSize="60sp" android:fontFamily="serif" android:gravity="start|center_vertical" android:maxLines="1" android:text="你好" android:textColor="#1B1918" android:textStyle="bold" android:textLocale="zh-CN" />
+        <TextView android:id="@+id/pinyin" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/hand" android:maxLines="1" android:ellipsize="end" android:text="nǐ hǎo" android:textColor="#8F2F06" android:textSize="21sp" />
+        <TextView android:id="@+id/meaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="2" android:ellipsize="end" android:text="hello" android:textColor="#1B1918" android:textSize="15sp" />
+</LinearLayout>
