@@ -50,7 +50,7 @@ import androidx.savedstate.SavedStateRegistryController
 import androidx.savedstate.SavedStateRegistryOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 
-val Ink = Color(0xFF1B1918); val Paper = Color(0xFFF5EEE2); val Orange = Color(0xFFF05A1A); val Green = Color(0xFF1F4436); val Pink = Color(0xFFF2A9BC); val Peach = Color(0xFFFFA36F); val Dim = Color(0xFFBDB3A6)
+val Ink = Color(0xFF1B1918); val Paper = Color(0xFFF5EEE2); val Orange = Color(0xFFF05A1A); val Amber = Color(0xFFF9C46B); val Pink = Color(0xFFF2A9BC); val Peach = Color(0xFFFFA36F); val Dim = Color(0xFFBDB3A6)
 val Hand = FontFamily(Font(R.font.hand)); val Serif = FontFamily(Font(R.font.serif))
 
 @Composable fun Txt(s: String, size: TextUnit, color: Color, modifier: Modifier = Modifier, font: FontFamily? = null, bold: Boolean = false, lines: Int = Int.MAX_VALUE) =
