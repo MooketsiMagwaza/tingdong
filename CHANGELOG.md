@@ -14,6 +14,10 @@
 - Pinyin is written as a textbook does it: *lǐbài'èr*, *Xī'ān*, *xīngqīsān*, *Máo Zédōng*.
 - 3,588 more words have a meaning, 西安 among them.
 
+### Pictures
+
+- Every picture is painted in one style, the same as the course. The flat noodle stall is gone.
+
 ### Fixed
 
 - The navigation buttons on the main screen can be seen.
