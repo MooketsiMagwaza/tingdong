@@ -1,0 +1,184 @@
+---
+import Page from '../../layouts/Page.astro'
+import { docs, source, type Doc } from '../../docs'
+export const getStaticPaths = async () => (await docs()).map((doc) => ({ params: { slug: doc.slug }, props: { doc } }))
+const { doc } = Astro.props as { doc: Doc }
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const all = await docs(),
+  main = all.filter((d) => d.group),
+  groups = [...new Set(main.map((d) => d.group))],
+  open = doc.group ? doc.slug : 'decisions',
+  row = doc.group ? main : all.filter((d) => !d.group),
+  at = row.findIndex((d) => d.slug === doc.slug),
+  next = [row[at - 1], row[at + 1]],
+  about = doc.html.match(/<p>(.*?)<\/p>/s)?.[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').slice(0, 180) ?? doc.title
+---
+<Page title={`${doc.title}: Tingdong`} description={about}>
+  <div class="book">
+    <details class="menu" open>
+      <summary>All pages</summary>
+      <nav aria-label="Documentation">
+        {groups.map((g) => (
+          <div>
+            <h2>{g}</h2>
+            {main.filter((d) => d.group === g).map((d) => <a href={`${base}docs/${d.slug}/`} aria-current={d.slug === open ? 'page' : undefined}>{d.name}</a>)}
+          </div>
+        ))}
+      </nav>
+    </details>
+    <div class="page">
+      <article class="prose" set:html={doc.html} />
+      <nav class="next" aria-label="Previous and next">
+        {next.map((d, i) => d ? <a href={`${base}docs/${d.slug}/`}><span>{i ? 'Next' : 'Previous'}</span>{d.name}</a> : <i></i>)}
+      </nav>
+      <a class="fix" href={`${source}/blob/main/${doc.file}`}>Something wrong here? The text is on GitHub</a>
+    </div>
+    {doc.heads.length > 1 && (
+      <nav class="toc" aria-label="On this page">
+        <h2>On this page</h2>
+        {doc.heads.map((h) => <a href={'#' + h.id}>{h.text}</a>)}
+      </nav>
+    )}
+  </div>
+</Page>
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('.menu')!,
+    wide = matchMedia('(min-width: 900px)'),
+    fit = () => (menu.open = wide.matches)
+  wide.addEventListener('change', fit)
+  fit()
+  for (const pre of document.querySelectorAll('pre')) {
+    const b = document.createElement('button')
+    b.className = 'copy'
+    b.textContent = 'Copy'
+    b.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(pre.querySelector('code')!.innerText)
+        b.textContent = 'Copied'
+      } catch {
+        b.textContent = 'Select it by hand'
+      }
+      setTimeout(() => (b.textContent = 'Copy'), 2000)
+    }
+    const box = document.createElement('div')
+    box.className = 'code'
+    pre.replaceWith(box)
+    box.append(pre, b)
+  }
+</script>
+<style>
+  .book {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) 190px;
+    gap: clamp(28px, 4vw, 64px);
+    align-items: start;
+    padding-top: 26px;
+  }
+  .menu,
+  .toc {
+    position: sticky;
+    top: 20px;
+    max-height: calc(100vh - 40px);
+    margin-left: -14px;
+    padding-left: 14px;
+    overflow-y: auto;
+  }
+  summary {
+    display: none;
+  }
+  .menu h2,
+  .toc h2 {
+    margin: 0 0 4px;
+    font-size: 15px;
+    letter-spacing: 0;
+    line-height: 1.5;
+  }
+  .menu div {
+    margin-bottom: 22px;
+  }
+  .menu a,
+  .toc a {
+    display: block;
+    padding: 6px 14px;
+    margin-left: -14px;
+    border-radius: 18px;
+    color: var(--dim);
+    font-size: 15px;
+    line-height: 1.45;
+    text-decoration: none;
+  }
+  .toc a {
+    margin-left: 0;
+    padding: 5px 0;
+  }
+  .menu a:hover,
+  .toc a:hover {
+    color: var(--ink);
+  }
+  .menu a[aria-current] {
+    background: var(--ink);
+    color: var(--ground);
+    font-weight: 600;
+  }
+  .next {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 60px 0 18px;
+  }
+  .next a {
+    flex: 1;
+    display: grid;
+    padding: 16px 24px;
+    border-radius: 26px;
+    background: var(--card);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .next i {
+    flex: 1;
+  }
+  .next a:last-child:not(:first-child) {
+    text-align: end;
+  }
+  .next span {
+    color: var(--dim);
+    font-size: 14px;
+    font-weight: 400;
+  }
+  .fix {
+    color: var(--dim);
+    font-size: 15px;
+  }
+  @media (max-width: 1100px) {
+    .book {
+      grid-template-columns: 210px minmax(0, 1fr);
+    }
+    .toc {
+      display: none;
+    }
+  }
+  @media (max-width: 899px) {
+    .book {
+      grid-template-columns: minmax(0, 1fr);
+      padding-top: 6px;
+    }
+    .menu {
+      position: static;
+      margin-left: 0;
+      padding-left: 0;
+      max-height: none;
+      border-radius: 26px;
+      background: var(--card);
+    }
+    summary {
+      display: list-item;
+      padding: 14px 22px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .menu nav {
+      padding: 6px 22px 10px;
+    }
+  }
+</style>

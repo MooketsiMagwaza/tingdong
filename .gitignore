@@ -10,3 +10,5 @@ dist/
 *.p12
 android/app/libs/*.aar
 android/app/src/debug/assets/
+node_modules/
+.astro/
