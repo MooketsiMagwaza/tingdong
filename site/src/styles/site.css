@@ -1,5 +1,7 @@
 @font-face { font-family: DMSerif; font-display: swap; src: url(../../../android/app/src/main/res/font/serif.ttf); }
 @font-face { font-family: Hand; font-display: swap; src: url(../../../android/app/src/main/res/font/hand.ttf); }
+/* The letters with tone marks, which the first file does not have. */
+@font-face { font-family: Hand; font-display: swap; src: url(../fonts/hand-ext.woff2); unicode-range: U+0100-02FF; }
 /* Noto Serif SC, cut down to the characters on this site. */
 @font-face { font-family: Song; font-display: swap; src: url(../fonts/song.woff2); }
 :root {
@@ -174,26 +176,13 @@ textarea {
   font: 20px Hand, cursive;
 }
 
-/* The home page wears one theme after the other. Everything on it uses two colours: the field and what is written on it. */
-@property --field {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #f05a1a;
-}
-@property --fink {
-  syntax: '<color>';
-  inherits: true;
-  initial-value: #1b1918;
+/* The home page goes from edge to edge, and brings its own sheets of colour. */
+.themed {
+  --fink: #1b1918;
+  --mark: #c9440c;
 }
 html:has(.themed) {
-  --ink: var(--fink);
-  --dim: var(--fink);
-  --ground: var(--field);
-  background: var(--field);
-  scroll-padding-top: 40px;
-}
-.themed {
-  background: none;
+  scroll-padding-top: 76px;
 }
 .themed main {
   max-width: none;
@@ -201,12 +190,19 @@ html:has(.themed) {
 }
 .themed .btn {
   background: var(--fink);
+  color: var(--ground);
+}
+.themed .sheet-of .btn {
   color: var(--field);
 }
 .themed .btn.quiet {
   background: none;
   color: var(--fink);
   box-shadow: inset 0 0 0 2px var(--fink);
+}
+.themed .btn.quiet:hover {
+  background: var(--fink);
+  color: var(--ground);
 }
 .themed :is(.top, .foot) {
   max-width: 1400px;
@@ -217,17 +213,42 @@ html:has(.themed) {
   z-index: 4;
   max-width: none;
   padding: 14px max(var(--side), calc(50vw - 700px + var(--side)));
-  background: var(--field);
+  background: var(--ground);
 }
 .themed .foot {
   margin-top: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  html.live:has(.themed) {
-    transition:
-      --field 0.5s,
-      --fink 0.35s 0.1s;
+  html:has(.themed) {
     scroll-behavior: smooth;
+  }
+  /* From page to page the mark stays, and the rest slides. */
+  @view-transition {
+    navigation: auto;
+  }
+  .top .name {
+    view-transition-name: name;
+  }
+  main {
+    view-transition-name: main;
+  }
+  ::view-transition-old(main) {
+    animation: leave 0.2s ease-in both;
+  }
+  ::view-transition-new(main) {
+    animation: come 0.45s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+@keyframes leave {
+  to {
+    opacity: 0;
+    translate: -40px 0;
+  }
+}
+@keyframes come {
+  from {
+    opacity: 0;
+    translate: 60px 0;
   }
 }
 
@@ -433,12 +454,3 @@ html:has(.themed) {
 }
 
 .logo { width: 40px; height: 40px; }
-
-.wall { list-style: none; margin: 40px 0 0; padding: 0; columns: 4; column-gap: 20px; }
-.wall li { break-inside: avoid; padding-bottom: 22px; }
-.wall img { display: block; width: 100%; height: auto; border-radius: 6px 11px 7px 12px; }
-.wall h3 { margin: 10px 0 0; font-size: 19px; font-weight: 400; }
-.wall h3 span { font-family: Song, serif; font-weight: 700; margin-right: 4px; }
-.wall p { margin: 0; font-size: 15px; }
-@media (max-width: 900px) { .wall { columns: 2; column-gap: 14px; } }
-.wall h3 i { font: 400 16px 'Instrument Sans Variable', sans-serif; }

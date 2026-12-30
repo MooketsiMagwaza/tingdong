@@ -4,7 +4,6 @@ import '../styles/site.css'
 import fs from 'node:fs'
 import mark from '../../../docs/images/mark.svg?raw'
 import social from '../../../docs/images/social.jpg'
-import { css } from '../themes'
 import Search from '../components/Search.astro'
 interface Props {
   title: string
@@ -32,7 +31,6 @@ const links: [string, string, string?][] = [['#learn', 'Learn', 'more'], ['docs/
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(social.src, Astro.site).href} />
-    {themed && <style is:inline set:html={css} />}
     <link rel="icon" href={icon} />
     <link rel="canonical" href={new URL(here, Astro.site).href} />
   </head>

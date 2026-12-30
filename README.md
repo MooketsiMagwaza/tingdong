@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: a speech bubble with a sound wave on orange"></p>
+<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: an ear with a tick inside it, on orange"></p>
 <h1 align="center">Tingdong 听懂</h1>
 <p align="center"><b>Learn Chinese, then understand it when you hear it.</b><br>
 A course for beginners, and live captions over the videos you watch.</p>

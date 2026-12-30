@@ -16,6 +16,7 @@
 
 ### Pictures
 
+- A new mark: an ear with a tick in it, which is also the sign of the third tone. The app, the course and the website wear the same one.
 - Every picture is painted in one style, the same as the course. The flat noodle stall is gone.
 
 ### Smaller
@@ -28,6 +29,7 @@
 
 ### On the web
 
+- The home page follows one word through the app: met, written, heard in a video, and back as a card. Pictures and sheets slide in as you scroll.
 - [A website](https://mooketsimagwaza.github.io/tingdong/) with a short lesson to try, characters to write, and these documents with a search.
 - Three guides: learning with the course, using the captions, and what to do when something is wrong.
 

@@ -56,23 +56,49 @@ test('the first screen says what it is and has both buttons on it', async () => 
     assert.ok((await p.run(`document.querySelector('.top').offsetHeight`)) < 100, `the header wraps at ${width}`)
   }
 })
-test('each part of the page brings its own colour, and it can be read', async () => {
+const light = `(c) => c.match(/[\\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0)`
+test('every part arrives, and it can be read', async () => {
   const p = await browser.page(site.url)
-  const parts = await p.run(`[...document.querySelectorAll('section[data-theme]')].map((s) => [s.id, s.dataset.theme, s.dataset.field])`)
-  assert.equal(new Set(parts.map(([, theme]) => theme)).size, 6)
-  for (const [id, theme] of [...parts, parts[0]]) {
+  assert.ok(await p.run(`document.documentElement.classList.contains('live')`))
+  for (const id of await p.run(`[...document.querySelectorAll('section')].map((s) => s.id)`)) {
     await p.run(`document.getElementById('${id}').scrollIntoView({ behavior: 'instant' })`)
-    await p.until(`document.documentElement.dataset.theme === '${theme}'`)
-    await p.until(`getComputedStyle(document.documentElement).backgroundColor === getComputedStyle(document.querySelector('.rail a[href="#${id}"]'), '::before').backgroundColor`, 3000)
-    await wait(500)
+    await p.until(`[...document.querySelectorAll('#${id} [data-from]')].every((x) => x.classList.contains('here') || x.getBoundingClientRect().top > innerHeight * 0.88)`, 3000)
     const ratio = await p.run(`(() => {
-      const light = (c) => c.match(/[\\d.]+/g).slice(0, 3).map((v) => v / 255).map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0),
-        [a, b] = [getComputedStyle(document.documentElement).backgroundColor, getComputedStyle(document.querySelector('#${id} :is(h1, h2)')).color].map(light).sort((x, y) => y - x)
+      const light = ${light}, h = document.querySelector('#${id} :is(h1, h2)')
+      let back = h
+      while (getComputedStyle(back).backgroundColor === 'rgba(0, 0, 0, 0)') back = back.parentElement
+      const [a, b] = [getComputedStyle(back).backgroundColor, getComputedStyle(h).color].map(light).sort((x, y) => y - x)
       return (a + 0.05) / (b + 0.05)
     })()`)
-    assert.ok(ratio >= 4.5, `${theme} has a contrast of ${ratio}`)
+    assert.ok(ratio >= 4.5, `${id} has a contrast of ${ratio}`)
   }
   assert.deepEqual(p.faults, [])
+})
+test('one word takes four shapes, forwards and back', async () => {
+  for (const [width, height] of [[1280, 800], [390, 760]]) {
+    const p = await browser.page(site.url, { width, height, still: true })
+    for (const i of [0, 1, 2, 3, 1]) {
+      await p.run(`(() => { const r = document.querySelectorAll('.telling li')[${i}].getBoundingClientRect(); scrollTo({ top: scrollY + r.top - innerHeight * 0.6, behavior: 'instant' }) })()`)
+      await p.until(`document.querySelector('.stage').dataset.at === '${i}'`, 2000)
+      const [word, stage] = await p.run(`['.it', '.stage'].map((s) => { const r = document.querySelector(s).getBoundingClientRect(); return [r.left, r.right, r.top, r.bottom] })`)
+      assert.ok(word[0] >= stage[0] && word[1] <= stage[1] && word[2] >= stage[2] && word[3] <= stage[3], `the card leaves its place at ${i}, ${width} wide: ${word} in ${stage}`)
+    }
+  }
+})
+test('the rows of paintings pass each other', async () => {
+  const p = await browser.page(site.url)
+  const at = () => p.run(`[...document.querySelectorAll('.rowof li:first-child')].map((x) => x.getBoundingClientRect().left)`)
+  await p.run(`document.querySelector('.rowof').scrollIntoView({ block: 'end', behavior: 'instant' })`)
+  await wait(150)
+  const [a, b] = await at()
+  await p.run(`scrollBy({ top: 300, behavior: 'instant' })`)
+  await wait(150)
+  const [c, d] = await at()
+  assert.ok(c < a - 50 && d > b + 50, `from ${a}, ${b} to ${c}, ${d}`)
+})
+test('without motion or without the script everything is simply there', async () => {
+  const p = await browser.page(site.url, { still: true })
+  assert.equal(await p.run(`[...document.querySelectorAll('[data-from]')].filter((x) => getComputedStyle(x).opacity !== '1').length`), 0)
 })
 test('a tapped word in the box is explained, and the box waits', async () => {
   const p = await browser.page(site.url)
