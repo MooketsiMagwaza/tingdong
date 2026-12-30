@@ -91,16 +91,17 @@ There is no download yet: that waits for a [release key](https://github.com/Mook
 ```sh
 git clone https://github.com/MooketsiMagwaza/tingdong.git
 cd tingdong
-tools/fetch.sh                                  # speech engine and model, about 180 MB
+tools/fetch.sh                                  # speech engine, 50 MB
 (cd android && ./gradlew :app:assembleRelease)
 ```
 
 Install `android/app/build/outputs/apk/release/app-release.apk` on an Android 12 or newer phone with a 64-bit ARM chip. For the emulator, add `-Puniversal`.
 
-1. Tap **Set up and start**. Allow audio, and let Tingdong float over other apps.
-2. Android asks to share your screen. Choose the **entire screen**. This is the only way it lets an app hear another; Tingdong takes only the sound.
-3. Stay online the first time, for the English pack.
-4. Open a video with someone talking.
+1. Tap **Get the speech model**, 170 MB, once. If the connection breaks it goes on where it stopped.
+2. Tap **Set up and start**. Allow audio, and let Tingdong float over other apps.
+3. Android asks to share your screen. Choose the **entire screen**. This is the only way it lets an app hear another; Tingdong takes only the sound.
+4. Stay online the first time, for the English pack.
+5. Open a video with someone talking.
 
 If Android blocks floating because you copied the file over, open Settings → Apps → Tingdong → ⋮ → **Allow restricted settings**.
 
@@ -120,7 +121,7 @@ If Android blocks floating because you copied the file over, open Settings → A
 - An app can refuse to be heard. Tingdong then offers the microphone, which means playing the sound out loud.
 - Music, slang, dialects and people talking at once make the speech model guess.
 - The translator is small and fast. It often takes slang literally.
-- The app is big, about 250 MB, because the speech model is inside it.
+- The speech model, 170 MB, is fetched the first time you start the captions.
 
 ## Contributing
 

@@ -39,9 +39,11 @@ import java.time.Duration
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], qualifiers = "en-rUS-w360dp-h780dp-normal-port-xxhdpi")
 abstract class Screens {
+    /** Whether the speech model is on this made-up phone. */
+    protected var model = true
     @Before fun fresh() = with(Live) {
         running = false; loading = false; paused = false; partial = ""; microphone = false; blocked = false; problem = null; showEnglish = true; showPinyin = true
-        lines.clear(); saved.clear()
+        lines.clear(); saved.clear(); Model.progress = null; Model.problem = null; model = true
     }
     /** The same talk as it comes in: the words grow, then the sentence stands, then its English arrives. */
     protected fun film(): List<() -> Unit> {
@@ -71,6 +73,9 @@ abstract class Screens {
         a.setContent { Box(Modifier.fillMaxSize()) { Image(painterResource(R.drawable.video), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop); Box(Modifier.offset(10.dp, 52.dp)) { Box({ _, _ -> }, {}) } } }
     }
     private fun draw(name: String, taps: List<Pair<String, String>>, film: List<() -> Unit> = emptyList(), prepare: (MainActivity) -> Unit) {
+        // Empty files of the right size are enough to be counted as there.
+        val asr = Model.folder(RuntimeEnvironment.getApplication()).apply { mkdirs() }
+        if (model) for (p in Model.parts) java.io.RandomAccessFile(File(asr, p.name), "rw").use { it.setLength(p.size) }
         val driver = Robolectric.buildActivity(MainActivity::class.java).setup()
         try {
             prepare(driver.get())
@@ -105,6 +110,8 @@ abstract class Screens {
 
 class ScreensTest : Screens() {
     @Test fun first() = home("first", allowed = false)
+    @Test fun modelFirst() { model = false; home("model", allowed = false) }
+    @Test fun modelComing() { model = false; Model.progress = .43f; home("model-coming", allowed = false) }
     @Test fun home() { keep(); home("home") }
     @Test fun listening() { Live.running = true; keep(); home("listening") }
     @Test fun chineseOnly() { talk(); Live.showEnglish = false; Live.showPinyin = false; box("chinese-only") }

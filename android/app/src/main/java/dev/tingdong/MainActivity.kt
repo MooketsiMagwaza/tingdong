@@ -28,7 +28,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -44,7 +46,7 @@ class MainActivity : ComponentActivity() {
     }
     /** The screen is always cream, also at night, so Android's own icons must always be dark. */
     private val paper = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(paper, paper); Live.load(this); setContent { Home(); Buttons() } }
+    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(paper, paper); Live.load(this); Model.check(this); setContent { Home(); Buttons() } }
     /** Some phones draw white navigation buttons whatever an app asks for, so they get a dark strip. Gestures have no buttons and get none. */
     @Composable private fun Buttons() {
         val there = WindowInsets.tappableElement.getBottom(LocalDensity.current) > 0
@@ -66,11 +68,24 @@ class MainActivity : ComponentActivity() {
     @Composable private fun Big(label: String, color: Color, text: Color, modifier: Modifier = Modifier, act: () -> Unit) =
         Box(modifier.fillMaxWidth().heightIn(min = 58.dp).clip(RoundedCornerShape(4.dp, 7.dp, 5.dp, 8.dp)).background(color).clickable(onClick = act).padding(12.dp), Alignment.Center) { Txt(label, 22.sp, text, font = Hand) }
 
+    /** The first thing on a new phone: the speech model, once. */
+    @Composable private fun Fetch() = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        val p = Model.progress
+        if (p == null) Big(if (Model.problem != null) "Go on with the download" else "Get the speech model", Ink, Paper) { Model.fetch(this@MainActivity) }
+        else Column(Modifier.fillMaxWidth().semantics(mergeDescendants = true) { progressBarRangeInfo = ProgressBarRangeInfo(p, 0f..1f) }, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Txt("Getting the speech model, ${(p * 100).toInt()}%", 20.sp, Ink, font = Hand)
+            Box(Modifier.fillMaxWidth().height(14.dp).clip(RoundedCornerShape(4.dp, 7.dp, 5.dp, 8.dp)).background(Color(0xFFE2D8C6))) { Box(Modifier.fillMaxWidth(p).fillMaxHeight().background(Orange)) }
+        }
+        Model.problem?.let { Txt(it, 15.sp, Color(0xFFA02711)) }
+        Txt("170 MB, once. With it the phone understands Chinese by itself, and what you watch never has to leave it. Wi-Fi is best.", 14.sp, Color(0xFF655E56))
+    }
+
     @Composable private fun Home() = LazyColumn(Modifier.fillMaxSize().background(Paper).systemBarsPadding().padding(horizontal = 24.dp), verticalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(vertical = 28.dp)) {
         item { Txt("听懂", 26.sp, Orange, bold = true); Txt("Watch anything.\nCatch every word.", 38.sp, Ink, font = Serif); Txt("Chinese, pinyin and English, floating over Douyin and RedNote while you scroll.", 16.sp, Color(0xFF655E56), Modifier.padding(top = 10.dp)) }
-        item { if (Live.running) Big("Stop listening", Orange, Ink) { startService(Intent(this@MainActivity, ListenService::class.java).setAction(ListenService.STOP)) } else Big(if (!canHear || !canFloat) "Set up and start" else "Start listening", Ink, Paper, act = ::begin) }
+        if (!Model.ready && !Live.running) item { Fetch() }
+        else item { if (Live.running) Big("Stop listening", Orange, Ink) { startService(Intent(this@MainActivity, ListenService::class.java).setAction(ListenService.STOP)) } else Big(if (!canHear || !canFloat) "Set up and start" else "Start listening", Ink, Paper, act = ::begin) }
         Live.problem?.let { p -> item { Txt(p, 15.sp, Color(0xFFA02711)) } }
-        if (!Live.running) item { Txt(if (canHear && canFloat) "Android asks to share your screen each time. Tingdong uses only the sound, and it never leaves your phone." else "Android will ask for three things: audio, permission to float over apps, and sharing your screen. Tingdong uses only the sound, and it never leaves your phone.", 14.sp, Color(0xFF655E56)) }
+        if (!Live.running && Model.ready) item { Txt(if (canHear && canFloat) "Android asks to share your screen each time. Tingdong uses only the sound, and it never leaves your phone." else "Android will ask for three things: audio, permission to float over apps, and sharing your screen. Tingdong uses only the sound, and it never leaves your phone.", 14.sp, Color(0xFF655E56)) }
         if (Live.running) item {
             val apps = listOf("com.ss.android.ugc.aweme" to "Open Douyin", "com.ss.android.ugc.aweme.mobile" to "Open Douyin", "com.xingin.xhs" to "Open RedNote").filter { packageManager.getLaunchIntentForPackage(it.first) != null }
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { apps.forEachIndexed { i, (p, n) -> Big(n, if (i == 0) Green else Pink, if (i == 0) Paper else Ink) { open(p) } }; if (apps.isEmpty()) Txt("Now open any app with Chinese sound.", 18.sp, Ink, font = Hand) }

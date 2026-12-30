@@ -10,13 +10,14 @@ Tingdong asks for permissions that could be misused, so this page says what each
 | Sharing the screen | Android's only way to let one app hear another. Tingdong opens the sound and never creates the part that would receive pictures |
 | Floating over apps | The box |
 | Notifications | "Tingdong is listening", with a stop button |
-| Internet | The English pack, once, and Google's translation library, see below |
+| Internet | The speech model, once, from GitHub. The English pack, once, and Google's translation library, see below |
 
 It stops hearing when you tap stop, stop sharing the screen, or end it from the notification.
 
 ## What leaves the phone
 
 - **Not the sound, the Chinese or the English.** Recognition, the dictionary and translation all run on the phone.
+- **GitHub** sees that a phone fetches the speech model, the way any website sees who loads a file. It happens once.
 - **Google's ML Kit**, which translates, downloads its language pack from Google and reports technical data such as the device model, app version and performance. Google says [what it collects](https://developers.google.com/ml-kit/android-data-disclosure).
 - **Saved words** are part of Android's own backup if you have that turned on. Whether that should stay is [an open question](https://github.com/MooketsiMagwaza/tingdong/issues).
 - **What you send yourself**, with **send** on the main screen.

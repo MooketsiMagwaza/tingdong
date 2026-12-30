@@ -25,7 +25,11 @@ android {
         keyAlias = "tingdong"
         keyPassword = storePassword
     }
-    buildTypes { release { signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug") } }
+    buildTypes { release {
+        signingConfig = signingConfigs.findByName("release") ?: signingConfigs.getByName("debug")
+        isMinifyEnabled = true; isShrinkResources = true
+        proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "keep.pro")
+    } }
     testOptions.unitTests.isIncludeAndroidResources = true
     testOptions.unitTests.all {
         it.maxHeapSize = "900m"
@@ -33,7 +37,7 @@ android {
         it.systemProperty("maven.repo.local", gradle.gradleUserHomeDir.resolve("robolectric").absolutePath)
         it.systemProperty("java.io.tmpdir", layout.buildDirectory.dir("tmp/test").get().asFile.apply { mkdirs() }.absolutePath)
     }
-    androidResources { noCompress += listOf("onnx", "tsv") }
+    androidResources { noCompress += listOf("tsv") }
     buildFeatures { compose = true; buildConfig = true }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

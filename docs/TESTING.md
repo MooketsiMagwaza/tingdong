@@ -1,6 +1,6 @@
 # Testing
 
-`tools/fetch.sh engine` once, then from `android/`:
+`tools/fetch.sh` once, then from `android/`:
 
 | Command | Covers |
 |---|---|
@@ -12,7 +12,7 @@ The screens are drawn to `android/app/build/screens`. Look at them after any cha
 
 ## With sound
 
-A debug build has a stand-in video app that plays a short clip of mixed Chinese and English from the speech model's own examples. Fetch everything with `tools/fetch.sh`, install a debug build, start listening and run:
+A debug build has a stand-in video app that plays a short clip of mixed Chinese and English from the speech model's own examples. Fetch it with `tools/fetch.sh sample`, install a debug build, start listening and run:
 
 ```sh
 adb shell am start -n dev.tingdong/.TestVideoActivity                    # lets itself be heard

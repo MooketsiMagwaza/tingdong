@@ -3,7 +3,7 @@
 | What | Where | Licence |
 |---|---|---|
 | [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) 2.0.4, with ONNX Runtime | Speech engine, fetched by `tools/fetch.sh` | Apache 2.0, and MIT for ONNX Runtime |
-| [X-ASR](https://github.com/Gilgamesh-J/X-ASR), 480 ms streaming model | Speech model, fetched by `tools/fetch.sh` | Apache 2.0 |
+| [X-ASR](https://github.com/Gilgamesh-J/X-ASR), 480 ms streaming model | Speech model, fetched by the app from [a release of its own](https://github.com/MooketsiMagwaza/tingdong/releases/tag/speech-model-1) | Apache 2.0 |
 | [ML Kit translation](https://developers.google.com/ml-kit/language/translation) | The English | [Google's terms](https://developers.google.com/ml-kit/terms) |
 | [CC-CEDICT](https://cc-cedict.org) | `dict.tsv`, shortened, with tone marks and one entry per word | CC BY-SA 4.0. `dict.tsv` is under the same licence |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | Word counts in `dict.tsv` | CC BY-SA 4.0 |
