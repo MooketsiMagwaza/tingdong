@@ -2,6 +2,22 @@
 
 ## Unreleased
 
+### While you watch
+
+- **earlier** opens the lines that have gone by, to read or save. They are still only in memory.
+- Pinyin or English you hid stays hidden the next time.
+- No row begins with a comma any more.
+- With large text the box gets wider, and a screen reader says each word with its pinyin.
+
+### Words
+
+- Pinyin is written as a textbook does it: *lǐbài'èr*, *Xī'ān*, *xīngqīsān*, *Máo Zédōng*.
+- 3,588 more words have a meaning, 西安 among them.
+
+### Fixed
+
+- The navigation buttons on the main screen can be seen.
+
 ### The course
 
 It still runs as a web app of its own, so none of this is in the Android app yet.

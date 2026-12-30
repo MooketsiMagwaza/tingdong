@@ -23,6 +23,11 @@ class TextTest {
     @Test fun aWordThatPointsToAnotherHasItsMeaning() {
         assertEquals("Xī'ān", dict["西安"]?.pinyin); assertTrue(dict["西安"]!!.meaning.contains("Shaanxi"))
     }
+    @Test fun punctuationStaysWithTheWordBeforeIt() {
+        fun shown(s: String) = dict.split(s).withPunctuation().joinToString(" ") { it.first.text + it.second }
+        assertEquals("今天 天气 真 好， 我们 走 吧！", shown("今天天气真好， 我们走吧！"))
+        assertEquals("他 说： “ 好”。", shown("他说：“好”。")); assertEquals("我 用， OK 吗？", shown("我用，OK吗？"))
+    }
     @Test fun cutsBeforeThePause() {
         val s = Sentences()
         assertEquals(emptyList<String>(), s.feed("你好。", false))

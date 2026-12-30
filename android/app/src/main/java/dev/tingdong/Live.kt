@@ -27,8 +27,13 @@ object Live {
     val lines = mutableStateListOf<Line>()
     val saved = mutableStateListOf<Saved>()
 
+    private fun choices(c: Context) = c.getSharedPreferences("box", Context.MODE_PRIVATE)
+    /** What was hidden stays hidden after Android has closed the app. */
+    fun choose(c: Context, pinyin: Boolean = showPinyin, english: Boolean = showEnglish) { showPinyin = pinyin; showEnglish = english; choices(c).edit().putBoolean("pinyin", pinyin).putBoolean("english", english).apply() }
+
     private fun file(c: Context) = File(c.filesDir, "saved.json")
     fun load(c: Context) {
+        showPinyin = choices(c).getBoolean("pinyin", true); showEnglish = choices(c).getBoolean("english", true)
         if (saved.isNotEmpty() || !file(c).exists()) return
         runCatching { JSONArray(file(c).readText()) }.getOrNull()?.let { a ->
             for (i in 0 until a.length()) a.getJSONObject(i).let { saved += Saved(it.getString("zh"), it.getString("pinyin"), it.getString("en"), it.getLong("at")) }

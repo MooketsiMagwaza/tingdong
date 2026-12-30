@@ -8,6 +8,18 @@ data class Entry(val word: String, val pinyin: String, val meaning: String, val 
 /** A piece of a sentence. `entry` is null for punctuation, Latin text and unknown characters. */
 data class Piece(val text: String, val entry: Entry?)
 
+/** Punctuation that belongs to the word before it, so that no row of a caption begins with a comma. */
+fun closes(c: Char) = !c.isLetterOrDigit() && c !in "“‘《〈（(【「『"
+fun List<Piece>.withPunctuation(): List<Pair<Piece, String>> {
+    val out = ArrayList<Pair<Piece, String>>()
+    for (p in this) {
+        val tail = if (p.entry == null && out.isNotEmpty()) p.text.takeWhile { closes(it) && !isHanzi(it) } else ""
+        if (tail.isNotEmpty()) out[out.lastIndex] = out.last().let { it.first to it.second + tail.trimEnd() }
+        p.text.drop(tail.length).takeIf { it.isNotEmpty() }?.let { out += (if (tail.isEmpty()) p else Piece(it, null)) to "" }
+    }
+    return out
+}
+
 fun isHanzi(c: Char) = c in '\u4e00'..'\u9fff'
 
 class Dict(rows: Sequence<String>) {
