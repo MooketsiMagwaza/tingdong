@@ -40,7 +40,7 @@ The first release. [How versions are named](docs/VERSIONS.md).
 - [x] Remember which of pinyin and English was hidden
 - [x] Look back at the lines that have gone by
 - [ ] Usable with a screen reader and large text
-- [ ] A smaller app that fetches its speech model on first start
+- [x] A smaller app that fetches its speech model on first start
 
 ## 0.3 Haha: better English
 

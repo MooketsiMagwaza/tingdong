@@ -9,7 +9,6 @@ dist/
 *.keystore
 *.p12
 android/app/libs/*.aar
-android/app/src/main/assets/asr/
 android/app/src/debug/assets/
 node_modules/
 .astro/

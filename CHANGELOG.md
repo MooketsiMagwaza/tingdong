@@ -18,6 +18,10 @@
 
 - Every picture is painted in one style, the same as the course. The flat noodle stall is gone.
 
+### Smaller
+
+- The speech model no longer comes inside the app. It is fetched once, checked, and goes on after a break in the connection.
+
 ### Fixed
 
 - The navigation buttons on the main screen can be seen.

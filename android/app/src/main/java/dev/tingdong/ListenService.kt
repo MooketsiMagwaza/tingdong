@@ -90,8 +90,9 @@ class ListenService : Service() {
 
     private fun listen() {
         val dict = assets.open("dict.tsv").bufferedReader().useLines { Dict(it) }
-        val model = OnlineModelConfig().apply { transducer = OnlineTransducerModelConfig().apply { encoder = "asr/encoder.int8.onnx"; decoder = "asr/decoder.onnx"; joiner = "asr/joiner.int8.onnx" }; tokens = "asr/tokens.txt"; numThreads = 2 }
-        val asr = OnlineRecognizer(assets, OnlineRecognizerConfig().apply {
+        val dir = Model.folder(this)
+        val model = OnlineModelConfig().apply { transducer = OnlineTransducerModelConfig().apply { encoder = "$dir/encoder.int8.onnx"; decoder = "$dir/decoder.onnx"; joiner = "$dir/joiner.int8.onnx" }; tokens = "$dir/tokens.txt"; numThreads = 2 }
+        val asr = OnlineRecognizer(null, OnlineRecognizerConfig().apply {
             modelConfig = model; enableEndpoint = true; decodingMethod = "greedy_search"
             endpointConfig = EndpointConfig(EndpointRule(false, 2.0f, 0f), EndpointRule(true, 0.6f, 0f), EndpointRule(false, 0f, 20f))
         })
