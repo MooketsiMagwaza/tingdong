@@ -36,7 +36,8 @@ test('links lead to a page and a heading that exist', async () => {
     seen.set(url, r.ok ? html : null)
     for (const [, href] of html.matchAll(/<a [^>]*?href="([^"]+)"/g)) {
       const to = new URL(href.replaceAll('&amp;', '&'), url)
-      if (!to.href.startsWith(site.url)) continue
+      // The course is built apart and put beside the site when it is published.
+      if (!to.href.startsWith(site.url) || to.href.startsWith(`${site.url}course/`)) continue
       const hash = decodeURIComponent(to.hash.slice(1))
       to.hash = ''
       wanted.push([url, to.href, hash])

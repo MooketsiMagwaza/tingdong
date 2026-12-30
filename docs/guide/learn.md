@@ -1,6 +1,6 @@
 # Learn with the course
 
-The course starts from nothing and covers HSK 1 and 2: 491 words, 371 characters. It runs as a web app today and [has yet to move](../../ROADMAP.md) into the Android app.
+The course starts from nothing and covers HSK 1 and 2: 491 words, 371 characters. The Android app opens on it. It works without the internet, except for the headlines, the footage and the lesson videos.
 
 ## A day
 
@@ -20,6 +20,12 @@ Nearly every character is made of smaller ones. 好, good, is 女 woman and 子 
 
 For each one you see the parts, a small story to remember it by, and the strokes in order. Then the shape disappears and you write it. The stories are memory aids. They are often not the real history of the character.
 
+## Flashcards
+
+New words come in the order people say them most, not in the order of the exam lists. A line at the top shows how much of everyday speech you have met. All 491 words make up about half of what people say in films and on television.
+
+Words you save in the [captions](captions.md) join your cards on their own, with the line you heard them in.
+
 ## Ears and voice
 
 - **Tones** come alone, then in words, then in pairs that differ only in tone. Single syllables are recordings of a person. You can record yourself and hear both, one after the other.
@@ -31,6 +37,10 @@ For each one you see the parts, a small story to remember it by, and the strokes
 The course keeps a chance of recall for every word: how likely it is that you still know it today. It is an estimate, not a mark.
 
 Quizzes go where the chance is low. When you do well the questions change from picking an answer to producing one. What you miss goes on a list with what you chose instead, and leaves it after two right answers.
+
+## Culture
+
+Under **Practise** there is a wall of paintings: festivals, food, places, everyday life. Each has its word, how to say it and a short story. **What's in the picture?** turns them into a game.
 
 ## Real Chinese
 

@@ -2,7 +2,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths: ['site/**', 'docs/**', 'design/**', '*.md', android/app/build.gradle.kts, .github/workflows/pages.yml]
+    paths: ['site/**', 'course/**', 'docs/**', 'design/**', '*.md', android/app/build.gradle.kts, .github/workflows/pages.yml]
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: pages, cancel-in-progress: false }
@@ -19,6 +19,8 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check
+      - run: npm ci && npx tsc --noEmit && npx vite build --base /tingdong/course/ --outDir ../site/dist/course --emptyOutDir
+        working-directory: course
       - uses: actions/upload-pages-artifact@v5
         with: { path: site/dist }
   publish:

@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:H;src:url(../android/app/src/main/res/font/hand.ttf)}
+*{box-sizing:border-box;margin:0}body{width:1280px;height:900px;background:#f5eee2;padding:26px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr);gap:18px;overflow:hidden}
+div{display:flex;flex-direction:column;min-height:0}img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 25%;border-radius:8px 14px 9px 16px;background:#fffaf2}
+p{font:24px H;color:#1b1918;padding:7px 2px 0;white-space:nowrap}b{font:700 23px 'Noto Serif CJK SC';margin-right:8px}
+</style><script>
+for(const [k,zh,en] of [['liondance','舞狮','lion dance'],['hotpot','火锅','hotpot'],['greatwall','长城','the Great Wall'],['opera','京剧','Peking opera'],['springfest','春节','Spring Festival'],['lanternfest','元宵节','Lantern Festival'],['chongqing','重庆','Chongqing'],['guzheng','古筝','guzheng'],['tea','工夫茶','tea'],['dragonboat','端午节','Dragon Boat Festival'],['terracotta','兵马俑','Terracotta Army'],['guilin','漓江','the Li River']])
+ document.body||document.documentElement.append(document.createElement('body')),document.body.insertAdjacentHTML('beforeend',`<div><img src="../course/public/culture/${k}.webp"><p><b>${zh}</b>${en}</p></div>`)
+</script>
