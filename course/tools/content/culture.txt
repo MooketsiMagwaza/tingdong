@@ -1,0 +1,104 @@
+# Festivals | 节日
+springfest|春节|Chūnjié|Spring Festival|The biggest holiday of the year, in January or February. Families paste 福, good fortune, on the door. Many hang it upside down, because 倒 (upside down) sounds like 到 (arrived).
+reunion|年夜饭|niányèfàn|New Year's Eve dinner|The one meal nobody wants to miss. There is always fish, and some is left over, because 鱼 (fish) sounds like 余 (more than enough).
+redpacket|红包|hóngbāo|Red envelope|Money for children at New Year and for couples at weddings. Take it with both hands. Today many are sent by phone.
+lanternfest|元宵节|Yuánxiāojié|Lantern Festival|The fifteenth day of the new year, the first full moon. People look at lanterns, guess riddles and eat round, sweet rice balls.
+qingming|清明节|Qīngmíngjié|Tomb-Sweeping Day|Early April. Families clean the graves of their ancestors, then often walk in the spring air. Green rice balls, 青团, are eaten around Shanghai.
+dragonboat|端午节|Duānwǔjié|Dragon Boat Festival|The fifth day of the fifth lunar month. Many tell the story of the poet Qu Yuan, and of people racing in boats to save him from the river.
+zongzi|粽子|zòngzi|Sticky rice in leaves|Eaten at the Dragon Boat Festival. In the north they are usually sweet, with dates. In the south often savoury, with pork. People argue about which is right.
+qixi|七夕|Qīxī|The seventh evening|On the seventh day of the seventh lunar month, the Cowherd and the Weaver Girl may meet once a year, on a bridge of magpies. Often called China's Valentine's Day.
+midautumn|中秋节|Zhōngqiūjié|Mid-Autumn Festival|The full moon of the eighth lunar month. The round moon stands for the family being together.
+mooncakes|月饼|yuèbing|Mooncakes|Heavy little cakes for Mid-Autumn, cut and shared. A salted egg yolk inside is the moon.
+chongyang|重阳节|Chóngyángjié|Double Ninth Festival|The ninth day of the ninth lunar month. People climb a hill, look at chrysanthemums and visit older relatives.
+dongzhi|冬至|Dōngzhì|Winter solstice|The shortest day. In the north people eat dumplings, so that their ears won't freeze off, as the saying goes. In the south, sweet rice balls.
+# Food | 美食
+hotpot|火锅|huǒguō|Hotpot|Everybody cooks in the same pot. One with two halves, spicy and mild, is called 鸳鸯锅, after mandarin ducks.
+dumplings|饺子|jiǎozi|Dumplings|Making them together is half of it. They are shaped a little like old silver ingots, so they are eaten for luck at New Year in the north.
+baozi|包子|bāozi|Steamed buns|A breakfast you can hold in one hand. With filling it is 包子, without it is 馒头.
+roastduck|北京烤鸭|Běijīng kǎoyā|Peking duck|Sliced at the table and rolled in a thin pancake with spring onion, cucumber and sweet bean sauce.
+mapotofu|麻婆豆腐|mápó dòufu|Mapo tofu|From Chengdu. Two kinds of hot: 辣 from chillies, and 麻, the tingle of Sichuan pepper.
+tanghulu|糖葫芦|tánghúlu|Candied hawthorn|Sour fruit in a glass-thin coat of sugar, sold on the street in winter.
+jianbing|煎饼|jiānbing|Savoury crêpe|A northern breakfast: batter, egg, sauce, spring onion and something crisp, folded in about two minutes.
+skewers|羊肉串|yángròuchuàn|Lamb skewers|From Xinjiang, with cumin and chilli, now eaten all over the country on summer nights.
+breakfast|豆浆油条|dòujiāng yóutiáo|Soy milk and fried dough|A classic pair. You tear the dough and dip it in.
+bubbletea|奶茶|nǎichá|Milk tea|The kind with pearls comes from Taiwan. You will be asked how much sugar and how much ice you want.
+tea|工夫茶|gōngfuchá|Gongfu tea|Tea made with care: small pot, small cups, many short pourings. When someone fills your cup, tap two fingers on the table to say thanks.
+noodlepull|拉面|lāmiàn|Pulled noodles|One piece of dough, stretched and folded again and again by hand. The beef noodles of Lanzhou are the most famous.
+# Places | 地方
+greatwall|长城|Chángchéng|The Great Wall|Not one wall but many, built over about two thousand years. A saying goes: 不到长城非好汉, you're no hero until you've been.
+palace|故宫|Gùgōng|The Forbidden City|Home of the emperors of the Ming and Qing in Beijing, and a museum since 1925.
+shanghai|外滩|Wàitān|The Bund|Shanghai's riverside. Old banks on one side, the towers of Pudong on the other.
+westlake|西湖|Xīhú|West Lake|In Hangzhou. Poets have written about it for more than a thousand years.
+guilin|漓江|Líjiāng|The Li River|The hills between Guilin and Yangshuo are on the back of the 20 yuan note.
+terracotta|兵马俑|Bīngmǎyǒng|The Terracotta Army|Thousands of clay soldiers near Xi'an, buried with the First Emperor and found in 1974 by farmers digging a well.
+hutong|胡同|hútòng|Hutong|The narrow lanes of old Beijing, between houses built around a courtyard.
+chongqing|重庆|Chóngqìng|Chongqing|A city on hills so steep that a train runs through an apartment building, and a street may meet a house at its tenth floor.
+harbin|哈尔滨|Hā'ěrbīn|Harbin|In the far north-east. Every winter it builds a town out of ice.
+terraces|梯田|tītián|Rice terraces|The Hani people in Yunnan have cut fields into the mountains for over a thousand years.
+dunhuang|敦煌|Dūnhuáng|Dunhuang|An oasis on the Silk Road. The Mogao Caves beside it hold a thousand years of Buddhist painting.
+tulou|土楼|tǔlóu|Earth houses|Big round houses of packed earth in Fujian. A whole clan lived behind one gate.
+garden|苏州园林|Sūzhōu yuánlín|The gardens of Suzhou|Made so that every window and every step shows a new picture.
+tower|西安钟楼|Xī'ān Zhōnglóu|The Bell Tower of Xi'an|It has stood in the middle of the old city since the Ming. Its bell told the time.
+# Arts | 艺术
+opera|京剧|jīngjù|Peking opera|The colour of a painted face tells you who it is: red is loyal, black is upright, white is not to be trusted.
+liondance|舞狮|wǔshī|Lion dance|Two people in one lion, with a drum. For New Year, and for a new shop.
+fourtreasures|文房四宝|wénfáng sìbǎo|Four treasures of the study|Brush, ink, paper and ink stone.
+papercut|剪纸|jiǎnzhǐ|Paper cutting|Put on windows at New Year, which is why they are also called window flowers, 窗花.
+porcelain|瓷器|cíqì|Porcelain|Jingdezhen has made it for over a thousand years.
+kite|风筝|fēngzheng|Kite|The city of Weifang holds a kite festival every spring.
+shadowpuppet|皮影戏|píyǐngxì|Shadow theatre|Figures cut from leather, moved with rods behind a lit screen. The same people often sing all the parts.
+seal|印章|yìnzhāng|Seal|A name carved in stone and pressed in red paste. It still signs paintings and calligraphy.
+guzheng|古筝|gǔzhēng|Guzheng|A long zither, most often with 21 strings, played with picks taped to the fingers.
+erhu|二胡|èrhú|Erhu|Only two strings, with the bow running between them. It can sound close to a human voice.
+pipa|琵琶|pípá|Pipa|A lute held upright. In a poem by Bai Juyi, a player comes out still half hiding her face behind hers.
+hanfu|汉服|Hànfú|Hanfu|Clothes in the style of old Han dynasties. Many young people wear them again, for a walk or for photographs.
+qipao|旗袍|qípáo|Qipao|The close-fitting dress of 1920s and 30s Shanghai.
+weaving|丝绸|sīchóu|Silk|One cocoon is a single thread that can be close to a kilometre long.
+knot|中国结|Zhōngguójié|Chinese knot|Tied from one cord, and the same from both sides.
+# Every day | 生活
+taichi|太极拳|tàijíquán|Tai chi|Slow in the park in the morning, but it began as a martial art.
+squaredance|广场舞|guǎngchǎngwǔ|Square dancing|Every evening, on nearly every square. Loud, friendly, and free.
+chess|象棋|xiàngqí|Chinese chess|Those watching aren't supposed to give advice. They always do.
+mahjong|麻将|májiàng|Mahjong|Four players and, most often, 136 or 144 tiles. Every city has its own rules.
+weiqi|围棋|wéiqí|Go|About 2,500 years old or more. The rules take minutes to learn.
+train|高铁|gāotiě|High-speed train|Beijing to Shanghai, over 1,300 kilometres, in about four and a half hours.
+market|菜市场|càishìchǎng|Food market|Go early. A little bargaining is normal, and you may get a spring onion for free.
+delivery|外卖|wàimài|Food delivery|Dinner at your door in about half an hour.
+karaoke|唱歌|chànggē|Singing|Friends rent a private room, called KTV, and sing until late.
+grandparents|爷爷奶奶|yéye nǎinai|Grandparents|These are your father's parents. Your mother's have other names, such as 外公 and 外婆.
+phonepay|扫码|sǎomǎ|Scan the code|Even a fruit stand takes payment by phone. 我扫你还是你扫我: do I scan you, or do you scan me?
+library|图书馆|túshūguǎn|Library|The word is built from picture, book and building.
+# Stories | 故事
+monkeyking|孙悟空|Sūn Wùkōng|The Monkey King|Born from a stone, able to change into 72 things, and very sure of himself. The hero of Journey to the West.
+mulan|花木兰|Huā Mùlán|Mulan|In an old ballad she goes to war in her father's place. For twelve years nobody notices she is a woman.
+change|嫦娥|Cháng'é|Chang'e|She drank the elixir of life and floated to the moon. China's moon probes carry her name.
+whitesnake|白蛇传|Báishé Zhuàn|The White Snake|A snake spirit falls in love with a young man by West Lake. It starts with a borrowed umbrella.
+houyi|后羿射日|Hòuyì shè rì|Hou Yi shoots the suns|Ten suns rose at once and burned the earth. The archer shot down nine.
+nian|年兽|niánshòu|The beast Nian|It is said to have come every New Year's Eve, until people found it feared noise, fire and red.
+nezha|哪吒|Nézhā|Nezha|A boy god on wheels of fire, who won't be told what his fate is.
+journey|西游记|Xīyóujì|Journey to the West|A monk, a monkey, a pig, a river spirit and a horse go to fetch the scriptures. One of the four great novels.
+# Sayings | 成语
+frogwell|井底之蛙|jǐng dǐ zhī wā|A frog in a well|Somebody who thinks the bit of sky they can see is all of it.
+snakefeet|画蛇添足|huà shé tiān zú|To paint a snake and add feet|To spoil something finished by doing more. He was first, went on painting, and lost the wine.
+waithare|守株待兔|shǒu zhū dài tù|To wait by the stump for a hare|A hare once ran into it. The farmer stopped working and waited for the next one.
+cowlute|对牛弹琴|duì niú tán qín|To play music to a cow|To talk to somebody who can't follow, or doesn't care. The joke can be on the player.
+foxtiger|狐假虎威|hú jiǎ hǔ wēi|The fox borrows the tiger's might|The animals ran from the tiger behind him. The fox let everybody think it was him.
+oldhorse|塞翁失马|sài wēng shī mǎ|The old man lost his horse|It came back with another. Bad luck may be good luck, and the other way round.
+movemountain|愚公移山|Yúgōng yí shān|The foolish old man moves the mountain|If he can't finish it, his children will, and theirs after them. A good motto for learning characters.
+mendpen|亡羊补牢|wáng yáng bǔ láo|To mend the pen after losing a sheep|Unlike the English saying about the stable door, this one means it isn't too late.
+# Nature | 自然
+panda|熊猫|xióngmāo|Panda|Literally bear cat. Nearly all its food is bamboo, and it eats for up to half the day.
+cranes|仙鹤|xiānhè|Crane|A sign of long life, often painted with a pine.
+koi|鲤鱼|lǐyú|Carp|A carp that leaps the Dragon Gate becomes a dragon. People say it of passing a hard exam.
+lotus|荷花|héhuā|Lotus|It grows out of mud and stays clean, a scholar once wrote. The root is also very good to eat.
+plum|梅花|méihuā|Plum blossom|It flowers in the cold, before anything else.
+bamboo|竹子|zhúzi|Bamboo|It bends and doesn't break. With plum, orchid and chrysanthemum it is one of the Four Gentlemen.
+peony|牡丹|mǔdan|Peony|The flower of wealth and honour. Luoyang is famous for it.
+goldmonkey|金丝猴|jīnsīhóu|Golden snub-nosed monkey|It lives in cold mountain forests, and only in China.
+zodiaca|鼠牛虎兔|shǔ niú hǔ tù|Rat, ox, tiger, rabbit|The first four of the twelve animals of the years. What's your animal? 你属什么？
+zodiacb|龙蛇马羊|lóng shé mǎ yáng|Dragon, snake, horse, goat|The dragon is the only one nobody has seen, and the one many parents hope for.
+zodiacc|猴鸡狗猪|hóu jī gǒu zhū|Monkey, rooster, dog, pig|After the pig it begins again. Your own year comes back every twelve years.
+spring|春天|chūntiān|Spring|The old calendar cuts the year into 24 parts. Spring starts with 立春, in early February.
+summer|夏天|xiàtiān|Summer|Watermelon, a fan and a bamboo chair outside.
+autumn|秋天|qiūtiān|Autumn|Beijing's best season, when the ginkgo trees turn gold.
+winter|冬天|dōngtiān|Winter|The smell of roast sweet potatoes on a cold street.

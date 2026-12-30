@@ -1,0 +1,110 @@
+# 1 | A 是 B | A is B | 是 joins two nouns. Don't use it with adjectives.
+我 是 学生 。 = I'm a student.
+她 不 是 老师 。 = She isn't a teacher.
+# 1 | 很 + adjective | Describing | An adjective needs a word in front of it, and 很 is the quiet default. It often doesn't mean very.
+我 很 高兴 。 = I'm happy.
+他 很 好 。 = He's fine.
+# 1 | …吗？ | Yes or no questions | Say the statement, then add 吗. Nothing else moves.
+你 是 学生 吗 ？ = Are you a student?
+他 叫 小波 吗 ？ = Is he called Xiaobo?
+# 2 | A 的 B | Belonging | 的 sits between the owner and the thing. With close family you can drop it: 我妈妈.
+她 是 我 的 老师 。 = She's my teacher.
+他 是 谁 的 朋友 ？ = Whose friend is he?
+# 2 | …呢？ | And you? | Bounces the same question back without repeating it.
+我 是 中国 人 ， 你 呢 ？ = I'm Chinese. And you?
+# 3 | Number + measure word + noun | Counting | A number can't touch a noun directly. 个 works when you don't know the right measure word.
+三 个 人 = three people
+两 个 学生 = two students
+# 4 | 有 / 没有 | Having | 有 means have, or there is. Its negative is always 没有, never 不有.
+我 有 一 个 哥哥 。 = I have an older brother.
+她 没有 孩子 。 = She doesn't have children.
+# 5 | Time before the verb | When | Chinese puts when before what. Big units come first: year, month, day, hour.
+我 明天 去 。 = I'm going tomorrow.
+今天 是 五 月 六 号 。 = Today is May 6th.
+# 6 | Verb + 不 + verb | Is it or isn't it? | Another way to ask yes or no. Don't add 吗.
+你 忙 不 忙 ？ = Are you busy?
+你 明天 上班 不 上班 ？ = Are you working tomorrow?
+# 7 | 想 and 要 | Would like, want | 想 is a wish, 要 is a decision. Order food with 要. Refuse with 不想, because 不要 can sound like an order.
+我 想 喝 茶 。 = I'd like to drink tea.
+我 要 一 个 面包 。 = I want a bread roll.
+# 8 | 太…了 | Too much | Wrap the adjective. With good words it means so: 太好了, great!
+太 贵 了 ！ = Too expensive!
+太 好 了 ！ = That's great!
+# 8 | …了 (finished) | Something got done | After a verb, 了 shows it was completed. It isn't a past tense: it works for the future too.
+我 买 了 两 件 衣服 。 = I bought two pieces of clothing.
+他 吃 了 三 个 苹果 。 = He ate three apples.
+# 8 | …了 (new) | Something changed | At the end of a sentence, 了 means the situation is new.
+我 十 八 岁 了 。 = I'm eighteen now.
+没有 水 了 。 = There's no more water.
+# 9 | 在 + place | Being somewhere | 在 on its own means to be at. Before a verb it says where the action happens.
+他 在 家 。 = He's at home.
+我 在 公司 工作 。 = I work at a company.
+# 9 | 在 + verb | Doing it right now | 在 or 正在 before a verb is like -ing.
+她 在 做饭 。 = She's cooking.
+他们 在 吃饭 。 = They're eating.
+# 10 | 这 / 那 + measure word | This and that | 这 and 那 count like numbers do, so the measure word comes along.
+这 个 杯子 很 漂亮 。 = This cup is pretty.
+那 本 书 是 我 的 。 = That book is mine.
+# 12 | How + verb | By bus, by train | Say the way of travelling first, then the verb.
+我 坐 火车 去 。 = I'm going by train.
+你 怎么 来 的 ？ = How did you get here?
+# 12 | 给 + person | To and for someone | 给 with a person goes before the verb.
+我 给 妈妈 打 电话 。 = I'm calling my mum.
+他 给 我 买 了 一 本 书 。 = He bought me a book.
+# 13 | 会, 能, 可以 | Three kinds of can | 会 is a skill you learned. 能 is being able to. 可以 is being allowed.
+我 会 说 汉语 。 = I can speak Chinese.
+我 可以 坐 这儿 吗 ？ = May I sit here?
+# 13 | Verb + 一下 | Softening | Makes a request lighter: just a moment, just a quick look.
+请 等 一下 。 = Please wait a moment.
+你 看 一下 。 = Have a look.
+# 14 | 不 and 没 | Two kinds of no | 不 is for now, habits and the future. 没 is for things that didn't happen, and for 有.
+我 不 去 。 = I'm not going.
+我 昨天 没 去 。 = I didn't go yesterday.
+# 14 | 都 and 也 | All, also | Both sit right before the verb, after everyone who is included.
+我们 都 是 学生 。 = We're all students.
+我 也 喜欢 茶 。 = I like tea too.
+# 15 | …吧 | Let's | Turns a statement into a suggestion, or a guess.
+我们 走 吧 。 = Let's go.
+你 是 中国 人 吧 ？ = You're Chinese, right?
+# 16 | A 比 B + adjective | Comparing | No 很 here. Add how much at the end: 一点儿, 多了.
+他 比 我 高 。 = He's taller than me.
+今天 比 昨天 冷 一点儿 。 = Today is a bit colder than yesterday.
+# 16 | 最 + adjective | The most | Works with verbs of feeling too.
+这 件 衣服 最 贵 。 = This piece is the most expensive.
+我 最 喜欢 红色 。 = I like red the most.
+# 16 | 还是 | This or that? | Only for questions. In statements, or is 或者, which you'll meet later.
+你 喝 茶 还是 咖啡 ？ = Do you drink tea or coffee?
+# 17 | 别 + verb | Don't | Softer than 不要. Add 了 to mean stop doing it.
+别 走 ！ = Don't go!
+别 说话 了 。 = Stop talking.
+# 17 | 跟…一起 | Together with | The person comes before 一起, and both before the verb.
+我 跟 朋友 一起 吃饭 。 = I'm eating with a friend.
+# 18 | A 离 B 远 | Distance | 离 measures the gap between two places.
+我 家 离 学校 很 近 。 = My home is close to the school.
+# 18 | 从…到… | From… to… | For places and for times.
+我 从 九 点 到 五 点 工作 。 = I work from nine to five.
+# 20 | Verb + 来 / 去 | Towards me, away from me | 来 if it moves towards the speaker, 去 if it moves away.
+请 进来 。 = Please come in.
+他 出去 了 。 = He went out.
+# 20 | Verb + 过 | Have you ever? | 过 marks an experience. The negative is 没…过.
+我 去 过 中国 。 = I've been to China.
+我 没 吃 过 这 个 菜 。 = I've never eaten this dish.
+# 21 | Topic + comment | As for my head… | Name the topic first, then say something about it.
+我 头 疼 。 = My head hurts.
+他 身体 很 好 。 = He's in good health.
+# 23 | Verb + 得 + how | Doing it well | 得 links an action to how well it goes. 很 usually comes along.
+他 说 得 很 快 。 = He speaks fast.
+你 写 得 真 好 。 = You write really well.
+# 23 | Verb + 着 | A state that lasts | The action is over but the result is still there.
+门 开 着 。 = The door is open.
+他 坐 着 看书 。 = He's reading, sitting down.
+# 24 | 是…的 | The detail that matters | For something already done, it puts the spotlight on when, where or how.
+我 是 昨天 来 的 。 = It was yesterday that I came.
+你 是 怎么 知道 的 ？ = How did you find out?
+# 25 | 因为…所以… | Because, so | Chinese keeps both halves where English drops one.
+因为 下雨 ， 所以 我 没 去 。 = I didn't go because it rained.
+# 25 | 虽然…但是… | Although, but | Again, keep both halves.
+虽然 很 累 ， 但是 我 很 高兴 。 = I'm tired, but I'm happy.
+# 25 | 要…了 | About to | Something is just around the corner. Add 就 or 快 to make it feel closer.
+火车 要 开 了 。 = The train is about to leave.
+快 下雨 了 。 = It's about to rain.

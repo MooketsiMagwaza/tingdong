@@ -1,0 +1,152 @@
+# meet | 2 | 你好，老师！ | Nice to meet you
+lin: 你 好 ！ 我 叫 小林 。 你 叫 什么 名字 ？ = Hi! I'm Xiaolin. What's your name?
+bo: 你 好 ！ 我 叫 小波 。 = Hi! I'm Xiaobo.
+lin: 认识 你 很 高兴 。 你 是 哪 国 人 ？ = Nice to meet you. What country are you from?
+bo: 我 是 美国 人 。 你 呢 ？ = I'm American. And you?
+? Where is Bo from? | The USA;China;He doesn't say
+lin: 我 是 中国 人 。 她 是 谁 ？ = I'm Chinese. Who is she?
+bo: 她 叫 小美 。 她 是 我 的 朋友 。 = Her name is Xiaomei. She's my friend.
+mei: 你们 好 ！ 你们 是 同学 吗 ？ = Hello, you two! Are you classmates?
+lin: 不 是 ， 我 是 老师 ！ = No, I'm a teacher!
+bo: 老师 ？ 对不起 ， 老师 ！ = A teacher? Sorry, teacher!
+? Why does Bo apologise? | He didn't realise Lin was a teacher;He forgot her name;He was late
+# sunday | 5 | 明天几号？ | What's the date tomorrow?
+an: 姐姐 ， 现在 几 点 ？ = Sis, what time is it?
+mei: 七 点 半 。 = Half past seven.
+an: 今天 是 星期 一 吗 ？ = Is it Monday today?
+mei: 不 是 ， 今天 是 星期天 。 = No, today is Sunday.
+? What day is it? | Sunday;Monday;Saturday
+an: 明天 是 几 月 几 号 ？ = What's the date tomorrow?
+mei: 明天 是 五 月 六 号 。 = Tomorrow is May 6th.
+an: 五 月 六 号 ！ 明天 我 十 八 岁 ！ = May 6th! I turn eighteen tomorrow!
+mei: 你 十 八 岁 ？ 不 ， 你 是 小朋友 ！ = Eighteen? No, you're a little kid!
+? What happens on May 6th? | An turns eighteen;Mei turns eighteen;School starts
+# cook | 8 | 今天我做饭 | I'm cooking today
+kai: 小涛 ， 你 想 吃 什么 ？ = Xiaotao, what would you like to eat?
+tao: 我 想 吃 饺子 。 今天 我 做饭 ！ = I'd like dumplings. I'm cooking today!
+kai: 你 ？ 做饭 ？ = You? Cooking?
+tao: 是 ！ 我 妈妈 的 饺子 很 好吃 。 = Yes! My mum's dumplings are delicious.
+kai: 你 的 呢 ？ = And yours?
+? What is Kai worried about? | Whether Tao can cook;The price of dumplings;Tao's mum
+kai: 现在 八 点 了 。 饺子 呢 ？ = It's eight now. Where are the dumplings?
+tao: 对不起 … 我们 吃 面包 ， 好 吗 ？ = Sorry… shall we have bread?
+kai: 好 。 明天 我 做饭 ！ = Fine. Tomorrow I'm cooking!
+? What do they eat in the end? | Bread;Dumplings;Noodles
+# cat | 10 | 猫在哪儿？ | Where's the cat?
+an: 小林 ， 你 的 猫 在 哪儿 ？ = Xiaolin, where's your cat?
+lin: 在 桌子 下 。 = Under the table.
+an: 桌子 下 没有 猫 。 = There's no cat under the table.
+lin: 在 椅子 上 吗 ？ = Is it on the chair?
+an: 椅子 上 有 一些 衣服 ， 没有 猫 。 = There are some clothes on the chair, but no cat.
+? What is on the chair? | Clothes;The cat;Books
+lin: 在 外边 吗 ？ = Is it outside?
+an: 外边 有 两 个 孩子 ， 没有 猫 。 = There are two children outside, no cat.
+lin: 那些 衣服 是 谁 的 ？ = Whose clothes are those?
+an: 是 你 的 。 衣服 里 有 东西 ！ = They're yours. There's something inside them!
+lin: 它 在 衣服 里 睡觉 ！ = It's asleep in the clothes!
+? Where was the cat? | In the clothes on the chair;Outside with the children;Under the table
+# taxi | 12 | 太晚了 | Running late
+kai: 你 好 ， 你 去 哪儿 ？ = Hello, where are you going?
+bo: 我 去 北京 大学 。 = To Peking University.
+kai: 你 是 学生 吗 ？ = Are you a student?
+bo: 是 ， 我 学习 汉语 。 = Yes, I study Chinese.
+kai: 你 几 点 上课 ？ = What time is your class?
+bo: 九 点 。 现在 几 点 ？ = Nine. What time is it now?
+kai: 九 点 十 分 。 = Ten past nine.
+? What is the problem? | Class has already started;It's the wrong university;The car is broken
+bo: 太 晚 了 ！ = I'm too late!
+kai: 你 的 老师 叫 什么 名字 ？ = What's your teacher's name?
+bo: 她 叫 小林 。 = Her name is Xiaolin.
+kai: 小林 是 我 姐姐 ！ 她 现在 在 家 里 。 = Xiaolin is my older sister! She's at home right now.
+kai: 你 今天 没有 课 ！ = You have no class today!
+? Why is there no class? | The teacher is at home;It's a holiday;Bo has the wrong time
+# phone | 13 | 喂，小涛在吗？ | Is Xiaotao there?
+mei: 喂 ， 请问 小涛 在 吗 ？ = Hello, is Xiaotao there, please?
+kai: 他 不 在 。 你 是 谁 ？ = He's not in. Who's this?
+mei: 我 是 他 的 同学 小美 。 我 想 问 他 一 个 问题 。 = I'm his classmate Xiaomei. I want to ask him a question.
+kai: 你 可以 给 他 打电话 。 = You can phone him.
+? What does Kai suggest? | Phoning Tao;Coming over;Writing a note
+kai: 我 听见 他 的 手机 了 。 手机 在 桌子 上 ！ = I can hear his phone. It's on the table!
+kai: 你 看 ， 他 回 家 了 。 小涛 ， 你 的 电话 ！ = Look, he's home. Xiaotao, phone for you!
+mei: 小涛 ， 你 知道 明天 几 点 上课 吗 ？ = Xiaotao, do you know what time class is tomorrow?
+tao: 不 知道 ！ 我 想 问 你 ！ = No idea! I wanted to ask you!
+? Does Tao know the answer? | No, he wanted to ask her;Yes, nine o'clock;Yes, there's no class
+# film | 15 | 去看电影吧 | Let's see a film
+tao: 明天 下午 你 忙 吗 ？ = Are you busy tomorrow afternoon?
+an: 不 忙 。 有 什么 事 ？ = No. What's up?
+tao: 我们 去 看 电影 吧 ！ = Let's go see a film!
+an: 好 ！ 看 什么 电影 ？ = Sure! What film?
+tao: 一 个 中国 电影 。 大家 都 说 很 好看 。 = A Chinese one. Everyone says it's good.
+? Why does Tao pick this film? | Everyone says it's good;It's cheap;An asked for it
+an: 明天 天气 怎么样 ？ = What's the weather like tomorrow?
+tao: 下雨 ， 还 很 冷 。 = Rainy, and cold too.
+an: 我 觉得 在 家 看 电影 也 很 好 。 = I think watching at home is nice too.
+tao: 对 ！ 我 买 水果 ， 你 买 茶 。 = Right! I'll buy fruit, you buy tea.
+? What do they decide? | To watch at home;To go to the cinema;To go another day
+# trousers | 16 | 红色还是绿色？ | Red or green?
+lin: 这 条 裤子 ， 你 喜欢 红色 的 还是 绿色 的 ？ = These trousers: do you like the red ones or the green ones?
+mei: 红色 的 好看 ， 绿色 的 便宜 。 = The red ones look good, the green ones are cheap.
+lin: 红色 的 多少 钱 ？ = How much are the red ones?
+mei: 三 百 块 。 绿色 的 一 百 块 。 = Three hundred. The green ones are one hundred.
+? Which pair costs more? | The red;The green;They cost the same
+lin: 红色 的 这么 贵 ！ 我 买 绿色 的 。 = The red ones are so expensive! I'll buy the green.
+mei: 我 买 红色 的 。 我 最 喜欢 红色 。 = I'll buy the red. Red is my favourite.
+lin: 你 有 三 百 块 钱 吗 ？ = Do you have three hundred?
+mei: 没有 。 你 能 给 我 一点儿 吗 ？ = No. Can you give me a little?
+? What is Mei's problem? | She doesn't have enough money;The red pair is too long;She dislikes green
+# airport | 18 | 去机场 | To the airport
+bo: 请问 ， 地铁 站 离 这儿 远 吗 ？ = Excuse me, is the metro station far from here?
+kai: 不 远 ， 走路 十 分钟 。 从 这儿 往 前 走 ， 就 到 了 。 = Not far, ten minutes on foot. Go straight from here and you're there.
+bo: 坐 地铁 去 机场 要 几 个 小时 ？ = How many hours to the airport by metro?
+kai: 一 个 小时 。 你 的 飞机 几 点 ？ = One hour. What time is your plane?
+bo: 五 点 。 = Five.
+kai: 现在 四 点 了 ！ 地铁 太 慢 了 ， 打车 吧 。 = It's four already! The metro is too slow, take a taxi.
+? Why a taxi? | The metro would be too slow;The metro is closed;It's cheaper
+bo: 好 ， 谢谢 ！ 你 看 ， 这 是 我 的 机票 。 = Okay, thanks! Look, this is my ticket.
+kai: 等 一会儿 ！ 这 是 明天 的 机票 ！ = Hold on! This ticket is for tomorrow!
+? What did Bo get wrong? | The day;The airport;The time of day
+# doctor | 21 | 头疼 | A headache
+mei: 你 哪儿 不 舒服 ？ = Where do you feel unwell?
+tao: 我 头 疼 ， 眼睛 也 疼 。 = My head hurts, and my eyes too.
+mei: 你 昨天 几 点 睡觉 的 ？ = What time did you go to sleep yesterday?
+tao: 三 点 。 我 在 床 上 看 手机 。 = Three. I was on my phone in bed.
+? What kept Tao awake? | His phone;His work;The noise
+mei: 你 这样 ， 身体 会 坏 的 。 = Go on like this and you'll ruin your health.
+tao: 要 吃 药 吗 ？ = Do I need medicine?
+mei: 不要 吃 药 。 十 点 睡觉 ， 别 看 手机 。 = No medicine. Go to bed at ten, and no phone.
+tao: 十 点 ？ 太 早 了 ！ = Ten? That's too early!
+mei: 给 我 你 的 手机 。 = Give me your phone.
+tao: 医生 ， 我 的 头 不 疼 了 ！ = Doctor, my head doesn't hurt any more!
+? Why is Tao suddenly better? | He doesn't want to lose his phone;The medicine worked;He slept well
+# notebook | 23 | 明天考试 | Exam tomorrow
+an: 小波 ， 明天 考试 ， 你 准备 得 怎么样 ？ = Xiaobo, the exam's tomorrow. How's your preparation going?
+bo: 不 太 好 。 我 记得 汉字 ， 忘 了 意思 。 = Not great. I remember the characters but forgot the meanings.
+an: 我们 一起 学习 吧 。 = Let's study together.
+bo: 好 ！ 你 的 本子 呢 ？ = Great! Where's your notebook?
+? What does Bo forget? | What the words mean;How to write;When the exam is
+an: 在 这儿 。 上面 写 着 饺子 ， 鱼 ， 奶茶 。 = Here. It says dumplings, fish, milk tea.
+bo: 这些 是 菜 的 名字 ！ = Those are names of dishes!
+an: 对不起 ， 我 拿 错 本子 了 ！ = Sorry, I took the wrong notebook!
+? What was in the notebook? | A list of food;Exam answers;New characters
+# birthday | 24 | 生日快乐 | Happy birthday
+mei: 小林 ， 生日 快乐 ！ 这 是 送 你 的 。 = Happy birthday, Xiaolin! This is for you.
+lin: 谢谢 ！ 是 一 本 书 ！ = Thank you! It's a book!
+tao: 生日 快乐 ！ 我 也 送 你 一 本 书 。 = Happy birthday! I'm giving you a book too.
+bo: 小林 ， 你 看 ， 这 也 是 送 你 的 ！ = Xiaolin, look, this is for you too!
+lin: 还 是 书 ！ 你们 怎么 都 送 我 书 ？ = Another book! Why is everyone giving me books?
+? What did everyone bring? | Books;Flowers;Clothes
+bo: 你 从小 就 喜欢 读书 。 = You've loved reading since you were little.
+lin: 三 本 书 的 名字 都 是 慢慢 来 ！ = All three books are called "Take It Slowly"!
+mei: 太 好 了 ， 我们 可以 一起 读 ！ = Great, we can read it together!
+? What is funny about the books? | They are all the same book;They are all empty;They belong to Lin already
+# why | 25 | 我为什么学中文 | Why I'm learning Chinese
+bo: 我 学 中文 已经 两 年 了 。 = I've been learning Chinese for two years now.
+bo: 开始 的 时候 ， 我 觉得 汉字 太 难 了 。 = At the start I thought characters were too hard.
+bo: 因为 汉字 很 多 ， 所以 我 经常 忘 。 = There are so many of them that I often forgot.
+? What was hard at first? | The characters;The tones;Finding time
+bo: 虽然 我 学 得 很 慢 ， 但是 我 每天 都 学 一点儿 。 = I learn slowly, but I learn a little every day.
+bo: 现在 我 能 看 懂 中文 电影 了 。 = Now I can understand Chinese films.
+bo: 有时 朋友 问 我 ， 你 为什么 学 中文 ？ = Sometimes friends ask me why I'm learning Chinese.
+bo: 我 告诉 他们 ， 因为 很 有意思 。 = I tell them it's because it's interesting.
+bo: 我 希望 明年 去 中国 旅游 。 慢慢 来 ！ = I hope to travel to China next year. Little by little!
+? What is Bo's advice, in short? | A little every day;Study only films;Start with grammar
