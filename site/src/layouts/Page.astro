@@ -1,0 +1,58 @@
+---
+import '@fontsource-variable/instrument-sans/index.css'
+import '../styles/site.css'
+import fs from 'node:fs'
+import mark from '../../../docs/images/mark.svg?raw'
+import social from '../../../docs/images/social.jpg'
+import { css } from '../themes'
+import Search from '../components/Search.astro'
+interface Props {
+  title: string
+  description: string
+  /** The page brings its own colours and goes from edge to edge. */
+  themed?: boolean
+}
+const { title, description, themed = false } = Astro.props
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const here = Astro.url.pathname
+const source = 'https://github.com/MooketsiMagwaza/tingdong'
+const logo = mark.replace('<svg ', '<svg class="logo" aria-hidden="true" ')
+const icon = 'data:image/svg+xml,' + encodeURIComponent(mark)
+const version = fs.readFileSync(process.cwd() + '/../android/app/build.gradle.kts', 'utf8').match(/versionName = "([^"]+)"/)![1]
+const links: [string, string, string?][] = [['#learn', 'Learn', 'more'], ['docs/learn/', 'Docs'], ['docs/changelog/', 'What’s new', 'more']]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f5eee2" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(social.src, Astro.site).href} />
+    {themed && <style is:inline set:html={css} />}
+    <link rel="icon" href={icon} />
+    <link rel="canonical" href={new URL(here, Astro.site).href} />
+  </head>
+  <body class:list={{ themed }}>
+    <a class="skip" href="#main">Skip to the page</a>
+    <header class="top">
+      <a class="name" href={base}><Fragment set:html={logo} />Tingdong <span lang="zh-CN">听懂</span></a>
+      {links.map(([path, name, c]) => <a href={base + path} class={c} aria-current={here === base + path ? 'page' : undefined}>{name}</a>)}
+      <Search />
+      <a class="more" href={source}>GitHub</a>
+      <a class="get" href={base + '#lesson'}>Try a lesson</a>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <span>Tingdong {version}. MIT licence.</span>
+      <a href={source}>GitHub</a>
+      <a href={base + 'docs/privacy/'}>Privacy</a>
+      <a href={base + 'docs/roadmap/'}>Roadmap</a>
+      <a href={base + 'docs/changelog/'}>What’s new</a>
+      <a href={base + 'docs/thanks/'}>Made with</a>
+    </footer>
+  </body>
+</html>

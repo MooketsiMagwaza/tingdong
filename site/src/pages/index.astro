@@ -1,0 +1,335 @@
+---
+import { Image } from 'astro:assets'
+import Page from '../layouts/Page.astro'
+import { themes } from '../themes'
+import { characters } from '../sample'
+import woman from '../../../design/art/catch.webp'
+import film from '../../../android/app/src/debug/res/drawable-nodpi/video.jpg'
+import path from '../../../design/course/path.png'
+import character from '../../../design/course/character.png'
+import mind from '../../../design/course/mind.png'
+import step1 from '../../../design/art/step1.webp'
+import step2 from '../../../design/art/step2.webp'
+import step3 from '../../../design/art/step3.webp'
+import step4 from '../../../design/art/step4.webp'
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
+const source = 'https://github.com/MooketsiMagwaza/tingdong'
+const parts = [
+  { id: 'top', theme: 'paper', name: 'Start' },
+  { id: 'learn', theme: 'green', name: 'The course' },
+  { id: 'lesson', theme: 'orange', name: 'Try a lesson' },
+  { id: 'write', theme: 'pink', name: 'Write a character' },
+  { id: 'captions', theme: 'black', name: 'Live captions' },
+  { id: 'more', theme: 'sage', name: 'What is inside' },
+  { id: 'install', theme: 'paper', name: 'Get it' },
+]
+const part = (id: string) => {
+  const { theme } = parts.find((p) => p.id === id)!
+  return { id, 'data-theme': theme, 'data-field': themes[theme].field }
+}
+const shows = [
+  { picture: path, alt: 'Today’s plan in the course, with a ring that fills as the parts are done', name: 'A plan for each day', text: 'Reviews, a lesson, new characters, something for your ears, and a quiz. Then it says you are done.' },
+  { picture: character, alt: 'A character with its parts and a story to remember it by', name: 'Characters that make sense', text: 'See what each one is built from, hang a story on it, and write it from memory.' },
+  { picture: mind, alt: 'A chart of every word by its chance of being remembered today', name: 'It knows what slips', text: 'Every word has a chance of recall. Quizzes go where it is low, and get harder when you do well.' },
+]
+const steps = [
+  { picture: step1, name: 'Hear', text: 'Android passes on the sound of the app you are watching.' },
+  { picture: step2, name: 'Write down', text: 'A speech model on the phone turns it into Chinese as it is said.' },
+  { picture: step3, name: 'Understand', text: 'Each word is looked up, and the sentence translated.' },
+  { picture: step4, name: 'Keep', text: 'Save a word or a line for later.' },
+]
+const more = [
+  { big: '词', name: '491 words', text: 'The 2026 lists for HSK 1 and 2, in 25 units.', to: 'learn' },
+  { big: '字', name: '371 characters', text: 'With parts, a story and stroke order for each.', to: 'learn/#characters' },
+  { big: 'mǎ', name: 'Four tones', text: 'On their own, in words and in pairs, by ear and by voice.', to: 'learn/#ears-and-voice' },
+  { big: '说', name: 'Real Chinese', text: 'Sentences by volunteers, picture books, the day’s headlines and street footage.', to: 'learn/#real-chinese' },
+  { big: '典', name: '110,000 entries', text: 'The captions carry a whole dictionary, so a tapped word opens at once.', to: 'captions/#tap-a-word' },
+  { big: '静', name: 'Nothing listens in', text: 'What you watch is never sent anywhere. The phone does the work.', to: 'privacy' },
+]
+---
+<Page themed title="Tingdong: learn Chinese, then understand it when you hear it" description="A Chinese course for beginners, and live captions over the videos you watch. Free and open source.">
+  <canvas class="tide" id="tide" aria-hidden="true"></canvas>
+  <nav class="rail" aria-label="Parts of this page">
+    {parts.map((p) => <a href={'#' + p.id} aria-label={p.name} title={p.name} style={`--dot:${themes[p.theme].field}`}></a>)}
+  </nav>
+
+  <section class="hero" {...part('top')}>
+    <div class="in">
+      <div class="words">
+        <h1>Learn Chinese. <em>Then catch it in real life.</em></h1>
+        <p>A course that builds up words a little at a time, and captions that show you those same words when real people say them.</p>
+        <div class="row">
+          <a class="btn" href="#lesson">Try a lesson</a>
+          <a class="btn quiet" href="#captions">See the captions</a>
+        </div>
+        <p class="small">Free and open source. No account.</p>
+      </div>
+      <div class="scene">
+        <div class="phone">
+          <Image class="film" src={film} alt="A painted video of a noodle stall at night" widths={[360, 720]} sizes="330px" loading="eager" />
+          <div class="box" id="box">
+            <p class="line" aria-label="What is being said"></p>
+            <p class="en"></p>
+            <p class="word" hidden aria-live="polite"></p>
+            <div class="tools"><button class="hear">Hear it</button><button class="pause">Pause</button></div>
+          </div>
+        </div>
+        <Image class="woman" src={woman} alt="" widths={[420, 840]} sizes="(max-width: 900px) 50vw, 420px" loading="eager" />
+      </div>
+    </div>
+  </section>
+
+  <section {...part('learn')}>
+    <div class="in">
+      <div class="two"><h2>First, a course</h2><p>For somebody starting from nothing. It teaches you to read, write, hear and say the first 491 words, and brings each one back just before you would forget it.</p></div>
+      <ul class="shows">
+        {shows.map((s) => (
+          <li>
+            <div class="crop"><Image src={s.picture} alt={s.alt} widths={[360, 720]} sizes="(max-width: 760px) 80vw, 380px" /></div>
+            <h3>{s.name}</h3>
+            <p>{s.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section {...part('lesson')}>
+    <div class="in two middle">
+      <div>
+        <h2>Try a lesson</h2>
+        <p>Five questions, no Chinese needed. Turn your sound on. If you miss one it comes back, because that is how the course works too.</p>
+      </div>
+      <div class="card lesson" id="try">
+        <div class="bar"><i></i></div>
+        <div class="body">
+          <p class="ask"></p>
+          <p class="zh" lang="zh-CN" hidden></p>
+          <button class="hear" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 9v6M8 6v12M12 3v18M16 7v10M20 10v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path></svg>Play it</button>
+          <div class="options"></div>
+          <div class="verdict" hidden>
+            <svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true"><circle cx="24" cy="24" r="20" pathLength="1"></circle><path class="yes" d="m15 25 6 6 12-14" pathLength="1"></path><path class="no" d="m17 17 14 14M31 17 17 31" pathLength="1"></path></svg>
+            <p role="status"><strong></strong><span></span></p>
+            <button class="btn">Next</button>
+          </div>
+        </div>
+        <div class="end" hidden>
+          <div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="51"></circle><circle cx="60" cy="60" r="51" pathLength="1"></circle></svg><b></b></div>
+          <p></p>
+          <button class="btn">Again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section {...part('write')}>
+    <div class="in two middle" id="strokes">
+      <div class="card paper"><div class="sheet"></div></div>
+      <div>
+        <h2>Write one yourself</h2>
+        <p class="how">{characters[0].p}, {characters[0].g}</p>
+        <p class="note" role="status">{characters[0].hook}</p>
+        <div class="pick" role="group" aria-label="Pick a character">
+          {characters.map((c, i) => <button lang="zh-CN" aria-pressed={i ? 'false' : 'true'} aria-label={`${c.c}, ${c.g}`}>{c.c}</button>)}
+        </div>
+        <div class="row">
+          <button class="btn write">Write it</button>
+          <button class="btn quiet watch">Watch it again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section {...part('captions')}>
+    <div class="in">
+      <div class="two"><h2>Then, the real thing</h2><p>A small box floats over any video app. It writes down what people say while they say it, and explains any word you tap. Words from the course are marked, so you can see how much you already know.</p></div>
+      <ol class="steps">
+        {steps.map((s) => <li><div class="disc"><Image src={s.picture} alt="" widths={[260, 520]} sizes="260px" /></div><h3>{s.name}</h3><p>{s.text}</p></li>)}
+      </ol>
+      <p class="after">All four happen on the phone. <a href={base + 'docs/captions/'}>How to use the captions</a></p>
+    </div>
+  </section>
+
+  <section {...part('more')}>
+    <div class="in">
+      <h2>What is inside</h2>
+      <ul class="tiles">
+        {more.map((m) => <li><a href={`${base}docs/${m.to.includes('#') ? m.to : m.to + '/'}`}><b lang={/[一-龥]/.test(m.big) ? 'zh-CN' : 'zh-Latn'}>{m.big}</b><h3>{m.name}</h3><p>{m.text}</p></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section {...part('install')}>
+    <div class="in">
+      <h2>An early alpha</h2>
+      <dl>
+        <div><dt>The captions</dt><dd>They work on an Android 16 emulator, from another app’s sound to the English in the box. They have not been tried on a real phone yet, so for now you <a href={base + 'docs/install/'}>build them yourself</a>. Android 12 or newer.</dd></div>
+        <div><dt>The course</dt><dd>It runs as a web app and is still <a href={base + 'docs/roadmap/'}>on its way</a> into this project and the Android app.</dd></div>
+        <div><dt>What is still open</dt><dd>Everything that is known to be missing is <a href={source + '/issues'}>on the list</a>. If you try it on your phone, that is the place to say how it went.</dd></div>
+      </dl>
+      <div class="row"><a class="btn" href={base + 'docs/install/'}>Build it</a><a class="btn quiet" href={source}>Read the code</a></div>
+    </div>
+  </section>
+</Page>
+
+<script>
+  import { captions } from '../scripts/captions'
+  import { lesson } from '../scripts/lesson'
+  import { tide } from '../scripts/tide'
+  const el = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!
+  tide(el<HTMLCanvasElement>('#tide'), [...document.querySelectorAll<HTMLElement>('section[data-theme]')])
+  captions(el('#box'))
+  lesson(el('#try'))
+  const paper = el('#strokes'),
+    near = new IntersectionObserver(
+      async ([e]) => {
+        if (!e.isIntersecting) return
+        near.disconnect()
+        const { strokes } = await import('../scripts/strokes')
+        strokes(paper)
+      },
+      { rootMargin: '400px' },
+    )
+  near.observe(paper)
+</script>
+
+<style>
+  .tide { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+  .rail { position: fixed; right: 6px; top: 50%; z-index: 5; display: grid; translate: 0 -50%; }
+  .rail a { display: grid; place-items: center; width: 28px; height: 32px; }
+  .rail a::before { content: ''; width: 11px; height: 11px; border-radius: 3px 5px 3px 6px; background: var(--dot); box-shadow: 0 0 0 2px var(--fink); transition: scale 0.3s, rotate 0.3s; }
+  .rail a[aria-current]::before { scale: 1.6; rotate: 12deg; }
+  section { background: var(--field); color: var(--fink); }
+  :global(.live) section { background: none; }
+  .in { max-width: 1400px; margin-inline: auto; padding: clamp(90px, 13vh, 150px) var(--side); }
+  section:not(.hero) .in { display: grid; align-content: center; min-height: min(100svh, 920px); }
+  .hero .in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px clamp(24px, 4vw, 64px); align-items: center; min-height: min(calc(100svh - 84px), 940px); padding-block: 6px 50px; }
+  h1 { font-size: clamp(42px, 5.3vw, 84px); }
+  h1 em { display: block; margin-top: 0.12em; font: 400 0.66em/1.08 Hand, cursive; letter-spacing: 0; color: var(--mark); }
+  .words p { margin: 24px 0 28px; font-size: 19px; max-width: 42ch; }
+  p.small { margin: 18px 0 0; font-size: 15px; }
+
+  .scene { position: relative; display: flex; justify-content: flex-start; padding-block: 10px; }
+  .phone { position: relative; z-index: 1; flex: none; width: min(330px, 78vw); aspect-ratio: 9/18.4; padding: 9px; border-radius: 46px; background: #1b1918; }
+  .film { width: 100%; height: 100%; object-fit: cover; border-radius: 38px; }
+  .woman { position: absolute; right: -2%; bottom: 0; width: min(64%, 470px); height: auto; }
+  .box { position: absolute; left: 20px; right: 20px; bottom: 34px; padding: 14px 14px 8px; border-radius: 10px 18px 12px 20px; background: #1b1918f2; color: #f5eee2; }
+  .box p { max-width: none; color: inherit; }
+  .line { display: flex; flex-wrap: wrap; align-items: flex-end; min-height: 62px; gap: 2px 0; }
+  .line :global(button) { display: grid; justify-items: center; min-width: 26px; padding: 0 2px; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; opacity: 0; translate: 0 6px; transition: opacity 0.2s, translate 0.25s; }
+  .line :global(button i) { font: 14px/1.3 Hand, cursive; opacity: 0; transition: opacity 0.3s; }
+  .line :global(button b) { font: 400 25px/1.35 'Song', serif; }
+  .line :global(.mark) { font: 25px/1.35 'Song', serif; opacity: 0; margin-right: -0.4em; }
+  .line :global(.known b) { color: #f7c0a0; }
+  .line :global(.on) { opacity: 1; translate: 0; }
+  .whole :global(button i) { opacity: 0.85; }
+  .line :global([aria-pressed='true']) { background: #f5eee2; color: #1b1918; }
+  .line :global([aria-pressed='true'] b) { color: inherit; }
+  .en { min-height: 46px; margin-top: 6px; font-size: 15px; line-height: 1.45; opacity: 0; transition: opacity 0.35s; }
+  .en.on { opacity: 1; }
+  .word { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 0 10px; margin: 6px 0 4px; padding: 10px 14px; border-radius: 6px 12px 8px 14px; background: #f5eee2; color: #1b1918 !important; line-height: 1.35; font-size: 15px; }
+  .word :global(b) { font: 400 28px 'Song', serif; }
+  .word :global(i) { font: 19px Hand, cursive; color: #c9440c; }
+  .word :global(span) { grid-column: 1 / -1; }
+  .tools { display: flex; justify-content: space-between; }
+  .tools button { min-height: 44px; padding: 0 6px; border: 0; background: none; color: #f7c0a0; font: 18px Hand, cursive; cursor: pointer; }
+
+  h2 { margin-bottom: 34px; }
+  .shows, .tiles, .steps { display: grid; margin: 0; padding: 0; list-style: none; }
+  .shows { grid-template-columns: repeat(3, 1fr); gap: 34px clamp(14px, 2.4vw, 32px); }
+  .crop { aspect-ratio: 1/1.12; margin-bottom: 20px; overflow: hidden; border: 8px solid #1b1918; border-bottom: 0; border-radius: 40px 40px 0 0; background: #f5eee2; }
+  .shows p, .tiles p, .steps p { margin-top: 6px; max-width: 38ch; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(30px, 5vw, 80px); }
+  div.two:not(.in) { align-items: end; margin-bottom: 40px; }
+  div.two:not(.in) h2 { margin: 0; }
+  div.two:not(.in) p, .middle > div > p { font-size: 19px; }
+  section .in.middle { align-items: center; }
+
+  .card { border-radius: 10px 22px 14px 26px; background: #fffaf2; color: #1b1918; --field: #1b1918; }
+  .card p { color: inherit; }
+  .lesson { display: grid; grid-template-rows: auto 1fr; min-height: 500px; padding: clamp(18px, 2.4vw, 32px); }
+  .bar { height: 10px; margin-bottom: 26px; border-radius: 5px; overflow: hidden; background: #eadfcd; }
+  .bar i { display: block; height: 100%; border-radius: 5px; background: #f05a1a; transform-origin: left; scale: 0 1; transition: scale 0.5s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .ask { font: 400 27px/1.2 DMSerif, serif; }
+  .lesson .zh { margin-top: 12px; font: 34px/1.4 'Song', serif; }
+  .lesson .hear { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; margin-top: 16px; padding: 0 26px; border: 0; border-radius: 8px 16px 10px 18px; background: #f05a1a; color: #1b1918; font: 22px Hand, cursive; cursor: pointer; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .options :global(button) { min-height: 66px; padding: 10px 16px; border: 2px solid #1b1918; border-radius: 6px 14px 8px 16px; background: none; font-size: 18px; text-align: start; cursor: pointer; transition: scale 0.15s, rotate 0.15s; }
+  .options :global(button:lang(zh-CN)) { font: 27px 'Song', serif; }
+  .options :global(button:hover:enabled) { rotate: -0.7deg; scale: 1.015; }
+  .options :global(button:disabled) { color: inherit; cursor: default; opacity: 0.45; }
+  .options :global(button.right) { opacity: 1; border-color: #1c7a49; background: #dcefdf; }
+  .options :global(button.wrong) { opacity: 1; border-color: #c3301c; background: #f9dcd4; }
+  .verdict { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; margin-top: 20px; }
+  .verdict svg { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke: #c3301c; }
+  .verdict.ok svg { stroke: #1c7a49; }
+  .verdict.ok .no, .verdict.no .yes { display: none; }
+  .verdict circle, .verdict path { stroke-dasharray: 1; animation: draw 0.45s ease-out backwards; }
+  .verdict path { animation-delay: 0.3s; animation-duration: 0.25s; }
+  @keyframes draw { from { stroke-dashoffset: 1; } }
+  .verdict strong { display: block; font: 400 22px/1.2 DMSerif, serif; }
+  .verdict span { font-size: 16px; }
+  .end { display: grid; justify-items: center; align-content: center; gap: 20px; text-align: center; }
+  .ring { position: relative; width: 170px; }
+  .ring svg { display: block; rotate: -90deg; fill: none; stroke: #eadfcd; stroke-width: 12; }
+  .ring circle:last-of-type { stroke: #1c7a49; stroke-dasharray: 1; stroke-dashoffset: 1; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.2, 0.9, 0.25, 1); }
+  .ring b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 46px DMSerif, serif; }
+
+  .paper { justify-self: center; width: min(100%, 460px); aspect-ratio: 1; padding: 14px; }
+  .sheet { width: 100%; height: 100%; touch-action: none; background: linear-gradient(#e5b8a3, #e5b8a3) center / 1px 100% no-repeat, linear-gradient(#e5b8a3, #e5b8a3) center / 100% 1px no-repeat; }
+  .sheet :global(svg) { display: block; max-width: 100%; }
+  .how { font: 34px/1.2 Hand, cursive !important; }
+  .note { min-height: 3.1em; margin: 8px 0 18px; }
+  .pick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .pick button { width: 60px; height: 60px; padding: 0; border: 2px solid var(--fink); border-radius: 6px 14px 8px 16px; background: none; font: 32px 'Song', serif; cursor: pointer; }
+  .pick [aria-pressed='true'] { background: var(--fink); color: var(--field); rotate: -2deg; }
+
+  .steps { grid-template-columns: repeat(4, 1fr); gap: 34px clamp(14px, 2.4vw, 32px); }
+  .disc { display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 18px; padding: 9%; border-radius: 14px 34px 18px 40px; background: #f5eee2; }
+  .disc :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .after { margin-top: 36px; max-width: none; }
+
+  .tiles { grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
+  .tiles a { display: block; height: 100%; padding: 22px 28px 28px; border-radius: 10px 22px 14px 26px; background: var(--fink); color: #f5eee2; text-decoration: none; transition: rotate 0.25s, scale 0.25s; }
+  .tiles a:hover { rotate: -0.8deg; scale: 1.015; }
+  .tiles b { display: block; margin-bottom: 14px; font: 400 76px/1.25 'Song', serif; color: #ff7a3d; }
+  .tiles b:lang(zh-Latn) { font-family: Hand, cursive; }
+  .tiles p { color: inherit; }
+
+  dl { margin: 0 0 34px; }
+  dl > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 4px 40px; padding: 22px 0; border-top: 2px solid currentColor; }
+  dt { font: 400 24px/1.3 DMSerif, serif; }
+  dd { margin: 0; max-width: 62ch; }
+
+  @media (max-width: 1100px) { .rail { display: none; } }
+  @media (max-width: 900px) {
+    .hero .in, .two { grid-template-columns: minmax(0, 1fr); }
+    .hero .in { gap: 30px; align-content: start; }
+    .tiles, .steps { grid-template-columns: 1fr 1fr; }
+    section:not(.hero) .in { min-height: min(92svh, 820px); }
+    .scene { max-width: 620px; }
+  }
+  @media (max-width: 760px) {
+    .words p { margin: 16px 0 22px; font-size: 17px; }
+    p.small { margin-top: 14px; }
+    .scene { justify-content: center; }
+    .woman { display: none; }
+    .lesson { min-height: 540px; }
+    .verdict { grid-template-columns: auto 1fr; }
+    .verdict .btn { grid-column: 1 / -1; }
+    .shows { grid-template-columns: repeat(3, 78%); margin-inline: calc(var(--side) * -1); padding-inline: var(--side); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--side); }
+    .shows li { scroll-snap-align: start; }
+    .disc { padding: 6%; }
+    dl > div { grid-template-columns: 1fr; }
+    .paper { max-width: 340px; }
+    .pick { display: grid; grid-template-columns: repeat(6, minmax(0, 60px)); }
+    .pick button { width: 100%; height: auto; aspect-ratio: 1; font-size: 27px; }
+  }
+  @media (max-width: 480px) {
+    .tiles { grid-template-columns: 1fr; }
+    .tiles a { display: grid; grid-template-columns: 84px 1fr; padding: 16px 20px; }
+    .tiles b { grid-row: 1 / 3; margin: 0; font-size: 58px; }
+    .tiles h3 { align-self: end; }
+    .options :global(button) { min-height: 58px; font-size: 16px; }
+  }
+</style>

@@ -58,6 +58,12 @@ The human voices for single syllables are free to pass on. The voices for words 
 
 The first run showed three white buttons on a cream screen. Asking Android for dark ones was the obvious fix, and it changed nothing: the emulator draws them white whatever an app asks, over its own Settings too. So the buttons now get a dark strip of their own, and gestures, which have no buttons, get none.
 
+## A page that lets you try
+
+The website was meant to describe the app. It says more by letting people do a little of it: five questions, six characters to write, and a box of captions whose words can be tapped.
+
+It needed voices that may be passed on. Kokoro, an open speech model, reads Chinese well enough that the app's own speech model understands what it says. That is also how each voice was chosen: the ones it misheard were left out.
+
 ## Still open
 
 A real phone. Everything above happened on a laptop and an emulator, with clean speech. The [issues](https://github.com/MooketsiMagwaza/tingdong/issues) say what to try first.
