@@ -85,7 +85,7 @@ export function App() {
     return () => { document.removeEventListener('visibilitychange', look); removeEventListener('focus', look) }
   }, [])
   // The phone's own back button closes what is on top, then goes to the first tab, then leaves the app.
-  useEffect(() => { (window as { goBack?: () => boolean }).goBack = () => { if (stack.length) { setStack((s) => s.slice(0, -1)); return true } if (tab !== 'path') { setTab('path'); return true } return false } }, [stack.length, tab])
+  useEffect(() => { (window as { goBack?: () => boolean }).goBack = () => { if (document.querySelector('.culture-card')) { dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); return true } if (stack.length) { setStack((s) => s.slice(0, -1)); return true } if (tab !== 'path') { setTab('path'); return true } return false } }, [stack.length, tab])
   const top = stack[stack.length - 1]?.task
   useEffect(() => { history.replaceState(null, '', `#${top?.t === 'page' ? top.page : tab}`) }, [tab, top])
   useEffect(() => { document.documentElement.classList.remove('scrolled') }, [tab, top])
