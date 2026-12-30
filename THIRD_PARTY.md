@@ -7,7 +7,7 @@
 | [ML Kit translation](https://developers.google.com/ml-kit/language/translation) | The English | [Google's terms](https://developers.google.com/ml-kit/terms) |
 | [CC-CEDICT](https://cc-cedict.org) | `dict.tsv`, shortened, with tone marks and one entry per word | CC BY-SA 4.0. `dict.tsv` is under the same licence |
 | [FrequencyWords](https://github.com/hermitdave/FrequencyWords) | Word counts in `dict.tsv`, and which words the course teaches first | CC BY-SA 4.0 |
-| [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) and [DM Serif Display](https://fonts.google.com/specimen/DM+Serif+Display) | The app and the pictures | SIL Open Font License 1.1, texts in [`design/`](design) |
+| [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand), with four letters added for pinyin, and [DM Serif Display](https://fonts.google.com/specimen/DM+Serif+Display) | The app and the pictures | SIL Open Font License 1.1, texts in [`design/`](design) |
 | [Noto Serif SC and Noto Sans SC](https://github.com/notofonts/noto-cjk) | The course and the website, cut down to the characters in them | SIL Open Font License 1.1, text in [`site/public/fonts-OFL.txt`](site/public/fonts-OFL.txt) |
 | [Instrument Sans](https://github.com/Instrument/instrument-sans) | The course and the website, through npm | SIL Open Font License 1.1 |
 | [Hanzi Writer](https://github.com/chanind/hanzi-writer) | Drawing characters in the course and on the website | MIT |

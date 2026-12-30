@@ -17,3 +17,5 @@ if (!phone) registerSW({ immediate: true })
 startReminders()
 if (import.meta.env.PROD && !phone) void collect()
 createRoot(document.getElementById('root')!).render(<MotionConfig reducedMotion="user"><App /></MotionConfig>)
+// In the Android app the page runs under the clock. Once something is scrolled, a strip keeps the two apart.
+if (phone) addEventListener('scroll', (e) => { const t = e.target === document ? document.scrollingElement! : (e.target as Element); if (t.clientHeight > innerHeight / 2) document.documentElement.classList.toggle('scrolled', t.scrollTop > 30) }, { capture: true, passive: true })

@@ -1,11 +1,12 @@
 @font-face { font-family: 'Song'; src: url('/fonts/serif-sc-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Hei'; src: url('/fonts/sans-sc.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Pinyin'; src: url('/fonts/pinyin.woff2') format('woff2'); font-display: swap; unicode-range: U+01D5-01DC; }
 :root {
   --paper: #f5eee2; --card: #fffaf2; --sand: #e9dfcf; --desk: #d8cdbe; --ink: #1b1918; --soft: #655e56; --line: #d3c6b2;
   --orange: #f05a1a; --orange-ink: #b53c08; --green: #1f4436; --pink: #f2a9bc; --sage: #9aa98e;
   --h0: #e9dfcf; --h1: #f9cda9; --h2: #f59b63; --h3: #dd5a1d; --h4: #96340a;
   --serif: 'DM Serif Display', 'Song', 'Noto Serif CJK SC', 'Songti SC', serif;
-  --hand: 'Patrick Hand', 'Hei', 'Noto Sans CJK SC', 'PingFang SC', cursive;
+  --hand: 'Patrick Hand', 'Pinyin', 'Hei', 'Noto Sans CJK SC', 'PingFang SC', cursive;
   --sans: 'Instrument Sans Variable', 'Hei', 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
   --safe: env(safe-area-inset-bottom, 0px); --top: env(safe-area-inset-top, 0px);
 }
@@ -226,3 +227,4 @@ main { padding: 8px 20px calc(110px + var(--safe)); }
 .stat.live { font: 18px var(--hand); gap: 4px; padding: 0 8px; border: 2px solid var(--ink); border-radius: 5px 10px 6px 11px; }
 .lifeline { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; width: 100%; margin: 4px 0 18px; padding: 14px 16px; text-align: left; background: var(--card); border-radius: 6px 12px 8px 14px; } .lifeline .hz { font-size: 21px; } .lifeline b { display: block; } .lifeline small { font-size: 14px; }
 .own { margin-top: 26px; } .own .head { display: flex; justify-content: space-between; align-items: center; } .own .wordlist li > div { flex: 1; display: grid; grid-template-columns: 110px 1fr; padding: 10px 0; } .own .wordlist b { font-size: 21px; } .own .wordlist small { grid-column: 1 / -1; opacity: .75; } .own .drop { width: 44px; height: 44px; display: grid; place-items: center; }
+html::before { content: ''; position: fixed; z-index: 60; inset: 0 0 auto; height: var(--top); background: var(--paper); opacity: 0; transition: opacity .2s; pointer-events: none; } html.scrolled::before { opacity: .94; }
