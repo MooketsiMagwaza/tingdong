@@ -36,7 +36,7 @@ const shows = [
   { picture: character, alt: 'A character with its parts and a story to remember it by', name: 'Characters that make sense', text: 'See what each one is built from, hang a story on it, and write it from memory.' },
   { picture: mind, alt: 'A chart of every word by its chance of being remembered today', name: 'It knows what slips', text: 'Every word has a chance of recall. Quizzes go where it is low, and get harder when you do well.' },
 ]
-const wall = ['liondance', 'hotpot', 'greatwall', 'opera', 'springfest', 'tea', 'chongqing', 'guzheng', 'tanghulu', 'dragonboat', 'papercut', 'guilin'].map((k) => {
+const wall = ['liondance', 'hotpot', 'greatwall', 'opera', 'springfest', 'tea', 'chongqing', 'guzheng', 'tanghulu', 'dragonboat', 'papercut', 'guilin', 'monkeyking', 'panda', 'koi', 'mulan'].map((k) => {
   const x = culture.flatMap((g) => g.items).find((i) => i.k === k)!
   return { ...x, picture: art[`../../../course/public/culture/${k}.webp`].default }
 })
@@ -150,7 +150,7 @@ const more = [
 
   <section {...part('culture')}>
     <div class="in">
-      <div class="two"><h2>More than words</h2><p>A language is also what people eat, celebrate and hang on the door. The course has a wall of paintings, each with its word and a short story.</p></div>
+      <div class="two"><h2>More than words</h2><p>A language is also what people eat, celebrate and hang on the door. The course has {culture.flatMap((g) => g.items).length} paintings, from hotpot to the Monkey King, each with its word and a short story.</p></div>
       <ul class="wall">
         {wall.map((x) => (
           <li><Image src={x.picture} alt="" widths={[300, 600]} sizes="(max-width: 760px) 45vw, 290px" /><h3><span lang="zh-CN">{x.zh}</span> <i>{x.p}</i></h3><p>{x.en}</p></li>

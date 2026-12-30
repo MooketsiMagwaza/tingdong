@@ -8,7 +8,7 @@ The first half of Tingdong: Chinese from nothing to the end of HSK 2, a little a
 - **Quizzes:** eleven kinds of question. The app keeps a chance of recall for every word and aims each question at it
 - **Tones:** single syllables, words, pairs, tone changes and sounds that are easily confused
 - **Practise:** speaking drills, hands-free listening, 13 stories, survival phrases, 39 grammar points, mistakes, mock exams
-- **Culture:** paintings of food, festivals, places and everyday life, each with its word and a short story
+- **Culture:** 96 paintings of food, festivals, places, everyday life, old stories, sayings and nature, each with its word and a short story
 - **Library:** picture books read aloud, the day's Chinese headlines, filmed street scenes, open textbooks
 - **You:** what you know, what you mix up, study days and an estimated finish date
 
