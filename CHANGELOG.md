@@ -43,7 +43,7 @@ The Android app opens on it now, with the captions one tap away. Its working nam
 - A word you save from a video comes back as a flashcard, with the line you heard it in.
 - New words come in the order people say them most. The cards show how much of everyday speech you have met.
 - "Say it again, please" and nine other lifelines from the first day.
-- Culture: paintings of food, festivals, places and everyday life, each with its word and a short story.
+- Culture: 96 paintings of food, festivals, places, everyday life, old stories, sayings and nature, each with its word and a short story.
 - New voices, made with an open model, that may be passed on. Words of one syllable are said by a person.
 
 ## 0.1.0-alpha.1 Dida (29 December 2026)

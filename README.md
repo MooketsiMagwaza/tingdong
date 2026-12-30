@@ -46,7 +46,7 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 
 - **Your ear and your voice.** Tones on their own, in words and in pairs, speaking drills against a clock, and a recording of yourself to compare.
 - **Real Chinese.** 554 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
-- **Culture.** A wall of paintings, from hotpot to the Lantern Festival, each with its word and a short story.
+- **Culture.** 96 paintings, from hotpot to the Monkey King, each with its word and a short story.
 - **Stories, grammar and exams.** 13 short conversations, 39 grammar points and practice papers for both levels.
 
 <img src="docs/images/culture.webp" width="100%" alt="Twelve paintings from the course: a lion dance, hotpot, the Great Wall, opera, Spring Festival, tea and more, each with its Chinese name">
