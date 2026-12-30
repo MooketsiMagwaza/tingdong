@@ -8,6 +8,7 @@ import { samePinyin } from '../pinyin'
 import { praise } from '../praise'
 import { recall } from '../mind'
 import { get } from '../store'
+import { canHear, SayIt } from '../ear'
 import { Art, Button, Digits, Icon, Mark, Ruby, Say, Shadow, ToneMarks, Tune, spring } from '../ui'
 import { Point } from './Grammar'
 
@@ -82,19 +83,25 @@ export function judged(ex: Exercise, v: Verdict, run: number, n: number, back = 
   const seen = ex.kind === 'choose' && pair && ex.options.some((o) => o.h === pair.split('>')[1])
   return { h, from, to: h ? recall(get(), h, Date.now()) : 0, say: praise(v.ok, { run, n, back, hard: skill === 'type' || skill === 'dictate', fixed: v.ok && slip && !get().slips[h!] ? h : undefined, apart: v.ok && seen ? [h!, pair.split('>')[1]] : undefined }) }
 }
+/** Now and then one of the three looks over the edge. Every time would wear off. */
+function Peek({ ok, say }: { ok: boolean; say: string }) {
+  const n = [...say].reduce((a, c) => a + c.charCodeAt(0), 0); if (n % 3) return null
+  const list = ok ? ['cat_yes', 'panda_cheer', 'goose_hello'] : ['cat_hm', 'panda_shy', 'goose_shades']
+  return <motion.span className="peek" aria-hidden initial={{ y: 60 }} animate={{ y: 0 }} transition={{ delay: 0.25, type: 'spring', stiffness: 300, damping: 14 }}><Art name={list[(n / 3) % 3]} /></motion.span>
+}
 export function VerdictBar({ verdict, line, next, label = 'Continue' }: { verdict: Verdict | null; line: Shown | null; next: () => void; label?: string }) {
   useEffect(() => { if (!verdict) return; const key = (e: KeyboardEvent) => { if (e.key === 'Enter') { e.preventDefault(); next() } }; const t = setTimeout(() => addEventListener('keydown', key), 150); return () => { clearTimeout(t); removeEventListener('keydown', key) } })
   return <AnimatePresence>{verdict && <motion.footer className={`verdict ${verdict.ok ? 'ok' : 'no'}`} initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', stiffness: 380, damping: 30 }} role="status">
-    <div className="verdict-top"><Mark ok={verdict.ok} /><h2 lang={/[\u4e00-\u9fff]/.test(line?.say ?? '') ? 'zh-CN' : undefined}>{line?.say}</h2></div>
+    <Peek ok={verdict.ok} say={line?.say ?? ''} /><div className="verdict-top"><Mark ok={verdict.ok} /><h2 lang={/[\u4e00-\u9fff]/.test(line?.say ?? '') ? 'zh-CN' : undefined}>{line?.say}</h2></div>
     {!verdict.ok && verdict.right && <p>Answer: <b>{verdict.right}</b></p>}{!verdict.ok && verdict.picked && words[verdict.picked] && !verdict.right?.startsWith(`${verdict.picked} `) && <p>You picked <b lang="zh-CN">{verdict.picked}</b> {words[verdict.picked].p}, {words[verdict.picked].g}</p>}{verdict.note && <p>{verdict.note}</p>}
     {line?.h && <p className="moved"><b lang="zh-CN">{line.h}</b><span className="track"><motion.i className="was" style={{ left: `${line.from * 100}%` }} /><motion.i initial={{ left: `${line.from * 100}%` }} animate={{ left: `${line.to * 100}%` }} transition={{ delay: 0.35, type: 'spring', stiffness: 120, damping: 14 }} /></span><small>{Math.round(line.to * 100)}% sure</small></p>}
-    <Button tone={verdict.ok ? 'paper' : 'ink'} onClick={next}>{label}</Button></motion.footer>}</AnimatePresence>
+    <Button onClick={next}>{label}</Button></motion.footer>}</AnimatePresence>
 }
 function End({ node, skip, misses, xp, onExit }: { node?: PathNode; skip?: number; misses: number; xp: number; onExit: () => void }) {
   const days = useStore((s) => streak(s)), pass = !!node || misses <= 2
   return (
     <div className="full end">
-      <motion.div initial={{ scale: 0.6, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 11 }}><Art name={pass ? 'done' : 'rest'} className="end-art" alt="A black cat sitting on a stack of books" /></motion.div>
+      <motion.div initial={{ scale: 0.6, rotate: -8 }} animate={{ scale: 1, rotate: 0 }} transition={{ type: 'spring', stiffness: 220, damping: 11 }}><Art name={!pass ? 'panda_nap' : misses === 0 ? 'trio_finish' : ['done', 'cat_yes', 'panda_cheer', 'goose_run'][misses % 4]} className="end-art" /></motion.div>
       <h1>{!pass ? 'Not this time' : node ? (misses === 0 ? 'Not one mistake' : 'Lesson finished') : `Unit ${skip} is open`}</h1>
       <p className="scrawl">{pass ? '加油！ keep it up' : `${12 - misses} of 12 right, you need 10`}</p>
       {pass && <dl className="tally"><div><dt>Points</dt><dd><Digits n={xp} /></dd></div><div><dt>Mistakes</dt><dd>{misses}</dd></div><div><dt>Streak</dt><dd>{days} {days === 1 ? 'day' : 'days'}</dd></div></dl>}
@@ -175,10 +182,10 @@ function Aloud({ ex, locked, judge }: BodyProps & { ex: Extract<Exercise, { kind
 function Meet({ ex, next }: BodyProps & { ex: Extract<Exercise, { kind: 'meet' }> }) {
   const w = ex.word, line = units[w.u - 1].sentences.find((s) => s.t.includes(w.h))
   return <><h2 className="ask">New word</h2><Auto a={w.a} />
-    <div className={`meet ${['orange', 'pink', 'sage', 'green'][w.h.charCodeAt(0) % 4]}`}><span className="hz big" lang="zh-CN">{w.h}</span><span className="py">{w.p}</span><span className="gl">{w.g}</span></div>
+    <div className={`meet ${['orange', 'pink', 'sage', 'amber'][w.h.charCodeAt(0) % 4]}`}><span className="hz big" lang="zh-CN">{w.h}</span><span className="py">{w.p}</span><span className="gl">{w.g}</span></div>
     <Say a={w.a} label={w.h} />{w.say ? <p className="hint">Heard in a phrase: {w.say}</p> : <ToneMarks w={w} />}
     {line && <div className="example"><Ruby s={line} /><p>{line.en}</p><Say small a={line.a} label="Example sentence" /></div>}
-    <Shadow a={w.a} /><div className="push" /><Button onClick={next}>Got it</Button></>
+    {canHear(w) ? <SayIt w={w} /> : <Shadow a={w.a} />}<div className="push" /><Button onClick={next}>Got it</Button></>
 }
 
 export function Options({ items, right, locked, onPick, picked: held }: { items: { id: string; node: React.ReactNode }[]; right?: string; locked: boolean; onPick: (id: string) => void; picked?: string }) {

@@ -24,6 +24,14 @@ Pinyin uses our letters, but *q*, *x*, *zh* and *ü* are not our sounds. **Sound
 
 In sentences 不 and 一 are written the way they are said: *bú shì*, *yí gè*. The pinyin above a word goes away once you have shown you can read it. Tap the sentence to see it again, or switch this off in the settings.
 
+## Swipe
+
+**Swipe**, beside the big button on the first page, is for getting through many words with one hand. A word fills the screen and is said aloud. Swipe up for the next, or press the big button. Tap the word for its meaning and a sentence.
+
+*Missed it* brings a word back a few cards later and again tomorrow. A card that is due counts as reviewed when you looked at its meaning and didn't miss it. Passing a word without looking counts for nothing, so you can't fool the plan by scrolling.
+
+In the settings you choose the words, a clock of one, three or five minutes, what to show first, the hand you hold the phone in, and whether it rolls on by itself.
+
 ## Characters
 
 Nearly every character is made of smaller ones. 好, good, is 女 woman and 子 child. Learn the building blocks first and new characters stop looking random.
@@ -38,7 +46,9 @@ Words you save in the [captions](captions.md) join your cards on their own, with
 
 ## Ears and voice
 
-- **Tones** come alone, then in words, then in pairs that differ only in tone. Single syllables are recordings of a person. You can record yourself and hear both, one after the other.
+- **Tones** come alone, then in words, then in pairs that differ only in tone. Single words are recordings of people.
+- **Say it** checks your tones. Say a word of up to four syllables and see, for each one, whether the tone was there or what it sounded like instead. Then hear both, one after the other. It gets used to your voice after a few words. It misses about one wrong tone in five and sometimes doubts a right one, so trust your ear as well. Your recording never leaves the device.
+- **Out and about** puts you in eight places where somebody talks to you: a fruit stall, a taxi, a doctor. You pick what to say, and a reply that doesn't fit tells you why.
 - **Speak** shows English and gives you a few seconds to say it in Chinese, then plays it for you.
 - **Hands free** reads sentences aloud with a pause to answer, for walking.
 

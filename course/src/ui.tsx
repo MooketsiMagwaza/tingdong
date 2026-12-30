@@ -49,7 +49,7 @@ const paths = {
   play: 'M8 5l11 7-11 7Z', sound: 'M4 9v6h4l5 4V5L8 9ZM16 9c1.500 2 1.500 4 0 6M19 6c3 4 3 8 0 12', slow: 'M3 16c2-8 12-9 14-1h3c2-3 0-6-2-5M5 16l-1 3M14 16l1 3M3 16h15M8 11l2 4M12 10v5',
   chars: 'M5 4h14M12 4v4M4 9h16M7 13h10M12 13v7l-3-1M5 20l3-4M19 20l-3-4', practise: 'M12 3l2.500 6 6.500.500-5 4 1.500 6.500L12 16.500 6.500 20 8 13.500l-5-4 6.500-.500Z', search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM16 16l5 5', brush: 'M20 3L10 13M8 14c-3 0-2 4-5 5 4 2 8 1 8-2 0-2-1-3-3-3Z', again: 'M5 12a7 7 0 1 1 2 5M5 21v-4h4', pause: 'M8 5v14M16 5v14', skip: 'M6 5l9 7-9 7ZM18 5v14', link: 'M10 5H5v14h14v-5M13 4h7v7M20 4l-9 9',
   path: 'M5 4h9l3 3v13H5ZM14 4v3h3M8 11h6M8 15h4', cards: 'M8 4l12 3-3 13L5 17ZM4 7l-1 9', watch: 'M3 6h18v12H3ZM10 9l5 3-5 3Z', test: 'M5 3h14v18H5ZM8 8l1.500 1.500L12 7M8 14l1.500 1.500L12 13M14 9h2M14 15h2', me: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21c1-5 4-7 8-7s7 2 8 7',
-  heart: 'M12 20C4 14 3 9 5 6s6-2 7 1c1-3 5-4 7-1s1 8-7 14Z', flame: 'M12 21c-5 0-7-4-6-8 1-3 3-3 3-7 4 2 4 5 4 6 1-1 1.500-2 1.500-3 3 3 4 12-2.500 12Z', lock: 'M6 11h12v9H6ZM8 11V8c0-5 8-5 8 0v3', mic: 'M9 4h6v9H9ZM5 11c0 9 14 9 14 0M12 18v3', stop: 'M7 7h10v10H7Z', bell: 'M6 17c2-3 0-9 6-10 6 1 4 7 6 10ZM10 20h4M12 7V4', trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', plus: 'M12 5v14M5 12h14', tune: 'M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4',
+  heart: 'M12 20C4 14 3 9 5 6s6-2 7 1c1-3 5-4 7-1s1 8-7 14Z', flame: 'M12 21c-5 0-7-4-6-8 1-3 3-3 3-7 4 2 4 5 4 6 1-1 1.500-2 1.500-3 3 3 4 12-2.500 12Z', lock: 'M6 11h12v9H6ZM8 11V8c0-5 8-5 8 0v3', mic: 'M9 4h6v9H9ZM5 11c0 9 14 9 14 0M12 18v3', stop: 'M7 7h10v10H7Z', bell: 'M6 17c2-3 0-9 6-10 6 1 4 7 6 10ZM10 20h4M12 7V4', trash: 'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13', plus: 'M12 5v14M5 12h14', up: 'M6 13l6-6 6 6M6 19l6-6 6 6', tune: 'M4 7h9M17 7h3M15 5v4M4 17h3M11 17h9M9 15v4',
 }
 export const Icon = ({ n, size = 22, fill = false }: { n: keyof typeof paths; size?: number; fill?: boolean }) => (
   <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill={fill ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d={paths[n]} /></svg>
@@ -57,7 +57,7 @@ export const Icon = ({ n, size = 22, fill = false }: { n: keyof typeof paths; si
 
 export const spring = { type: 'spring', stiffness: 420, damping: 26 } as const
 
-export function Button({ children, onClick, tone = 'ink', icon = 'arrow', disabled, className = '' }: { children: ReactNode; onClick?: () => void; tone?: 'ink' | 'orange' | 'green' | 'paper'; icon?: keyof typeof paths | null; disabled?: boolean; className?: string }) {
+export function Button({ children, onClick, tone = 'ink', icon = 'arrow', disabled, className = '' }: { children: ReactNode; onClick?: () => void; tone?: 'ink' | 'orange' | 'amber' | 'paper'; icon?: keyof typeof paths | null; disabled?: boolean; className?: string }) {
   return (
     <motion.button className={`btn ${tone} ${className}`} onClick={onClick} disabled={disabled} whileTap={{ scale: 0.965, rotate: -0.4 }} transition={spring}>
       <span>{children}</span>{icon && <Icon n={icon} size={24} />}
@@ -187,7 +187,7 @@ export const Meter = ({ v, label }: { v: number; label?: string }) => <div class
 
 /** A page that opened out of a button, with its own way back. */
 export function Sub({ title, zh, art, note, onBack, children, tone }: { title: string; zh?: string; art?: string; note?: ReactNode; onBack: () => void; children: ReactNode; tone?: string }) {
-  return <div className="sub"><header className={`sub-top ${tone ?? 'green'} ${art ? 'has-art' : ''}`}><button className="x left" onClick={onBack} aria-label="Back"><Icon n="back" /></button>
+  return <div className="sub"><header className={`sub-top ${tone ?? 'amber'} ${art ? 'has-art' : ''}`}><button className="x left" onClick={onBack} aria-label="Back"><Icon n="back" /></button>
     <div><h1>{title}</h1>{zh && <b className="hz" lang="zh-CN">{zh}</b>}{note && <p>{note}</p>}</div>{art && <Art name={art} className="sub-art" />}</header><div className="page">{children}</div></div>
 }
 

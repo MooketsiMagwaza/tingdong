@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { units, words } from '../content'
-import { collect, useOffline } from '../offline'
+import { decide, useOffline } from '../offline'
 import { phone } from '../phone'
 import { calendarFile, enable, show } from '../remind'
 import { DAY, strength } from '../srs'
@@ -49,7 +49,7 @@ function Offline() {
   if (!all) return null
   const n = Math.floor((have / all) * 100)
   return <section className="settings"><h2>Without internet</h2><p>{have >= all ? 'Everything is on this device. Lessons, sounds and stroke order work anywhere.' : state === 'saving' ? `Saving sounds and stroke order: ${n}%. You can study meanwhile.` : `${n}% of the sounds are on this device. The rest follows on Wi-Fi.`}</p>
-    {have < all && state === 'waiting' && <button className="pill" onClick={() => void collect(true)}><Icon n="plus" size={18} /> Save the rest now, about 40 MB</button>}
+    {have < all && state === 'waiting' && <button className="pill" onClick={() => decide(true)}><Icon n="plus" size={18} /> Save the rest now, about 38 MB</button>}
     {have < all && <div className="offline-bar" role="progressbar" aria-valuenow={n} aria-label="Saved on this device"><i style={{ scale: `${have / all} 1` }} /></div>}</section>
 }
 

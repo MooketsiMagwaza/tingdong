@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+### Course
+
+- **The four tones** come before the first lesson: hear them, tell them apart, then say them. Nothing asks about tones before that.
+- **Grammar, explained**: for each of the 40 patterns the shape of the sentence, the English under every word, why it is so, and the mistake beginners make. A page on how a Chinese sentence works comes first.
+- **A row of marks** on the right of the path jumps to any unit.
+- **Swipe**: words one after another with one thumb. Tap for the meaning, swipe up for the next, with or without a clock.
+- **Your tones, checked**: say a word and see which syllable was off, and what it sounded like.
+- **Out and about**: eight places where somebody talks to you and you answer.
+- Most single words are now said by a person instead of a speech model. Everybody who talks keeps one voice.
+- On a tablet the tabs stand at the side, and on a laptop today's plan is beside the path. Buttons have smooth edges.
+
 ### While you watch
 
 - **earlier** opens the lines that have gone by, to read or save. They are still only in memory.
@@ -16,20 +27,27 @@
 
 ### Pictures
 
-- A new mark: an ear with a tick in it, which is also the sign of the third tone. The app, the course and the website wear the same one.
+- A new mark: a cat that listens with its eyes closed, round and calm. The app, the course and the website wear the same one.
+- The dark green is gone. Amber, light green and pink are in its place, in the app and in every painting.
+- Three animals keep you company: Mo the cat, Doubao the red panda and Dabai the goose. Tap them and they talk.
 - Every picture is painted in one style, the same as the course. The flat noodle stall is gone.
 
 ### Smaller
 
-- The speech model no longer comes inside the app. It is fetched once, checked, and goes on after a break in the connection.
+- The speech model no longer comes inside the app. It is fetched once, in the background, over Wi-Fi unless you allow mobile data. It goes on by itself after a break, and can be paused, checked and repaired.
+- A setup page explains each permission and why it is needed.
 
 ### Fixed
 
+- On the welcome pages the button no longer covers the text, and the video page has its margins back.
+- *What you know* gives no exam mark before there is enough to go on.
+- Tapping an animal on the path no longer makes the page jump.
 - The navigation buttons on the main screen can be seen.
 - Mistakes in the course's own Chinese and its notes, found in a line by line check. Nine unsuitable sentences are gone.
 
 ### On the web
 
+- The course in the browser asks before it saves its sounds for offline use.
 - The home page follows one word through the app: met, written, heard in a video, and back as a card. Pictures and sheets slide in as you scroll.
 - [A website](https://mooketsimagwaza.github.io/tingdong/) with a short lesson to try, characters to write, and these documents with a search.
 - Three guides: learning with the course, using the captions, and what to do when something is wrong.

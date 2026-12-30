@@ -20,7 +20,7 @@ export function Characters({ go }: { go: Go }) {
   const [lv, setLv] = useState<1 | 2>(1), [open, setOpen] = useState<string | null>(null), [block, setBlock] = useState<Block | null>(null)
   const all = charList.filter((c) => charLevel(c) === lv), met = all.filter((c) => mine[c.c]).length, solid = all.filter((c) => strength(mine[c.c]) >= 3).length, next = newChars({ chars: mine } as never, 5)
   return <div className="page">
-    <section className="lead green"><div><h1>Characters</h1><p>See how each one is built, hang a story on it, then write it from memory.</p></div><Art name="brush" className="lead-art" /></section>
+    <section className="lead amber"><div><h1>Characters</h1><p>See how each one is built, hang a story on it, then write it from memory.</p></div><Art name="brush" className="lead-art" /></section>
     <div className="score-row"><Ring pct={(met / all.length) * 100} size={104} thick={11}><b><Digits n={met} /></b></Ring><div><Seg label="Level" value={lv} options={[[1, 'HSK 1'], [2, 'HSK 2']]} onPick={setLv} /><p>{met} of {all.length} met, {solid} sticking.</p></div></div>
     {due.length > 0 && <Button tone="orange" icon="again" onClick={() => go({ t: 'chars', list: due.slice(0, 15), mode: 'review' })}>{`Review ${Math.min(15, due.length)} character${due.length === 1 ? '' : 's'}`}</Button>}
     {next.length > 0 && <Button icon="brush" onClick={() => go({ t: 'chars', list: next, mode: 'learn' })}>{`Learn ${next.join(' ')}`}</Button>}
@@ -101,6 +101,6 @@ export function CharRun({ list, mode, onExit, more }: { list: string[]; mode: 'l
       {st.k === 'tone' && <><h2 className="ask">And its tone?</h2><div className="prompt"><span className="hz big" lang="zh-CN">{st.c}</span><p>{k.g}</p></div><ToneOptions locked={!!done} right={Number(k.s!.slice(-1))} onPick={(t) => { const real = Number(k.s!.slice(-1)); toneAnswer(real, t); void play(sound(st.c)); mark1(t === real, 0) }} /></>}
       {st.k === 'name' && <><h2 className="ask">What does this mean?</h2><div className="prompt"><span className="hz big" lang="zh-CN">{st.c}</span></div><Options locked={!!done} right={st.c} items={opts.map((c) => ({ id: c, node: <>{chars[c].g}{done && <small>{chars[c].p}</small>}</> }))} onPick={(c) => { void play(sound(st.c)); mark1(c === st.c, 0) }} /></>}
     </motion.div>
-    {done && <motion.footer className={`verdict ${done.ok ? 'ok' : 'no'}`} initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }} role="status"><div className="verdict-top"><Mark ok={done.ok} /><h2>{done.say}</h2></div>{!done.ok && <p>{st.c} {k.p}. {st.k === 'tone' ? `Tone ${k.s!.slice(-1)}.` : k.hook}</p>}<Button tone={done.ok ? 'paper' : 'ink'} onClick={next}>Continue</Button></motion.footer>}
+    {done && <motion.footer className={`verdict ${done.ok ? 'ok' : 'no'}`} initial={{ y: '100%' }} animate={{ y: 0 }} transition={{ type: 'spring', stiffness: 380, damping: 30 }} role="status"><div className="verdict-top"><Mark ok={done.ok} /><h2>{done.say}</h2></div>{!done.ok && <p>{st.c} {k.p}. {st.k === 'tone' ? `Tone ${k.s!.slice(-1)}.` : k.hook}</p>}<Button onClick={next}>Continue</Button></motion.footer>}
   </div>
 }
