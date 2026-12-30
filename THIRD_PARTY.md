@@ -10,5 +10,5 @@
 | [Patrick Hand](https://fonts.google.com/specimen/Patrick+Hand) and [DM Serif Display](https://fonts.google.com/specimen/DM+Serif+Display) | The app and the pictures | SIL Open Font License 1.1, texts in [`design/`](design) |
 | AndroidX, Kotlin, JUnit, Robolectric | Through Gradle | Each package's own. Versions are in `libs.versions.toml` |
 
-The mark, the noodle stall and the other drawings were made for this project and are MIT like the code.
+The mark and the pictures were made for this project and are MIT like the code. The pictures were painted with an image generator, to one brief.
 Douyin and RedNote are named only to say what Tingdong can be used with.

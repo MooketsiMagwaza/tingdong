@@ -10,7 +10,7 @@ A course for beginners, and live captions over the videos you watch.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f5eee2?style=flat-square&labelColor=1b1918" alt="MIT licence"></a>
 </p>
 
-<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a drawn video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a painted video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
 
 <p align="center">
   <a href="#learn">Learn</a> ·
@@ -65,7 +65,7 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 |---|---|---|---|
 | <img src="docs/images/live.png" width="200" alt="Chinese with pinyin and English"> | <img src="docs/images/chinese-only.png" width="200" alt="The same line with pinyin and English hidden"> | <img src="docs/images/small.png" width="200" alt="The box shrunk to an orange dot"> | <img src="docs/images/home.png" width="200" alt="The main screen with saved words"> |
 
-Every picture of the captions is drawn by the app itself, from made-up lines over a drawn video. The English in them was written by hand; the translator in the app is not always this good.
+Every picture of the captions is drawn by the app itself, from made-up lines over a painted video. The English in them was written by hand; the translator in the app is not always this good.
 
 ## How the captions work
 

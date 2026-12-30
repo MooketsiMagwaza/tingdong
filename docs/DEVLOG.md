@@ -42,7 +42,7 @@ The model is too big for Git. `tools/fetch.sh` downloads it and checks that it i
 
 ## Pictures that are the app
 
-The pictures in the README are the real screens, drawn by the tests over a noodle stall made of flat shapes. Two of them need a tap, and the taps did nothing. Compose only answers taps in the first test of a process: after that its clock waits for a frame that never comes. The test with the taps now has a process of its own.
+The pictures in the README are the real screens, drawn by the tests over a painting of a noodle stall. The first ones had a stall made of flat shapes, which looked like a different app from the course; now every picture is painted to one brief. Two of them need a tap, and the taps did nothing. Compose only answers taps in the first test of a process: after that its clock waits for a frame that never comes. The test with the taps now has a process of its own.
 
 ## The course grows up
 

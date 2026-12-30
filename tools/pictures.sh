@@ -11,7 +11,7 @@ page() { # name, size, page
   chromium --headless --disable-gpu --allow-file-access-from-files --user-data-dir="$work/browser-$1" --hide-scrollbars --default-background-color=00000000 --window-size="$2" --virtual-time-budget=2000 --screenshot="$work/$1.png" "file://$PWD/design/$3" > /dev/null 2>&1
 }
 frames=(); for f in "$screens"/film-*.png; do frames+=("$(basename "$f" .png)"); done; frames+=(word)
-n=0; for f in "${frames[@]}"; do page "$f" 1280,680 "hero.html?$f" & n=$((n+1)); if [ $((n % 4)) = 0 ]; then wait; fi; done; wait
+n=0; for f in "${frames[@]}"; do page "$f" 1280,680 "hero.html?$f" & n=$((n+1)); if [ $((n % 3)) = 0 ]; then wait; fi; done; wait
 page steps 1280,430 steps.html & page course 1280,660 course.html & page practise 1280,660 'course.html?practise' & page live 1280,680 'hero.html?live' & wait
 args=(); for f in "${frames[@]}"; do case $f in word) d=350 ;; film-05|film-09) d=170 ;; *) d=65 ;; esac; args+=(-delay "$d" "$work/$f.png"); done
 magick "${args[@]}" -loop 0 -quality 86 -define webp:method=6 $out/hero.webp
@@ -21,7 +21,7 @@ magick "$work/course.png" -quality 88 $out/course.webp; magick "$work/practise.p
 for f in home live word chinese-only blocked small; do magick $screens/$f.png -resize 540x -colors 256 -strip -define png:exclude-chunks=date,time $out/$f.png; done
 # For the portfolio, which has a repository of its own.
 mkdir -p dist/portfolio
-for f in cover course screens word saved; do page "portfolio-$f" 1440,1080 "portfolio.html?$f" & done; wait
+for f in cover course screens word saved; do page "portfolio-$f" 1440,1080 "portfolio.html?$f"; done
 for f in cover course screens word saved; do magick "$work/portfolio-$f.png" -quality 86 dist/portfolio/$f.webp; done
 magick "$work/portfolio-cover.png" -resize 640x -quality 84 dist/portfolio/cover-sm.webp
 ls -la $out dist/portfolio
