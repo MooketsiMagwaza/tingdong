@@ -44,6 +44,16 @@ The model is too big for Git. `tools/fetch.sh` downloads it and checks that it i
 
 The pictures in the README are the real screens, drawn by the tests over a noodle stall made of flat shapes. Two of them need a tap, and the taps did nothing. Compose only answers taps in the first test of a process: after that its clock waits for a frame that never comes. The test with the taps now has a process of its own.
 
+## The course grows up
+
+On 30 December the course went from a path with flashcards to everything I need for HSK 1 and 2 by myself. Three things came out of testing it:
+
+- A quiz that adapts was too polite. It asked about thirty easy questions before it dared a hard one. It now learns faster from each answer.
+- A missed question came back until it was right, with its answers in the same places. Something that cannot hear, like my test script, never got out. Now it comes back twice, shuffled, and then waits on the list of mistakes.
+- 前 and 前面 were offered for the same English. Words that could both be right no longer share a question.
+
+The human voices for single syllables are free to pass on. The voices for words and sentences are still not, and the course stays out of this repository until they are.
+
 ## Still open
 
 A real phone. Everything above happened on a laptop and an emulator, with clean speech. The [issues](https://github.com/MooketsiMagwaza/tingdong/issues) say what to try first.
