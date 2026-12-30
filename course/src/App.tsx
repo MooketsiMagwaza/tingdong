@@ -88,6 +88,7 @@ export function App() {
   useEffect(() => { (window as { goBack?: () => boolean }).goBack = () => { if (stack.length) { setStack((s) => s.slice(0, -1)); return true } if (tab !== 'path') { setTab('path'); return true } return false } }, [stack.length, tab])
   const top = stack[stack.length - 1]?.task
   useEffect(() => { history.replaceState(null, '', `#${top?.t === 'page' ? top.page : tab}`) }, [tab, top])
+  useEffect(() => { document.documentElement.classList.remove('scrolled') }, [tab, top])
   useEffect(() => { scrollTo(0, 0) }, [tab])
   useEffect(() => { document.body.style.overflow = stack.length ? 'hidden' : '' }, [stack.length])
   const go: Go = (task) => setStack((s) => [...s, { id: next.current++, task }])
