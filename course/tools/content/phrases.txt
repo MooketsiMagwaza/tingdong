@@ -1,0 +1,56 @@
+# Lifelines | 求助 | When you're lost in the conversation
+对不起，我听不懂。|duìbuqǐ, wǒ tīng bu dǒng|Sorry, I don't understand.
+请再说一遍。|qǐng zài shuō yí biàn|Please say it again.
+请说慢一点儿。|qǐng shuō màn yìdiǎnr|Please speak more slowly.
+这个用中文怎么说？|zhège yòng Zhōngwén zěnme shuō|How do you say this in Chinese?
+这是什么意思？|zhè shì shénme yìsi|What does this mean?
+我明白了。|wǒ míngbai le|I see, I understand now.
+我的中文不太好。|wǒ de Zhōngwén bú tài hǎo|My Chinese isn't very good.
+你会说英文吗？|nǐ huì shuō Yīngwén ma|Do you speak English?
+我不知道。|wǒ bù zhīdào|I don't know.
+可以写下来吗？|kěyǐ xiě xiàlái ma|Could you write it down?
+# Meeting people | 见面 | The first two minutes
+你好！|nǐ hǎo|Hello!
+很高兴认识你。|hěn gāoxìng rènshi nǐ|Nice to meet you.
+你叫什么名字？|nǐ jiào shénme míngzi|What's your name?
+你是哪里人？|nǐ shì nǎlǐ rén|Where are you from?
+我在学中文。|wǒ zài xué Zhōngwén|I'm learning Chinese.
+你最近怎么样？|nǐ zuìjìn zěnmeyàng|How have you been?
+还不错，你呢？|hái búcuò, nǐ ne|Not bad, and you?
+我先走了，再见。|wǒ xiān zǒu le, zàijiàn|I'm off now, goodbye.
+没问题。|méi wèntí|No problem.
+不好意思。|bù hǎoyìsi|Excuse me. Sorry about that.
+# Eating out | 吃饭 | From the door to the bill
+请给我菜单。|qǐng gěi wǒ càidān|The menu, please.
+我要这个。|wǒ yào zhège|I'll have this one.
+不要太辣。|bú yào tài là|Not too spicy, please.
+我不吃肉。|wǒ bù chī ròu|I don't eat meat.
+来一杯冰水。|lái yì bēi bīng shuǐ|A glass of iced water, please.
+很好吃！|hěn hǎochī|It's delicious!
+我吃饱了。|wǒ chī bǎo le|I'm full.
+服务员，买单！|fúwùyuán, mǎidān|Waiter, the bill, please!
+# Money | 买东西 | Shops and markets
+这个多少钱？|zhège duōshao qián|How much is this?
+太贵了，便宜一点儿吧。|tài guì le, piányi yìdiǎnr ba|Too expensive. A bit cheaper?
+我只是看看。|wǒ zhǐ shì kànkan|I'm just looking.
+可以试一试吗？|kěyǐ shì yi shì ma|Can I try it on?
+有没有大一点儿的？|yǒu méiyǒu dà yìdiǎnr de|Do you have a bigger one?
+可以刷卡吗？|kěyǐ shuākǎ ma|Can I pay by card?
+我扫你还是你扫我？|wǒ sǎo nǐ háishi nǐ sǎo wǒ|Do I scan you, or you scan me?
+我不需要袋子。|wǒ bù xūyào dàizi|I don't need a bag.
+# Getting there | 路上 | Taxis, trains and toilets
+洗手间在哪儿？|xǐshǒujiān zài nǎr|Where's the toilet?
+请问，地铁站怎么走？|qǐngwèn, dìtiězhàn zěnme zǒu|Excuse me, how do I get to the metro?
+我要去这个地方。|wǒ yào qù zhège dìfang|I want to go to this place.
+到机场要多长时间？|dào jīchǎng yào duō cháng shíjiān|How long does it take to the airport?
+请在这儿停。|qǐng zài zhèr tíng|Please stop here.
+我迷路了。|wǒ mílù le|I'm lost.
+一直走，然后左转。|yìzhí zǒu, ránhòu zuǒ zhuǎn|Go straight, then turn left.
+# When it matters | 帮忙 | Help, health and trouble
+请帮帮我。|qǐng bāngbang wǒ|Please help me.
+我不舒服。|wǒ bù shūfu|I don't feel well.
+我需要看医生。|wǒ xūyào kàn yīshēng|I need to see a doctor.
+我的手机丢了。|wǒ de shǒujī diū le|I've lost my phone.
+如果有事，给我打电话。|rúguǒ yǒu shì, gěi wǒ dǎ diànhuà|If anything comes up, call me.
+没事，别担心。|méi shì, bié dānxīn|It's fine, don't worry.
+等一下，我马上来。|děng yíxià, wǒ mǎshàng lái|One moment, I'm coming right away.

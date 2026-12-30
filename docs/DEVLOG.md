@@ -67,3 +67,23 @@ It needed voices that may be passed on. Kokoro, an open speech model, reads Chin
 ## Still open
 
 A real phone. Everything above happened on a laptop and an emulator, with clean speech. The [issues](https://github.com/MooketsiMagwaza/tingdong/issues) say what to try first.
+
+## One app
+
+The course moved in on 30 December. It stayed a web app: building it again for Android would have meant writing every lesson twice. The first time it opened on the phone there was a brown strip under every page. A WebView that isn't told its height is as tall as whatever is in it, so "as tall as the screen" meant nothing there.
+
+A word saved from a video now turns up among the flashcards with its line. That was the reason for having two halves at all.
+
+## Shrinking it
+
+The app went from 250 MB to 53 before the course and its sounds came in. Most of that was the speech model, which is now fetched once. The test that breaks the connection halfway found that a cut can look exactly like the end of the file, and that the half file was then thrown away as damaged.
+
+Removing unused code broke the translator. It looks for its own parts by name, and to the tool that removes code they looked unused. Only starting the release build showed it.
+
+## Which words first
+
+The HSK lists put 在, 这 and 说 late, though hardly a sentence does without them. Measured against film subtitles, the first unit covers 16% of what people say, eleven units 35%, and all 25 units 50%. The path keeps the order of the lists, because the lessons build on each other. The flashcards don't have to, so they start with what is said most.
+
+## Voices
+
+The first clips came from a Microsoft voice through an unofficial door, fine for learning at home but not to be passed on. Every clip was made again with Kokoro, which is open. The captions' own speech model wrote down what it heard, and a clip it got wrong was made again with another pace or voice. That catches a wrong word but not a tone that is slightly off, so the shortest words, where the tone is everything, are recordings of a person.

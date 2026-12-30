@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro'
 import { Image } from 'astro:assets'
 import Page from '../layouts/Page.astro'
 import { themes } from '../themes'
@@ -12,6 +13,8 @@ import step1 from '../../../design/art/step1.webp'
 import step2 from '../../../design/art/step2.webp'
 import step3 from '../../../design/art/step3.webp'
 import step4 from '../../../design/art/step4.webp'
+import culture from '../../../course/src/data/culture.json'
+const art = import.meta.glob<{ default: ImageMetadata }>('../../../course/public/culture/*.webp', { eager: true })
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/')
 const source = 'https://github.com/MooketsiMagwaza/tingdong'
 const parts = [
@@ -19,6 +22,7 @@ const parts = [
   { id: 'learn', theme: 'green', name: 'The course' },
   { id: 'lesson', theme: 'orange', name: 'Try a lesson' },
   { id: 'write', theme: 'pink', name: 'Write a character' },
+  { id: 'culture', theme: 'paper', name: 'Culture' },
   { id: 'captions', theme: 'black', name: 'Live captions' },
   { id: 'more', theme: 'sage', name: 'What is inside' },
   { id: 'install', theme: 'paper', name: 'Get it' },
@@ -32,6 +36,10 @@ const shows = [
   { picture: character, alt: 'A character with its parts and a story to remember it by', name: 'Characters that make sense', text: 'See what each one is built from, hang a story on it, and write it from memory.' },
   { picture: mind, alt: 'A chart of every word by its chance of being remembered today', name: 'It knows what slips', text: 'Every word has a chance of recall. Quizzes go where it is low, and get harder when you do well.' },
 ]
+const wall = ['liondance', 'hotpot', 'greatwall', 'opera', 'springfest', 'tea', 'chongqing', 'guzheng', 'tanghulu', 'dragonboat', 'papercut', 'guilin'].map((k) => {
+  const x = culture.flatMap((g) => g.items).find((i) => i.k === k)!
+  return { ...x, picture: art[`../../../course/public/culture/${k}.webp`].default }
+})
 const steps = [
   { picture: step1, name: 'Hear', text: 'Android passes on the sound of the app you are watching.' },
   { picture: step2, name: 'Write down', text: 'A speech model on the phone turns it into Chinese as it is said.' },
@@ -59,7 +67,7 @@ const more = [
         <h1>Learn Chinese. <em>Then catch it in real life.</em></h1>
         <p>A course that builds up words a little at a time, and captions that show you those same words when real people say them.</p>
         <div class="row">
-          <a class="btn" href="#lesson">Try a lesson</a>
+          <a class="btn" href={base + 'course/'}>Open the course</a>
           <a class="btn quiet" href="#captions">See the captions</a>
         </div>
         <p class="small">Free and open source. No account.</p>
@@ -140,6 +148,17 @@ const more = [
     </div>
   </section>
 
+  <section {...part('culture')}>
+    <div class="in">
+      <div class="two"><h2>More than words</h2><p>A language is also what people eat, celebrate and hang on the door. The course has a wall of paintings, each with its word and a short story.</p></div>
+      <ul class="wall">
+        {wall.map((x) => (
+          <li><Image src={x.picture} alt="" widths={[300, 600]} sizes="(max-width: 760px) 45vw, 290px" /><h3><span lang="zh-CN">{x.zh}</span> <i>{x.p}</i></h3><p>{x.en}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section {...part('captions')}>
     <div class="in">
       <div class="two"><h2>Then, the real thing</h2><p>A small box floats over any video app. It writes down what people say while they say it, and explains any word you tap. Words from the course are marked, so you can see how much you already know.</p></div>
@@ -164,10 +183,10 @@ const more = [
       <h2>An early alpha</h2>
       <dl>
         <div><dt>The captions</dt><dd>They work on an Android 16 emulator, from another app’s sound to the English in the box. They have not been tried on a real phone yet, so for now you <a href={base + 'docs/install/'}>build them yourself</a>. Android 12 or newer.</dd></div>
-        <div><dt>The course</dt><dd>It runs as a web app and is still <a href={base + 'docs/roadmap/'}>on its way</a> into this project and the Android app.</dd></div>
+        <div><dt>The course</dt><dd>The Android app opens on it, and it runs <a href={base + 'course/'}>in the browser</a> too. Your progress stays on the device.</dd></div>
         <div><dt>What is still open</dt><dd>Everything that is known to be missing is <a href={source + '/issues'}>on the list</a>. If you try it on your phone, that is the place to say how it went.</dd></div>
       </dl>
-      <div class="row"><a class="btn" href={base + 'docs/install/'}>Build it</a><a class="btn quiet" href={source}>Read the code</a></div>
+      <div class="row"><a class="btn" href={base + 'course/'}>Open the course</a><a class="btn quiet" href={base + 'docs/install/'}>Build the app</a><a class="btn quiet" href={source}>Read the code</a></div>
     </div>
   </section>
 </Page>

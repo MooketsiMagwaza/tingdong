@@ -1,0 +1,72 @@
+# 3 | Counting people | 有几个人？
+有 两 个 人 。 = There are two people.
+有 三 个 人 。 = There are three people.
+有 五 个 学生 。 = There are five students.
+有 十 个 老师 。 = There are ten teachers.
+有 几 个 朋友 ？ = How many friends are there?
+# 5 | Days and dates | 今天几号？
+今天 是 星期 三 。 = Today is Wednesday.
+明天 是 星期 四 。 = Tomorrow is Thursday.
+昨天 是 星期 二 。 = Yesterday was Tuesday.
+今天 是 八 月 九 号 。 = Today is August 9th.
+现在 三 点 半 。 = It's half past three.
+# 7 | I'd like to… | 我想…
+我 想 喝 水 。 = I'd like to drink water.
+我 想 喝 茶 。 = I'd like to drink tea.
+我 想 吃 饺子 。 = I'd like to eat dumplings.
+我 想 吃 水果 。 = I'd like to eat fruit.
+我 不 想 做饭 。 = I don't feel like cooking.
+# 8 | At the shop | 多少钱？
+这 个 多少 钱 ？ = How much is this?
+那 个 太 贵 了 。 = That one's too expensive.
+我 要 两 个 。 = I want two.
+我 要 买 衣服 。 = I want to buy clothes.
+这 个 很 便宜 。 = This one is cheap.
+# 9 | Where is it? | 在哪儿？
+你 在 哪儿 ？ = Where are you?
+他 在 家 。 = He's at home.
+妈妈 在 医院 。 = Mum is at the hospital.
+书 在 这儿 。 = The book is here.
+我 在 学校 学习 。 = I study at school.
+# 12 | How do we get there? | 怎么去？
+我 坐 火车 去 。 = I'm going by train.
+我 坐 飞机 去 。 = I'm going by plane.
+我 开车 去 。 = I'm driving there.
+我们 怎么 回家 ？ = How do we get home?
+他 坐 出租车 来 。 = He's coming by taxi.
+# 13 | Can you? | 会不会？
+你 会 说 汉语 吗 ？ = Can you speak Chinese?
+我 会 写 汉字 。 = I can write Chinese characters.
+他 不 会 开车 。 = He can't drive.
+我 能 看见 。 = I can see it.
+我 可以 坐 这儿 吗 ？ = May I sit here?
+# 14 | How's the weather? | 天气怎么样？
+今天 很 冷 。 = It's cold today.
+昨天 很 热 。 = It was hot yesterday.
+明天 下雨 。 = It's going to rain tomorrow.
+今天 天气 真 好 。 = The weather is really good today.
+外边 在 下雪 。 = It's snowing outside.
+# 16 | Comparing | A 比 B
+他 比 我 高 。 = He's taller than me.
+这 个 比 那 个 贵 。 = This one is more expensive than that one.
+今天 比 昨天 冷 。 = Today is colder than yesterday.
+火车 比 飞机 便宜 。 = The train is cheaper than the plane.
+我 最 喜欢 红色 。 = I like red the most.
+# 20 | Coming and going | 进来出去
+请 进来 。 = Please come in.
+他 出去 了 。 = He went out.
+我 回来 了 。 = I'm back.
+你 过来 一下 。 = Come over here a moment.
+我 去 过 中国 。 = I've been to China.
+# 23 | How well? | 说得怎么样？
+他 说 得 很 快 。 = He speaks fast.
+你 写 得 真 好 。 = You write really well.
+我 跑 得 很 慢 。 = I run slowly.
+她 唱 得 很 好听 。 = She sings beautifully.
+我 考 得 不错 。 = I did well in the test.
+# 25 | Because, but | 因为，但是
+因为 下雨 ， 所以 我 没 去 。 = I didn't go because it rained.
+因为 我 很 忙 。 = Because I'm busy.
+虽然 很 贵 ， 但是 很 好 。 = It's expensive, but it's good.
+虽然 很 累 ， 但是 我 很 高兴 。 = I'm tired, but I'm happy.
+我 希望 你 能 来 。 = I hope you can come.

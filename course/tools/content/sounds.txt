@@ -1,0 +1,15 @@
+# tones: one syllable, four tones (human recordings, Audio-CMN)
+T ma ba yi shi tang qing shu wen fei yan you guo tu jie mao bei
+# pairs that English ears mix up
+P zh and j | tongue curled back, or flat and smiling | zhi1:ji1 zhang1:jiang1 zhou1:jiu1 zhen1:jin1
+P ch and q | the same two places, with a puff of air | chi1:qi1 chang2:qiang2 chu1:qu1 chen2:qin2
+P sh and x | tongue back, or lips wide | shi4:xi4 shao3:xiao3 shan1:xian1 sheng1:xing1
+P z and zh | tongue at the teeth, or curled back | zao3:zhao3 zi4:zhi4 zu2:zhu2 zou3:zhou3
+P c and ch | tongue at the teeth, or curled back | cai2:chai2 ci4:chi4 cao3:chao3 cu4:chu4
+P s and sh | tongue at the teeth, or curled back | si4:shi4 san1:shan1 su4:shu4 sao3:shao3
+P u and ü | for ü, say ee and round your lips | lu4:lv4 nu3:nv3 zhu1:ju1 chu4:qu4
+P r and l | r buzzes, l doesn't | re4:le4 rou4:lou4 ru4:lu4 ran2:lan2
+P n and ng | the end of the word: tongue forward, or at the back | shan1:shang1 xin1:xing1 chen2:cheng2 fan4:fang4
+P b and p | no puff of air, then a puff | ba4:pa4 bao3:pao3 bei1:pei1 bian4:pian4
+P d and t | no puff of air, then a puff | da4:ta4 dian1:tian1 dou1:tou1 dao4:tao4
+P g and k | no puff of air, then a puff | gan4:kan4 gai1:kai1 gou3:kou3 ge4:ke4

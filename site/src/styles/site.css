@@ -433,3 +433,12 @@ html:has(.themed) {
 }
 
 .logo { width: 40px; height: 40px; }
+
+.wall { list-style: none; margin: 40px 0 0; padding: 0; columns: 4; column-gap: 20px; }
+.wall li { break-inside: avoid; padding-bottom: 22px; }
+.wall img { display: block; width: 100%; height: auto; border-radius: 6px 11px 7px 12px; }
+.wall h3 { margin: 10px 0 0; font-size: 19px; font-weight: 400; }
+.wall h3 span { font-family: Song, serif; font-weight: 700; margin-right: 4px; }
+.wall p { margin: 0; font-size: 15px; }
+@media (max-width: 900px) { .wall { columns: 2; column-gap: 14px; } }
+.wall h3 i { font: 400 16px 'Instrument Sans Variable', sans-serif; }

@@ -1,6 +1,6 @@
 # Captions over a video
 
-The captions are an Android app. A box floats over whatever you are watching and writes down the Chinese it hears. [Install them](../../README.md#install-the-captions) first.
+The captions are an Android app. A box floats over whatever you are watching and writes down the Chinese it hears. [Install them](../../README.md#install) first.
 
 ## Start
 

@@ -6,7 +6,7 @@ const menu: [string, [string, string, string][]][] = [
   ['Start', [
     ['learn', 'docs/guide/learn.md', 'Learn with the course'],
     ['captions', 'docs/guide/captions.md', 'Captions over a video'],
-    ['install', 'README.md', 'Install the captions'],
+    ['install', 'README.md', 'Install'],
     ['trouble', 'docs/guide/trouble.md', 'When something is wrong'],
   ]],
   ['How it works', [
@@ -44,7 +44,7 @@ async function load() {
     let html = all.get(d.file)
     if (!html) throw Error(d.file + ' is missing')
     if (d.slug === 'install') {
-      const from = html.search(/<h2 id="install-the-captions"/),
+      const from = html.search(/<h2 id="install"/),
         to = html.indexOf('<h2', from + 4)
       if (from < 0 || to < 0) throw Error('The README has no part about installing')
       html = html.slice(from, to).replace(/<h2([^>]*)>(.*?)<\/h2>/s, '<h1$1>$2</h1>')

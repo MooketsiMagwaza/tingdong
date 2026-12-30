@@ -52,7 +52,7 @@ class ListenService : Service() {
         if (alive) return START_NOT_STICKY
         getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel("live", "Listening", NotificationManager.IMPORTANCE_LOW))
         val stop = PendingIntent.getService(this, 1, Intent(this, ListenService::class.java).setAction(STOP), PendingIntent.FLAG_IMMUTABLE)
-        val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        val open = PendingIntent.getActivity(this, 2, Intent(this, MainActivity::class.java).putExtra("captions", true), PendingIntent.FLAG_IMMUTABLE)
         val note = Notification.Builder(this, "live").setSmallIcon(R.drawable.note).setContentTitle("Tingdong is listening").setContentText("Nothing you watch leaves your phone.")
             .setContentIntent(open).addAction(Notification.Action.Builder(null, "Stop", stop).build()).setOngoing(true).build()
         try {
