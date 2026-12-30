@@ -5,8 +5,8 @@ import raw from '../data/culture.json'
 import { shuffle } from '../lesson'
 import { praise } from '../praise'
 import { addXp, answer, keepScore, set, useStore } from '../store'
-import { Button, Icon, Mark, Meter, Ring, Say, spring, Sub, tilt } from '../ui'
-import { Options } from './Lesson'
+import { Button, Icon, Meter, Ring, Say, spring, Sub, tilt, useBack } from '../ui'
+import { Options, VerdictBar } from './Lesson'
 import { Text } from './Library'
 import { WordSheet } from './Words'
 
@@ -29,6 +29,7 @@ export function Culture({ onBack }: { onBack: () => void }) {
 
 function Card({ at, go, onClose }: { at: number; go: (i: number) => void; onClose: () => void }) {
   const x = all[at], [word, setWord] = useState<string | null>(null)
+  useBack(true, onClose)
   useEffect(() => { const t = setTimeout(() => void play(x.a), 420); return () => clearTimeout(t) }, [x.a]); useEffect(() => () => stop(), [])
   useEffect(() => { const key = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); if (e.key === 'ArrowRight' && at < all.length - 1) go(at + 1); if (e.key === 'ArrowLeft' && at > 0) go(at - 1) }; addEventListener('keydown', key); return () => removeEventListener('keydown', key) })
   return <motion.div className="culture-card" role="dialog" aria-modal aria-label={x.en} initial={{ backgroundColor: 'rgba(245,238,226,0)' }} animate={{ backgroundColor: 'rgba(245,238,226,1)' }} exit={{ backgroundColor: 'rgba(245,238,226,0)' }}>
@@ -42,11 +43,12 @@ function Card({ at, go, onClose }: { at: number; go: (i: number) => void; onClos
 function Guess({ onBack }: { onBack: () => void }) {
   const set10 = useMemo(() => shuffle(all).slice(0, 10).map((x) => { const near = groups.find((g) => g.items.includes(x))!.items.filter((y) => y !== x); return { x, items: shuffle([x, ...shuffle([...near, ...shuffle(all).filter((y) => y !== x && !near.includes(y))].slice(0, Math.max(3, near.length))).slice(0, 3)]) } }), [])
   const [i, setI] = useState(0), [pick, setPick] = useState<string>(), [right, setRight] = useState(0), q = set10[i]
+  useBack(true, onBack)
   if (!q) return <div className="full end"><Ring pct={(right / set10.length) * 100}><b>{right}/{set10.length}</b></Ring><h1>{right > 7 ? 'You know your way around.' : 'Now you’ve met them.'}</h1><p className="scrawl">{right} of {set10.length} named</p><Button onClick={onBack}>Back to the pictures</Button></div>
-  const ok = pick === q.x.k, next = () => { if (i === set10.length - 1) { keepScore('Culture', right, set10.length); addXp(10); cue('done') } setPick(undefined); setI(i + 1) }
+  const ok = pick === q.x.k, named = q.items.find((y) => y.k === pick), name = (y: Item) => y.en.replace(/^(The|A) /, (m) => m.toLowerCase()), next = () => { if (i === set10.length - 1) { keepScore('Culture', right, set10.length); addXp(10); cue('done') } setPick(undefined); setI(i + 1) }
   return <div className="full lesson"><header className="lesson-top"><button onClick={onBack} aria-label="Leave the game"><Icon n="back" size={26} /></button><Meter v={i / set10.length} label="Progress" /></header>
     <motion.div key={i} className="stage-area" initial={{ x: 60, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={spring}><img className="culture-ask" src={pic(q.x.k)} alt="" /><h2>What’s in the picture?</h2>
       <Options locked={!!pick} right={q.x.k} items={q.items.map((y) => ({ id: y.k, node: <span className="culture-opt"><b lang="zh-CN">{y.zh}</b><small>{y.p}</small></span> }))} onPick={(k) => { const good = k === q.x.k; setPick(k); answer(good); if (good) setRight(right + 1); cue(good ? 'right' : 'wrong'); void play(q.x.a) }} />
-      {pick && <p className="talk-a"><Mark ok={ok} size={34} /> {ok ? praise(true, { run: 0, n: i }) : `${q.x.zh} is ${q.x.en[0].toLowerCase() === q.x.en[0] ? q.x.en : q.x.en.replace(/^(The|A) /, (m) => m.toLowerCase())}.`}</p>}</motion.div>
-    <div className="push" /><div className="stick"><Button disabled={!pick} onClick={next}>{i === set10.length - 1 ? 'See the score' : 'Next'}</Button></div></div>
+    </motion.div>
+    <VerdictBar verdict={pick ? { ok, right: `${q.x.zh} ${q.x.p}, ${name(q.x)}`, note: ok ? `${q.x.zh} ${q.x.p}, ${name(q.x)}` : `You picked ${named!.zh}, ${name(named!)}` } : null} line={pick ? { say: praise(ok, { run: 0, n: i }), from: 0, to: 0 } : null} next={next} label={i === set10.length - 1 ? 'See the score' : 'Next'} /></div>
 }

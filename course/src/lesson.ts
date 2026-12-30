@@ -1,9 +1,12 @@
-import { allWords, cut, units, words, type PathNode, type Sentence, type Word } from './content.ts'
+import { allWords, cut, PARTS, units, words, type PathNode, type Sentence, type Word } from './content.ts'
 import type { Skill } from './mind.ts'
+import { grammar, type Grammar } from './more.ts'
 import { toneTwins } from './pinyin.ts'
 
 export type Exercise =
   | { kind: 'meet'; word: Word }
+  | { kind: 'point'; point: Grammar }
+  | { kind: 'say'; sentence: Sentence }
   | { kind: 'choose'; ask: 'meaning' | 'hanzi' | 'listen'; word: Word; options: Word[] }
   | { kind: 'tone'; word: Word; at: number }
   | { kind: 'match'; words: Word[] }
@@ -20,6 +23,8 @@ export function about(e: Exercise): { h?: string; skill: Skill } {
   if (e.kind === 'tone' || e.kind === 'pinyin' || e.kind === 'type') return { h: e.word.h, skill: e.kind }
   if (e.kind === 'gap') return { h: e.sentence.t[e.at], skill: 'gap' }
   if (e.kind === 'meet') return { h: e.word.h, skill: 'meaning' }
+  if (e.kind === 'point') return { skill: 'read' }
+  if (e.kind === 'say') return { skill: 'build' }
   if (e.kind === 'match') return { skill: 'meaning' }
   return { h: e.on, skill: e.kind }
 }
@@ -74,8 +79,11 @@ export const pinyin = (word: Word, rnd: () => number): Exercise => ({ kind: 'pin
 
 export const canTone = (w: Word) => w.t.some((t) => t !== 5) && !w.say
 
+/** A third tone before another third tone is said as a second. Asking for "the" tone there would mark a good ear wrong. */
+export const shifts = (w: Word, i: number) => w.t[i] === 3 && w.t[i + 1] === 3
+export const toneSpots = (w: Word) => w.t.map((t, i) => (t === 5 || shifts(w, i) ? -1 : i)).filter((i) => i >= 0)
 export function tone(word: Word, rnd: () => number): Exercise {
-  const spots = word.t.map((t, i) => (t === 5 ? -1 : i)).filter((i) => i >= 0)
+  const spots = toneSpots(word)
   return { kind: 'tone', word, at: spots[Math.floor(rnd() * spots.length)] }
 }
 
@@ -110,6 +118,9 @@ export function readable(node: PathNode): Sentence[] {
     Number(b.t.some((t) => fresh.has(t))) - Number(a.t.some((t) => fresh.has(t))))
 }
 
+/** The patterns of a unit, spread over its lessons. */
+export const pointsOf = (node: PathNode) => (node.kind === 'lesson' ? grammar.filter((g) => g.u === node.unit).filter((_, i, all) => (all.length < PARTS ? i + PARTS - all.length : i % PARTS) === node.part) : [])
+
 export function makeLesson(node: PathNode, rnd: () => number = Math.random): Exercise[] {
   const list = node.words.map((h) => words[h])
   const lines = readable(node)
@@ -135,6 +146,12 @@ export function makeLesson(node: PathNode, rnd: () => number = Math.random): Exe
     if (i % 2 === 1 && canTone(w)) out.push(tone(w, rnd))
   })
   if (list.length) out.push(choose(list[list.length - 1], 'meaning', rnd))
+  const met = new Set([...units.slice(0, node.unit - 1).flatMap((u) => u.words), ...units[node.unit - 1].words.slice(0, cut(units[node.unit - 1], node.part + 1))])
+  for (const point of pointsOf(node)) {
+    out.push({ kind: 'point', point })
+    // Built straight after, from the examples that use only words met so far.
+    for (const s of point.eg.filter((e) => e.t.every((t) => !words[t] || met.has(t))).slice(0, 2)) out.push(build(s, node.unit, rnd))
+  }
   const focus = new Set(node.words)
   if (lines[0]) out.push(build(lines[0], node.unit, rnd))
   if (list.length >= 4) out.push({ kind: 'match', words: distinct(list) })
@@ -142,6 +159,11 @@ export function makeLesson(node: PathNode, rnd: () => number = Math.random): Exe
   if (g) out.push(g)
   if (lines[1]) out.push(hear(lines[1], rnd))
   if (lines[2]) out.push(build(lines[2], node.unit, rnd))
+  // A second look after everything else has been in the way, in another form each time.
+  const later = ['listen', 'hanzi', 'meaning'] as const
+  shuffle(list, rnd).forEach((w, i) => out.push(i % 3 === 2 && !w.say ? { kind: 'type', word: w } : choose(w, later[i % 3], rnd)))
+  const aloud = lines[0] ?? pointsOf(node)[0]?.eg[0]
+  if (aloud) out.push({ kind: 'say', sentence: aloud })
   return out
 }
 

@@ -1,15 +1,16 @@
 import { useSyncExternalStore } from 'react'
 import { setSpeed } from './audio.ts'
-import { allWords, nodes, words, type Word } from './content.ts'
-import { learn, type Know, type Skill } from './mind.ts'
-import { charList } from './more.ts'
+import { allWords, nodes, stories, units, words, type Sentence, type Word } from './content.ts'
+import { HARD, learn, type Know, type Skill } from './mind.ts'
+import { charList, sounds } from './more.ts'
 import type { Mix } from './quiz.ts'
-import { DAY, newCard, review, strength, type Card, type Grade } from './srs.ts'
+import { DAY, newCard, review, startOfDay, strength, type Card, type Grade } from './srs.ts'
 
 /** `did` counts the parts of the daily session finished that day. */
-export type Step = 'cards' | 'lesson' | 'chars' | 'ears' | 'quiz'
-export type Day = { xp: number; lessons: number; cards: number; right: number; wrong: number; did?: Partial<Record<Step, number>> }
-export type Slip = { n: number; left: number; at: number }
+export type Step = 'cards' | 'lesson' | 'chars' | 'ears' | 'speak' | 'story' | 'quiz'
+export type Day = { xp: number; lessons: number; cards: number; right: number; wrong: number; did?: Partial<Record<Step, number>>; /** As the day began: words met and cards due, so the plan doesn't change under the learner. */ had?: number; owed?: number }
+/** `hard` is how hard the question was that was missed. An easier one doesn't clear it. */
+export type Slip = { n: number; left: number; at: number; hard?: number }
 export type Score = { at: number; name: string; right: number; total: number }
 export type Note = { id: string; at: number; text: string }
 export type Clip = { id: string; title: string }
@@ -21,7 +22,7 @@ export type State = {
   hearts: number; heartAt: number
   remind: { on: boolean; time: string; lastShown: string }
   notes: Record<string, Note[]>; clips: Clip[]; results: Result[]
-  pinyin: boolean
+  pinyin: boolean; /** Pinyin goes from words that have been read right a few times. */ fade: boolean; /** Seconds to answer aloud, 0 for no clock. */ secs: number
   /** The same words from other directions: `r:` recall from English, `l:` by ear. `chars` are handwriting cards. */
   sides: Record<string, Card>; chars: Record<string, Card>; both: boolean
   know: Record<string, Know>; mix: Mix; slips: Record<string, Slip>; fixed: number; scores: Score[]
@@ -36,7 +37,7 @@ const KEY = 'manman:v1'
 const fresh = (): State => ({
   onboarded: false, goal: 40, done: {}, skipTo: 0, cards: {}, days: {},
   tones: [0, 1, 2, 3].map(() => [0, 0, 0, 0]), hearts: MAX_HEARTS, heartAt: 0,
-  remind: { on: false, time: '19:00', lastShown: '' }, notes: {}, clips: [], results: [], pinyin: true,
+  remind: { on: false, time: '19:00', lastShown: '' }, notes: {}, clips: [], results: [], pinyin: true, fade: true, secs: 6,
   sides: {}, chars: {}, both: true, know: {}, mix: {}, slips: {}, fixed: 0, scores: [], lives: false, speed: 1, write: true, heard: [], own: {},
 })
 
@@ -65,7 +66,14 @@ export const useStore = <T,>(pick: (s: State) => T): T => {
 export function dayKey(t = Date.now()) { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` }
 const blank: Day = { xp: 0, lessons: 0, cards: 0, right: 0, wrong: 0 }
 export const today = (s: State): Day => s.days[dayKey()] ?? blank
+/** Notes how the day began, before the first thing in it changes that. */
+function dawn() {
+  const k = dayKey(), d = state.days[k]
+  if (d?.had !== undefined) return
+  state = { ...state, days: { ...state.days, [k]: { ...(d ?? blank), had: Object.keys(state.cards).length, owed: dueAll(state).length } } }
+}
 function log(add: Partial<Day>) {
+  dawn()
   const k = dayKey()
   const d = { ...(state.days[k] ?? blank) }
   for (const [f, v] of Object.entries(add)) if (f !== 'did') d[f as 'xp'] += v as number
@@ -104,30 +112,42 @@ export const gainHeart = () => set({ hearts: Math.min(MAX_HEARTS, hearts(state) 
 
 /** Ticks off part of today's session. */
 export function mark(step: Step) {
+  dawn()
   const k = dayKey(), d = state.days[k] ?? blank
   set({ days: { ...state.days, [k]: { ...d, did: { ...d.did, [step]: (d.did?.[step] ?? 0) + 1 } } } })
 }
 export type Lesson4Me = { fixed?: string; slipped?: string; from: number; to: number }
 /** Everything an answer changes: today's count, the level of the word, what it was mixed up with, and the mistakes list. */
-export function answer(ok: boolean, h?: string, skill: Skill = 'meaning', picked?: string) {
+export function answer(ok: boolean, h?: string, skill: Skill = 'meaning', picked?: string, weight = 1) {
   log(ok ? { right: 1 } : { wrong: 1 })
   if (!h || !words[h]) return
-  const now = Date.now(), know = { ...state.know, [h]: learn(state, h, skill, ok, now) }, mix = { ...state.mix }, slips = { ...state.slips }
+  const now = Date.now(), know = { ...state.know, [h]: learn(state, h, skill, ok, now, weight) }, mix = { ...state.mix }, slips = { ...state.slips }
   if (!ok && picked && picked !== h && words[picked]) mix[`${h}>${picked}`] = (mix[`${h}>${picked}`] ?? 0) + 1
   // Telling a pair apart again weakens the link between them.
   if (ok) for (const k of Object.keys(mix)) if (k.startsWith(`${h}>`)) { mix[k] -= 0.5; if (mix[k] <= 0) delete mix[k] }
+  // A word missed anywhere comes back among the cards tomorrow at the latest.
+  const cards = { ...state.cards }, soon = startOfDay(now) + DAY
+  if (!ok && cards[h]?.due > soon) cards[h] = { ...cards[h], due: soon }
   let fixed = state.fixed
-  if (!ok) slips[h] = { n: (slips[h]?.n ?? 0) + 1, left: 2, at: now }
-  else if (slips[h]) { if (slips[h].left <= 1) { delete slips[h]; fixed++ } else slips[h] = { ...slips[h], left: slips[h].left - 1 } }
-  set({ know, mix, slips, fixed })
+  if (!ok) slips[h] = { n: (slips[h]?.n ?? 0) + 1, left: 2, at: now, hard: Math.max(HARD[skill], slips[h]?.hard ?? -9) }
+  else if (slips[h] && HARD[skill] >= (slips[h].hard ?? -9) - 0.35) { if (slips[h].left <= 1) { delete slips[h]; fixed++ } else slips[h] = { ...slips[h], left: slips[h].left - 1 } }
+  set({ know, mix, slips, fixed, cards })
 }
 export function keepScore(name: string, right: number, total: number) { if (total) set((s) => ({ scores: [...s.scores, { at: Date.now(), name, right, total }].slice(-80) })) }
 export function toneAnswer(real: number, given: number) {
   const t = state.tones.map((r) => [...r]); t[real - 1][given - 1]++; set({ tones: t })
 }
 export function addCards(list: string[]) {
+  dawn()
   const cards = { ...state.cards }
   for (const h of list) cards[h] ??= newCard(Date.now())
+  set({ cards })
+}
+/** Words known already: their first reviews are spread over two weeks, so they don't all arrive at once. */
+export function addKnown(list: string[]) {
+  dawn()
+  const cards = { ...state.cards }, now = Date.now()
+  list.filter((h) => !cards[h]).forEach((h, i) => { const ivl = 1 + (i % 14); cards[h] = { ...newCard(now), ivl: 14, s: 14, last: now - (14 - ivl) * DAY, due: startOfDay(now) + ivl * DAY, reps: 1 } })
   set({ cards })
 }
 export function finish(id: string, list: string[], xp: number) {
@@ -156,11 +176,18 @@ export function dropOwn(h: string) {
 }
 export function gradeCard(key: string, g: Grade) {
   const now = Date.now(), h = wordOf(key), card = review(cardOf(state, key) ?? newCard(now), g, now)
-  if (key !== h) set({ sides: { ...state.sides, [key]: card } })
-  else {
+  // The same word from another side on the next day would be too easy, so the other cards move at least a third of the way out.
+  const apart = (o?: Card) => (o && card.ivl >= 3 && g !== 'again' ? { ...o, due: Math.max(o.due, startOfDay(now) + Math.ceil(card.ivl * 0.3) * DAY) } : o)
+  if (key !== h) {
+    const sides = { ...state.sides, [key]: card }, twin = key[0] === 'r' ? `l:${h}` : `r:${h}`, cards = { ...state.cards }
+    if (sides[twin]) sides[twin] = apart(sides[twin])!
+    if (cards[h]) cards[h] = apart(cards[h])!
+    set({ sides, cards })
+  } else {
     // Once a word is recognised, it opens the harder directions a day apart.
     const sides = { ...state.sides }
-    if (state.both && card.ivl >= 1) { sides[`r:${h}`] ??= { ...newCard(now), due: now + DAY }; if (words[h] && !words[h].say) sides[`l:${h}`] ??= { ...newCard(now), due: now + 2 * DAY } }
+    if (state.both && card.ivl >= 1) { sides[`r:${h}`] ??= { ...newCard(now), due: startOfDay(now) + DAY }; if (words[h] && !words[h].say) sides[`l:${h}`] ??= { ...newCard(now), due: startOfDay(now) + 2 * DAY } }
+    for (const k of [`r:${h}`, `l:${h}`]) if (state.sides[k]) sides[k] = apart(sides[k])!
     set({ cards: { ...state.cards, [h]: card }, sides })
   }
   if (g !== 'hard' && words[h]) set({ know: { ...state.know, [h]: learn(state, h, key[0] === 'r' && key !== h ? 'type' : key !== h ? 'listen' : 'meaning', g !== 'again', now, 0.5) } })
@@ -180,20 +207,56 @@ export const dueChars = (s: State, now = Date.now()) => byDue(s.chars, now)
 export const newWords = (s: State, n: number) => allWords.filter((w) => !s.cards[w.h]).sort((a, b) => b.f - a.f).slice(0, n).map((w) => w.h)
 export const newChars = (s: State, n: number) => charList.filter((c) => !s.chars[c.c]).slice(0, n).map((c) => c.c)
 
-/** Today's guided session. Lessons follow the daily goal: 20 points is one, 40 two, 80 four, 160 eight. */
-export function plan(s: State) {
-  const d = today(s), did = d.did ?? {}, due = dueAll(s).length, lessons = Math.max(1, Math.round(s.goal / 20))
-  const odd = Math.floor(Date.now() / DAY) % 3
-  return [
-    { id: 'cards' as const, done: due === 0 && (d.cards > 0 || Object.keys(s.cards).length === 0), skip: Object.keys(s.cards).length === 0, name: due ? `Review ${due} card${due === 1 ? '' : 's'}` : 'Flashcards reviewed' },
-    { id: 'lesson' as const, done: d.lessons >= lessons, skip: false, name: lessons === 1 ? 'One lesson' : `${Math.min(d.lessons, lessons)} of ${lessons} lessons` },
-    { id: 'chars' as const, done: (did.chars ?? 0) > 0, skip: false, name: newChars(s, 1).length ? 'Five characters' : 'Write five characters' },
-    { id: 'ears' as const, done: (did.ears ?? 0) > 0, skip: false, name: ['Tone training', 'Sounds that trip you up', 'Speak out loud'][odd], odd },
-    { id: 'quiz' as const, done: (did.quiz ?? 0) > 0, skip: Object.keys(s.cards).filter((h) => words[h]).length < 4, name: 'Ten questions picked for you' },
-  ].filter((x) => !x.skip)
+/** Lines made only of words already met, for saying aloud. */
+export function sayable(s: State): Sentence[] {
+  return units.flatMap((u) => u.sentences).filter((x) => x.t.length > 2 && x.t.every((t) => !words[t] || s.cards[t]))
 }
+/** Above this many cards due, reviews come before anything new. */
+export const FULL = 60
+export const CARDS_AT_ONCE = 30, CHARS_AT_ONCE = 15
+export type Todo = { id: Step; name: string; note?: string; done: boolean; min: number; mode?: string }
+
+/** Today's guided session. Lessons follow the daily goal: 20 points is one, 40 two, 80 four. What was due when the day began decides what is in it. */
+export function plan(s: State): Todo[] {
+  const d = today(s), did = d.did ?? {}, due = dueAll(s).length, owed = d.owed ?? due, had = d.had ?? Object.keys(s.cards).length
+  const lessons = Math.max(1, Math.round(s.goal / 20)), full = owed > FULL, day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60_000) / DAY)
+  const dueC = dueChars(s).length, freshC = dueC > 30 ? 0 : Math.min(5, newChars(s, 5).length), now = Math.min(owed, CARDS_AT_ONCE)
+  const list: (Todo | false)[] = [
+    had > 0 && { id: 'cards', done: due === 0 || (did.cards ?? 0) > 0, name: now ? `Review ${now} card${now === 1 ? '' : 's'}` : 'Flashcards reviewed', note: owed > now ? `${owed} are due. The rest can wait` : undefined, min: Math.ceil((now * 8) / 60) },
+    full ? false : { id: 'lesson', done: d.lessons >= lessons, name: lessons === 1 ? 'One lesson' : `${Math.min(d.lessons, lessons)} of ${lessons} lessons`, min: lessons * 6 },
+    { id: 'chars', done: (did.chars ?? 0) > 0, name: dueC ? `Write ${Math.min(dueC, CHARS_AT_ONCE)} again` : freshC ? 'Five characters' : 'Write five characters', note: dueC && freshC ? 'Then five new ones, if you like' : undefined, min: 5 },
+    { id: 'ears', done: (did.ears ?? 0) > 0, min: 3, ...ears(s, day) },
+    sayable(s).length >= 5 && had > 0 && { id: 'speak', done: (did.speak ?? 0) > 0, name: 'Say ten sentences', min: 3 },
+    ...[stories.find((x) => !s.heard.includes(x.id) && s.done[`u${x.unit}-3`])].map((x) => (x && day % 2 === 0) || did.story ? { id: 'story' as const, done: (did.story ?? 0) > 0, name: x ? `Story: ${x.en}` : 'A story', mode: x?.id, min: 4 } : false),
+    had >= 4 && { id: 'quiz', done: (did.quiz ?? 0) > 0, name: 'Ten questions picked for you', min: 3 },
+  ]
+  return list.filter((x): x is Todo => !!x)
+}
+/** The next piece of ear training: the sounds first, then whatever is weakest or least recent. */
+function ears(s: State, day: number): { name: string; mode: string } {
+  const step = sounds.steps.findIndex((_, i) => !s.heard.includes(`s-${i}`))
+  if (step >= 0 && !(today(s).did?.ears)) return { name: `Sounds: ${sounds.steps[step].name.toLowerCase()}`, mode: `s:${step}` }
+  const modes: [string, string][] = [['Tone training', 'one'], ['Two tones together', 'pair'], ['Sounds that trip you up', 'sound'], ['Tones inside words', 'word'], ['Tones that change', 'rule']]
+  const [name, mode] = modes[day % modes.length]
+  return { name, mode }
+}
+/** Minutes the rest of today should take, from what's still open. */
+export const minutes = (list: Todo[]) => list.filter((x) => !x.done).reduce((a, x) => a + x.min, 0)
 export function reset() { state = fresh(); set({}) }
 export const exportData = () => JSON.stringify(state, null, 2)
+/** Reads a saved copy. Nothing changes until it is handed to `restore`. */
+export function readCopy(text: string): State | null {
+  try {
+    const x = JSON.parse(text) as Partial<State>, map = (v: unknown) => !!v && typeof v === 'object' && !Array.isArray(v)
+    if (!map(x) || !map(x.cards) || !map(x.days) || !map(x.done)) return null
+    const base = fresh() as Record<string, unknown>, out: Record<string, unknown> = { ...base }
+    // Only what the course knows, and only in the shape it expects.
+    for (const [k, v] of Object.entries(x)) if (k in base && typeof v === typeof base[k] && Array.isArray(v) === Array.isArray(base[k])) out[k] = v
+    out.cards = Object.fromEntries(Object.entries(x.cards!).filter(([, c]) => map(c) && Number.isFinite(c.due) && Number.isFinite(c.ivl)))
+    return { ...(out as State), onboarded: true }
+  } catch { return null }
+}
+export function restore(s: State) { set(s) }
 
 function sampleState(): State {
   let seed = 7

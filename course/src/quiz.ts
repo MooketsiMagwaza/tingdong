@@ -1,6 +1,6 @@
 import { allWords, units, words, type Sentence, type Word } from './content.ts'
 import { build, canPinyin, canTone, choose, gap, hear, pinyin, shuffle, spoken, tone, type Exercise } from './lesson.ts'
-import { chance, HARD, recall, type Mind, type Skill } from './mind.ts'
+import { chance, HARD, recall, wayOf, type Mind, type Skill } from './mind.ts'
 import { examples, real } from './more.ts'
 import { plain } from './pinyin.ts'
 
@@ -24,11 +24,11 @@ const others = (s: Sentence, rnd: () => number, n: number) => {
   return out
 }
 
-export type Ask = { skills: Skill[]; mix: Mix; rnd?: () => number; upTo?: number }
+export type Ask = { skills: Skill[]; mix: Mix; rnd?: () => number; upTo?: number; /** Words the learner has met. Sentences then hold nothing else. */ met?: (h: string) => boolean }
 /** Builds one question of a given kind about a word, or null when the word doesn't suit it. */
 export function question(h: string, skill: Skill, a: Ask, hard: boolean): Exercise | null {
   const w = words[h], rnd = a.rnd ?? Math.random, upTo = Math.max(a.upTo ?? 0, w.u)
-  const lines = () => { const l = examples(h).filter((s) => spoken(s).length >= 2 && s.t.every((t) => !words[t] || words[t].u <= upTo + 1)); return shuffle(l, rnd).sort((x, y) => (hard ? y.t.length - x.t.length : x.t.length - y.t.length)).slice(0, 4) }
+  const lines = () => { const l = examples(h).filter((s) => spoken(s).length >= 2 && s.t.every((t) => !words[t] || t === h || (a.met ? a.met(t) : words[t].u <= upTo + 1))); return shuffle(l, rnd).sort((x, y) => (hard ? y.t.length - x.t.length : x.t.length - y.t.length)).slice(0, 4) }
   const line = () => { const l = lines(); return l.length ? l[Math.floor(rnd() * l.length)] : null }
   const first = hard ? shuffle(lookalikes(w, a.mix).slice(0, 5), rnd) : lookalikes(w, a.mix).filter((x) => a.mix[`${h}>${x.h}`]).slice(0, 1)
   switch (skill) {
@@ -70,10 +70,12 @@ export function nextQuestion(pool: string[], past: Past[], m: Mind, a: Ask, now:
     const h = back && tries < 8 ? back.h : draw()
     if (!h) return null
     const k = m.know[h], hard = (k?.run ?? 0) >= 2 || push > 0
-    const aim = back?.h === h ? 0.88 : Math.max(0.5, AIM - Math.min(3, k?.run ?? 0) * 0.05 - push * 0.12)
+    const aim = back?.h === h ? 0.88 : Math.max(0.4, AIM - Math.min(4, k?.run ?? 0) * 0.09 - push * 0.12)
     // Best fit is likeliest, near fits get a turn, so a quiz never settles into one kind of question.
     const off = (x: Skill) => Math.abs(chance(m, h, x, now) - aim) + 0.05 * Math.max(0, HARD[x])
-    const order = a.skills.map((x) => ({ x, r: Math.exp(-off(x) / 0.075) })).map(({ x, r }) => ({ x, r: Math.pow(rnd(), 1 / Math.max(r, 1e-6)) })).sort((x, y) => y.r - x.r).map(({ x }) => x)
+    // Getting a word right a few times running is the moment to ask for it from nothing, more often than not.
+    const make = a.skills.filter((x) => wayOf(x) === 'make'), from2 = make.length && (k?.run ?? 0) >= 2 && back?.h !== h && rnd() < 0.6 ? make : a.skills
+    const order = from2.map((x) => ({ x, r: Math.exp(-off(x) / 0.075) })).map(({ x, r }) => ({ x, r: Math.pow(rnd(), 1 / Math.max(r, 1e-6)) })).sort((x, y) => y.r - x.r).map(({ x }) => x)
     const q = question(h, order[Math.min(order.length - 1, Math.floor(tries / 4))], a, hard)
     if (q) return q
   }

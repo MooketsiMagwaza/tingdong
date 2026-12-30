@@ -18,7 +18,7 @@ mei: 不 是 ， 今天 是 星期天 。 = No, today is Sunday.
 ? What day is it? | Sunday;Monday;Saturday
 an: 明天 是 几 月 几 号 ？ = What's the date tomorrow?
 mei: 明天 是 五 月 六 号 。 = Tomorrow is May 6th.
-an: 五 月 六 号 ！ 明天 我 十 八 岁 ！ = May 6th! I turn eighteen tomorrow!
+an: 五 月 六 号 ！ 明天 我 十 八 岁 了 ！ = May 6th! I turn eighteen tomorrow!
 mei: 你 十 八 岁 ？ 不 ， 你 是 小朋友 ！ = Eighteen? No, you're a little kid!
 ? What happens on May 6th? | An turns eighteen;Mei turns eighteen;School starts
 # cook | 8 | 今天我做饭 | I'm cooking today
@@ -54,13 +54,13 @@ kai: 你 几 点 上课 ？ = What time is your class?
 bo: 九 点 。 现在 几 点 ？ = Nine. What time is it now?
 kai: 九 点 十 分 。 = Ten past nine.
 ? What is the problem? | Class has already started;It's the wrong university;The car is broken
-bo: 太 晚 了 ！ = I'm too late!
+bo: 我 来 晚 了 ！ = I'm too late!
 kai: 你 的 老师 叫 什么 名字 ？ = What's your teacher's name?
 bo: 她 叫 小林 。 = Her name is Xiaolin.
 kai: 小林 是 我 姐姐 ！ 她 现在 在 家 里 。 = Xiaolin is my older sister! She's at home right now.
 kai: 你 今天 没有 课 ！ = You have no class today!
 ? Why is there no class? | The teacher is at home;It's a holiday;Bo has the wrong time
-# phone | 13 | 喂，小涛在吗？ | Is Xiaotao there?
+# phone | 14 | 喂，小涛在吗？ | Is Xiaotao there?
 mei: 喂 ， 请问 小涛 在 吗 ？ = Hello, is Xiaotao there, please?
 kai: 他 不 在 。 你 是 谁 ？ = He's not in. Who's this?
 mei: 我 是 他 的 同学 小美 。 我 想 问 他 一 个 问题 。 = I'm his classmate Xiaomei. I want to ask him a question.
@@ -69,7 +69,7 @@ kai: 你 可以 给 他 打电话 。 = You can phone him.
 kai: 我 听见 他 的 手机 了 。 手机 在 桌子 上 ！ = I can hear his phone. It's on the table!
 kai: 你 看 ， 他 回 家 了 。 小涛 ， 你 的 电话 ！ = Look, he's home. Xiaotao, phone for you!
 mei: 小涛 ， 你 知道 明天 几 点 上课 吗 ？ = Xiaotao, do you know what time class is tomorrow?
-tao: 不 知道 ！ 我 想 问 你 ！ = No idea! I wanted to ask you!
+tao: 不 知道 ！ 我 也 想 问 你 ！ = No idea! I wanted to ask you too!
 ? Does Tao know the answer? | No, he wanted to ask her;Yes, nine o'clock;Yes, there's no class
 # film | 15 | 去看电影吧 | Let's see a film
 tao: 明天 下午 你 忙 吗 ？ = Are you busy tomorrow afternoon?
@@ -84,7 +84,7 @@ an: 我 觉得 在 家 看 电影 也 很 好 。 = I think watching at home is 
 tao: 对 ！ 我 买 水果 ， 你 买 茶 。 = Right! I'll buy fruit, you buy tea.
 ? What do they decide? | To watch at home;To go to the cinema;To go another day
 # trousers | 16 | 红色还是绿色？ | Red or green?
-lin: 这 条 裤子 ， 你 喜欢 红色 的 还是 绿色 的 ？ = These trousers: do you like the red ones or the green ones?
+lin: 这种 裤子 ， 你 喜欢 红色 的 还是 绿色 的 ？ = Trousers like these: do you like the red ones or the green ones?
 mei: 红色 的 好看 ， 绿色 的 便宜 。 = The red ones look good, the green ones are cheap.
 lin: 红色 的 多少 钱 ？ = How much are the red ones?
 mei: 三 百 块 。 绿色 的 一 百 块 。 = Three hundred. The green ones are one hundred.
@@ -103,7 +103,7 @@ bo: 五 点 。 = Five.
 kai: 现在 四 点 了 ！ 地铁 太 慢 了 ， 打车 吧 。 = It's four already! The metro is too slow, take a taxi.
 ? Why a taxi? | The metro would be too slow;The metro is closed;It's cheaper
 bo: 好 ， 谢谢 ！ 你 看 ， 这 是 我 的 机票 。 = Okay, thanks! Look, this is my ticket.
-kai: 等 一会儿 ！ 这 是 明天 的 机票 ！ = Hold on! This ticket is for tomorrow!
+kai: 等 一下 ！ 这 是 明天 的 机票 ！ = Hold on! This ticket is for tomorrow!
 ? What did Bo get wrong? | The day;The airport;The time of day
 # doctor | 21 | 头疼 | A headache
 mei: 你 哪儿 不 舒服 ？ = Where do you feel unwell?
@@ -113,7 +113,7 @@ tao: 三 点 。 我 在 床 上 看 手机 。 = Three. I was on my phone in be
 ? What kept Tao awake? | His phone;His work;The noise
 mei: 你 这样 ， 身体 会 坏 的 。 = Go on like this and you'll ruin your health.
 tao: 要 吃 药 吗 ？ = Do I need medicine?
-mei: 不要 吃 药 。 十 点 睡觉 ， 别 看 手机 。 = No medicine. Go to bed at ten, and no phone.
+mei: 不用 吃 药 。 十 点 睡觉 ， 别 看 手机 。 = No medicine. Go to bed at ten, and no phone.
 tao: 十 点 ？ 太 早 了 ！ = Ten? That's too early!
 mei: 给 我 你 的 手机 。 = Give me your phone.
 tao: 医生 ， 我 的 头 不 疼 了 ！ = Doctor, my head doesn't hurt any more!
@@ -124,7 +124,7 @@ bo: 不 太 好 。 我 记得 汉字 ， 忘 了 意思 。 = Not great. I reme
 an: 我们 一起 学习 吧 。 = Let's study together.
 bo: 好 ！ 你 的 本子 呢 ？ = Great! Where's your notebook?
 ? What does Bo forget? | What the words mean;How to write;When the exam is
-an: 在 这儿 。 上面 写 着 饺子 ， 鱼 ， 奶茶 。 = Here. It says dumplings, fish, milk tea.
+an: 在 这儿 。 上面 写 着 饺子 、 鱼 、 奶茶 。 = Here. It says dumplings, fish, milk tea.
 bo: 这些 是 菜 的 名字 ！ = Those are names of dishes!
 an: 对不起 ， 我 拿 错 本子 了 ！ = Sorry, I took the wrong notebook!
 ? What was in the notebook? | A list of food;Exam answers;New characters
@@ -133,7 +133,7 @@ mei: 小林 ， 生日 快乐 ！ 这 是 送 你 的 。 = Happy birthday, Xiao
 lin: 谢谢 ！ 是 一 本 书 ！ = Thank you! It's a book!
 tao: 生日 快乐 ！ 我 也 送 你 一 本 书 。 = Happy birthday! I'm giving you a book too.
 bo: 小林 ， 你 看 ， 这 也 是 送 你 的 ！ = Xiaolin, look, this is for you too!
-lin: 还 是 书 ！ 你们 怎么 都 送 我 书 ？ = Another book! Why is everyone giving me books?
+lin: 又 是 书 ！ 你们 怎么 都 送 我 书 ？ = Another book! Why is everyone giving me books?
 ? What did everyone bring? | Books;Flowers;Clothes
 bo: 你 从小 就 喜欢 读书 。 = You've loved reading since you were little.
 lin: 三 本 书 的 名字 都 是 慢慢 来 ！ = All three books are called "Take It Slowly"!

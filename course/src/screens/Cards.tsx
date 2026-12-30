@@ -6,7 +6,7 @@ import { shuffle } from '../lesson'
 import { chars, examples } from '../more'
 import { inWords, newCard, review, strength, type Grade } from '../srs'
 import { addCards, cardOf, cardWord, dropOwn, dueAll, finish, gainHeart, get, gradeCard, hearts, mark, newWords, set, useStore, wordOf, type Own as OwnWord, type Step } from '../store'
-import { Art, Button, Digits, Icon, Mark, Meter, Ruby, Say, Seg, tilt } from '../ui'
+import { Art, Button, Digits, Icon, Mark, Meter, Ruby, Say, Seg, tilt, useBack } from '../ui'
 import type { Go } from '../App'
 
 type Side = '' | 'r:' | 'l:'
@@ -49,8 +49,14 @@ export function Deck({ list, nodeId, step, onExit }: { list: string[]; nodeId?: 
   const stored = useStore((s) => s), saved = useRef(false), dragged = useRef(false)
   const key = queue[i], side = key?.[1] === ':' ? key[0] : '', w = key ? cardWord(get(), wordOf(key)) : undefined, own = w && stored.own[w.h]
   useEffect(() => { const plain = list.filter((k) => k[1] !== ':'); if (plain.some((k) => !get().cards[k])) addCards(plain); return () => stop() }, [])
-  useEffect(() => { if (w && side !== 'r' && !saved.current) void say(w.a, w.h) }, [i])
-  useEffect(() => { if (flip && w && side === 'r') void say(w.a, w.h) }, [flip])
+  useBack(true, onExit)
+  // A word never seen is shown first and asked a few cards later.
+  const shown = useRef(new Set<string>()), first = !!w && !side && !own && !shown.current.has(key) && !stored.cards[key]?.reps && !stored.know[key]
+  const teach = () => { shown.current.add(key); setQueue((q) => [...q.slice(0, i + 1), ...q.slice(i + 1, i + 4), key, ...q.slice(i + 4)]); setFlip(false); setI(i + 1) }
+  useEffect(() => { if (first) setFlip(true) }, [i])
+  // Heard on the back of a card, except where the sound is the question.
+  useEffect(() => { if (w && side === 'l' && !saved.current) void say(w.a, w.h) }, [i])
+  useEffect(() => { if (flip && w && side !== 'l') void say(w.a, w.h) }, [flip, i])
   const eg = useMemo(() => { if (!w) return undefined; const l = examples(w.h).filter((s) => s.t.length > 2); return l[(get().cards[w.h]?.reps ?? 0) % Math.max(1, l.length)] }, [i])
   const grade = (g: Grade) => {
     if (flash !== null) return
@@ -60,7 +66,7 @@ export function Deck({ list, nodeId, step, onExit }: { list: string[]; nodeId?: 
     setTimeout(() => { setFlash(null); setFlip(false); x.set(0); setI(i + 1); if (ok && i + 1 >= queue.length && !saved.current) { saved.current = true; cue('done'); if (nodeId) finish(nodeId, list, 10); if (step) mark(step) } }, 420)
   }
   useEffect(() => {
-    const on = (e: KeyboardEvent) => { if (!w) return; if (e.key === ' ') { e.preventDefault(); setFlip((f) => !f) } else if (flip && '1234'.includes(e.key)) grade(GRADES[Number(e.key) - 1][0]) }
+    const on = (e: KeyboardEvent) => { if (!w) return; if (e.target instanceof HTMLButtonElement) return; if (first) { if (e.key === 'Enter') teach(); return } if (e.key === ' ') { e.preventDefault(); setFlip((f) => !f) } else if (flip && '1234'.includes(e.key)) grade(GRADES[Number(e.key) - 1][0]) }
     addEventListener('keydown', on); return () => removeEventListener('keydown', on)
   })
   if (!w) return <div className="full end"><Art name="done" className="end-art" /><h1>Deck finished</h1><p className="scrawl">{good} remembered{bad.length ? `, ${bad.length} to see again` : ', not one slip'}</p>{bad.length > 0 && <div className="chips center">{bad.map((h) => <span className="chip" key={h}><b lang="zh-CN">{h}</b>{cardWord(stored, h)?.g.split(/[;,]/)[0]}</span>)}</div>}<Button onClick={onExit}>Done</Button></div>
@@ -68,19 +74,19 @@ export function Deck({ list, nodeId, step, onExit }: { list: string[]; nodeId?: 
   return <div className="full lesson">
     <header className="lesson-top"><button onClick={onExit} aria-label="Leave flashcards"><Icon n="close" size={26} /></button><Meter v={i / queue.length} label="Progress" /><span className="lives">{queue.length - i}</span></header>
     <div className="flash-area">
-      <AnimatePresence mode="popLayout"><motion.div key={i} className="flash-wrap" style={{ x, rotate: tiltX }} drag={flip ? 'x' : false} dragSnapToOrigin dragElastic={0.7} dragConstraints={{ left: 0, right: 0 }}
+      <AnimatePresence mode="popLayout"><motion.div key={i} className="flash-wrap" style={{ x, rotate: tiltX }} drag={flip && !first ? 'x' : false} dragSnapToOrigin dragElastic={0.7} dragConstraints={{ left: 0, right: 0 }}
         onDragStart={() => { dragged.current = true }} onDragEnd={(_, d) => { setTimeout(() => { dragged.current = false }, 50); if (d.offset.x > 110) grade('good'); else if (d.offset.x < -110) grade('again') }}
         initial={{ y: 60, opacity: 0, scale: 0.92 }} animate={{ y: 0, opacity: 1, scale: 1 }} exit={{ y: -80, opacity: 0, transition: { duration: 0.15 } }} transition={{ type: 'spring', stiffness: 260, damping: 22 }}>
-        <motion.div className="flash" role="button" tabIndex={0} aria-label={flip ? `${w.h}, ${w.g}` : side === 'r' ? `${w.g}. Tap to flip` : side === 'l' ? 'Listen. Tap to flip' : `${w.h}. Tap to flip`} onClick={() => !dragged.current && setFlip(!flip)} onKeyDown={(e) => { if (e.key === 'Enter' && e.target === e.currentTarget) setFlip(!flip) }} animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 180, damping: 18 }}>
+        <motion.div className="flash" role="button" tabIndex={0} aria-label={flip ? `${w.h}, ${w.g}` : side === 'r' ? `${w.g}. Tap to flip` : side === 'l' ? 'Listen. Tap to flip' : `${w.h}. Tap to flip`} onClick={() => !dragged.current && !first && setFlip(!flip)} onKeyDown={(e) => { if (!first && e.key === 'Enter' && e.target === e.currentTarget) setFlip(!flip) }} animate={{ rotateY: flip ? 180 : 0 }} transition={{ type: 'spring', stiffness: 180, damping: 18 }}>
           <div className={`face ${['orange', 'pink', 'sage'][i % 3]}`} aria-hidden={flip}>{side === 'r' ? <span className="front-en">{w.g}</span> : side === 'l' ? <Icon n="sound" size={92} /> : <span className="hz" lang="zh-CN">{w.h}</span>}<span className="scrawl">{side === 'r' ? 'say it in Chinese' : side === 'l' ? 'what was that?' : 'tap to flip'}</span></div>
           <div className="face back" aria-hidden={!flip}><span className="hz" lang="zh-CN">{w.h}</span><span className="py">{w.p}</span><span className="gl">{w.g}</span>{hook && <span className="hook">{hook}</span>}{own?.line && own.line !== w.h ? <span className="eg"><span lang="zh-CN">{own.line}</span><small>{own.en ?? 'heard in a video'}</small></span> : eg && !hook && <span className="eg"><Ruby s={eg} bare /><small>{eg.en}</small></span>}</div>
         </motion.div>
         <motion.span className="swipe ok" style={{ opacity: yes }}><Mark ok still size={74} /></motion.span><motion.span className="swipe no" style={{ opacity: no }}><Mark ok={false} still size={74} /></motion.span>
         {flash !== null && <span className="swipe"><Mark ok={flash} size={96} /></span>}</motion.div></AnimatePresence>
-      <Say a={flip && eg && !hook && w.a ? [w.a, eg.a] : w.a} text={w.h} label={side === 'r' && !flip ? 'Play the answer' : w.p} />
+      {(flip || side) && <Say a={flip && eg && !hook && w.a ? [w.a, eg.a] : w.a} text={w.h} label={side === 'r' && !flip ? 'Play the answer' : w.p} />}
     </div>
-    {flip ? <div className="grades">{GRADES.map(([g, t]) => <motion.button whileTap={{ scale: 0.93 }} key={g} className={g} onClick={() => grade(g)}><b>{t}</b><small>{inWords(review(card, g, Date.now()).ivl)}</small></motion.button>)}</div>
+    {first ? <Button icon={null} onClick={teach}>Got it, ask me soon</Button> : flip ? <div className="grades">{GRADES.map(([g, t]) => <motion.button whileTap={{ scale: 0.93 }} key={g} className={g} onClick={() => grade(g)}><b>{t}</b><small>{inWords(review(card, g, Date.now()).ivl)}</small></motion.button>)}</div>
       : <Button icon={null} onClick={() => setFlip(true)}>Show the answer</Button>}
-    <p className="hint center">{flip ? 'Or swipe right if you knew it, left if you didn’t.' : side === 'r' ? 'Out loud, before you look.' : 'Say it out loud first.'}</p>
+    <p className="hint center">{first ? 'A new word. Say it after the voice.' : flip ? 'Or swipe right if you knew it, left if you didn’t.' : side === 'r' ? 'Out loud, before you look.' : 'Say it out loud first.'}</p>
   </div>
 }

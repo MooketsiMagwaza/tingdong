@@ -3,7 +3,7 @@ import raw from './data/content.json'
 export type Word = { h: string; p: string; g: string; u: number; l: 1 | 2; a: string; t: number[]; say?: string; f: number }
 export type Sentence = { t: string[]; p: string[]; en: string; a: string }
 export type Unit = { n: number; title: string; zh: string; blurb: string; tip: string; level: 1 | 2; words: string[]; sentences: Sentence[] }
-export type Question = { q: string; o: string[]; text?: string; lines?: { who: string; zh: string; a: string }[] }
+export type Question = { q: string; o: string[]; text?: string; write?: boolean; lines?: { who: string; zh: string; a: string }[] }
 export type Exam = { level: 1 | 2; minutes: number; pass_: number; sections: { title: string; how: string; qs: Question[] }[] }
 
 export type Story = { id: string; unit: number; zh: string; en: string; lines: ({ who: string; t: string[]; p: string[]; en: string; a: string } | { q: string; o: string[] })[] }

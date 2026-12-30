@@ -22,7 +22,7 @@
 > 你 好 ！ = Hello!
 > 你 叫 什么 名字 ？ = What's your name?
 > 我 叫 小月 。 = My name is Xiaoyue.
-> 您 是 小月 吗 ？ = Are you Xiaoyue?
+> 你 是 小月 吗 ？ = Are you Xiaoyue?
 > 他 不 是 小月 。 = He isn't Xiaoyue.
 > 我 很 高兴 。 = I'm happy.
 > 她 叫 什么 ？ = What is she called?
@@ -55,7 +55,7 @@
 > 我 是 学生 ， 你 呢 ？ = I'm a student, and you?
 > 认识 你 很 高兴 。 = Nice to meet you.
 > 他们 不 是 医生 。 = They are not doctors.
-# 3 | Numbers | 数字 | Count, give your age, say how many | Use 两, not 二, before a measure word: 两个人. 几 is for small numbers, 多少 for any number.
+# 3 | Numbers | 数字 | Count, give your age, say how many | Use 两, not 二, before a measure word: 两个人. Inside bigger numbers it stays 二: 十二个人. 几 is for small numbers, 多少 for any number.
 零|líng|zero
 一|yī|one
 二|èr|two
@@ -80,7 +80,7 @@
 > 我 十 八 岁 。 = I'm eighteen.
 > 三 个 学生 = three students
 > 两 个 朋友 = two friends
-> 你们 是 几 个 人 ？ = How many of you are there?
+> 你们 有 几 个 人 ？ = How many of you are there?
 > 她 是 第 一 。 = She is first.
 > 一 百 个 人 = one hundred people
 # 4 | Family | 家 | Talk about the people at home | 有 is negated with 没, never 不: 我没有弟弟. Count family members with 口.
@@ -222,15 +222,15 @@
 > 苹果 三 块 钱 一 个 。 = Apples are three yuan each.
 > 超市 的 东西 很 便宜 。 = Things at the supermarket are cheap.
 > 你 的 衣服 很 漂亮 。 = Your clothes are pretty.
-> 他 今天 穿 很 多 。 = He's wearing a lot today.
+> 他 今天 穿 了 很 多 衣服 。 = He's wearing a lot today.
 # 9 | Where is it | 在哪儿 | Find places and say where things are | 在 plus a place means be at: 他在家. Add 里 or 上 after the noun for inside or on.
 在|zài|at, in; to be at
 哪儿|nǎr|where
-哪里|nǎlǐ|where (standard form)
+哪里|nǎlǐ|where (same as 哪儿)
 这儿|zhèr|here
-这里|zhèlǐ|here (standard form)
+这里|zhèlǐ|here (same as 这儿)
 那儿|nàr|there
-那里|nàlǐ|there (standard form)
+那里|nàlǐ|there (same as 那儿)
 这边|zhèbiān|this side, over here
 那边|nàbiān|that side, over there
 边|biān|side, edge
@@ -279,7 +279,7 @@
 > 猫 在 椅子 上 。 = The cat is on the chair.
 > 这些 书 有点儿 贵 。 = These books are a bit expensive.
 > 桌子 上 有 一些 水果 。 = There is some fruit on the table.
-> 它 是 我 的 狗 。 = It is my dog.
+> 这 是 我 的 狗 。 = This is my dog.
 # 11 | At school | 学校 | Study words for the classroom | 学 and 学习 both mean study. 上 starts things and 下 ends them: 上课, 下课.
 学|xué|to learn
 学习|xuéxí|to study
@@ -525,7 +525,7 @@
 > 我 在 门口 等 你 。 = I'm waiting for you at the entrance.
 > 猫 在 桌子 下面 。 = The cat is under the table.
 > 教室 里面 没有 人 。 = There's nobody in the classroom.
-> 我们 要 两 间 房间 。 = We want two rooms.
+> 我们 要 两 个 房间 。 = We want two rooms.
 # 20 | In and out | 进出 | Verbs of movement, coming and going | Add 来 if the movement is towards the speaker and 去 if it's away.
 进|jìn|to enter
 出|chū|to go out
@@ -656,12 +656,12 @@
 周|zhōu|week
 > 生日 快乐 ！ = Happy birthday!
 > 请 介绍 一 下 自己 。 = Please introduce yourself.
-> 您 姓 什么 ？ = What is your surname?
+> 您 贵姓 ？ = May I ask your surname?
 > 奶奶 送 我 一 个 书包 。 = Grandma gave me a school bag.
 > 他 个子 很 高 。 = He's tall.
 > 我 小时候 住 在 上海 。 = I lived in Shanghai as a child.
 > 过年 的 时候 我们 吃 饺子 。 = We eat dumplings at New Year.
-# 25 | Because, but | 因为 | Join ideas and give reasons | Chinese keeps both halves: 因为…所以…, 虽然…但是…. Don't drop the second.
+# 25 | Because, but | 因为 | Join ideas and give reasons | 因为…所以…, 虽然…但是… come in pairs. In speech one half of 因为…所以… is often dropped. 但是 stays.
 因为|yīnwèi|because
 所以|suǒyǐ|so, therefore
 虽然|suīrán|although

@@ -9,7 +9,8 @@ export const useOffline = () => useSyncExternalStore((f) => { heard.add(f); retu
 
 const AT_ONCE = 5
 let running = false
-export async function collect() {
+/** Mobile data is never used for this unless `asked`. */
+export async function collect(asked = false) {
   if (running || !('serviceWorker' in navigator) || !('caches' in window)) return
   running = true
   try {
@@ -20,7 +21,8 @@ export async function collect() {
     for (const r of await cache.keys()) { if (want.has(r.url)) have.add(r.url); else await cache.delete(r) }
     tell({ have: have.size, all: want.size, state: 'waiting' })
     const left = [...want].filter((u) => !have.has(u))
-    if (!left.length || (navigator as { connection?: { saveData?: boolean } }).connection?.saveData) return
+    const line = (navigator as { connection?: { saveData?: boolean; type?: string; effectiveType?: string } }).connection
+    if (!left.length || (!asked && (line?.saveData || line?.type === 'cellular' || /2g|3g/.test(line?.effectiveType ?? '')))) return
     void navigator.storage?.persist?.()
     tell({ state: 'saving' })
     let failed = 0

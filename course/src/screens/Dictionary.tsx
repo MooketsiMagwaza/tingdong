@@ -12,7 +12,7 @@ export function Dictionary({ onBack }: { onBack: () => void }) {
   const list = useMemo(() => {
     const t = find.trim().toLowerCase(), p = plain(t)
     return allWords.filter((w) => { const s = strength(cards[w.h]); return show === 'all' || (show === 'new' ? s === 0 : show === 'weak' ? s === 1 || s === 2 : show === 'solid' ? s >= 3 : String(w.l) === show) })
-      .map((w) => ({ w, r: !t ? w.u : w.h === t ? 0 : w.h.includes(t) || t.includes(w.h) ? 1 : p && plain(w.p) === p ? 2 : w.g.toLowerCase().split(/[;,()]/).some((g) => g.trim().replace(/^to /, '') === t) ? 3 : p && plain(w.p).startsWith(p) ? 4 : t.length > 1 && w.g.toLowerCase().includes(t) ? 5 : 99 }))
+      .map((w) => ({ w, r: !t ? w.u : w.h === t ? 0 : w.h.includes(t) || t.includes(w.h) ? 1 : p && plain(w.p) === p ? 2 : w.g.toLowerCase().split(/[;,()]/).some((g) => g.trim().replace(/^to /, '') === t) ? 3 : t.length > 1 && w.g.toLowerCase().split(/[^a-z']+/).includes(t) ? 3.5 : p && plain(w.p).startsWith(p) ? 4 : t.length > 1 && w.g.toLowerCase().includes(t) ? 5 : 99 }))
       .filter((x) => x.r < 99).sort((a, b) => a.r - b.r).map((x) => x.w)
   }, [find, show, cards])
   return <Sub title="Dictionary" art="search" note="All 491 words. Search in English, pinyin or Chinese." onBack={onBack}>
