@@ -34,5 +34,14 @@ test('the tones of recorded words are heard', { skip: !hasFfmpeg() }, () => {
   }
   assert.ok(right / all > 0.88, `${right} of ${all} right tones accepted`); assert.ok(caught / list.length > 0.65, `${caught} of ${list.length} wrong tones caught`)
 })
+test('the computer voice says the tones of its words too', { skip: !hasFfmpeg() }, () => {
+  const list = allWords.filter((w) => !w.a.includes('/') && !w.say && w.t.length > 1 && w.t.length === w.h.length); let right = 0, all = 0; const off: string[] = []
+  for (const w of list) {
+    const b = execFileSync('ffmpeg', ['-v', 'error', '-i', at(w.a).pathname, '-f', 'f32le', '-ar', '16000', '-ac', '1', '-'])
+    const m = tone.judge(tone.track(new Float32Array(b.buffer.slice(b.byteOffset, b.byteOffset + b.length))), tone.saidTones(w), tone.NEW_VOICE); assert.ok(m, w.h)
+    for (const x of m) { all++; if (x.ok) right++; else off.push(w.h) }
+  }
+  assert.ok(right / all > 0.9, `${right} of ${all} right, wrong in ${off}`)
+})
 test('silence is not judged', () => { assert.equal(tone.judge(tone.track(new Float32Array(16000)), [1, 2], tone.NEW_VOICE), null) })
 function hasFfmpeg() { try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); return true } catch { return false } }
