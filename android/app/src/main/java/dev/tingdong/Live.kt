@@ -10,7 +10,7 @@ import org.json.JSONObject
 import java.io.File
 
 class Line(val id: Long, val zh: String, val pieces: List<Piece>) { var en by mutableStateOf<String?>(null) }
-data class Saved(val zh: String, val pinyin: String, val en: String, val at: Long)
+data class Saved(val zh: String, val pinyin: String, val en: String, val at: Long, val line: String? = null, val lineEn: String? = null)
 
 /** What the floating box and the main screen both show. Only touched on the main thread. */
 object Live {
@@ -36,13 +36,14 @@ object Live {
         showPinyin = choices(c).getBoolean("pinyin", true); showEnglish = choices(c).getBoolean("english", true)
         if (saved.isNotEmpty() || !file(c).exists()) return
         runCatching { JSONArray(file(c).readText()) }.getOrNull()?.let { a ->
-            for (i in 0 until a.length()) a.getJSONObject(i).let { saved += Saved(it.getString("zh"), it.getString("pinyin"), it.getString("en"), it.getLong("at")) }
+            for (i in 0 until a.length()) a.getJSONObject(i).let { saved += Saved(it.getString("zh"), it.getString("pinyin"), it.getString("en"), it.getLong("at"), it.optString("line").ifEmpty { null }, it.optString("lineEn").ifEmpty { null }) }
         }
     }
     fun save(c: Context, s: Saved) { if (saved.none { it.zh == s.zh }) { saved.add(0, s); write(c) } }
     fun remove(c: Context, s: Saved) { saved.remove(s); write(c) }
     private fun write(c: Context) {
-        val a = JSONArray(); saved.forEach { a.put(JSONObject().put("zh", it.zh).put("pinyin", it.pinyin).put("en", it.en).put("at", it.at)) }
+        // org.json leaves out what is null.
+        val a = JSONArray(); saved.forEach { a.put(JSONObject().put("zh", it.zh).put("pinyin", it.pinyin).put("en", it.en).put("at", it.at).put("line", it.line).put("lineEn", it.lineEn)) }
         val tmp = File(c.filesDir, "saved.tmp"); tmp.writeText(a.toString()); tmp.renameTo(file(c))
     }
 }

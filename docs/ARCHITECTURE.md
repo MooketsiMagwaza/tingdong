@@ -1,16 +1,33 @@
 # Architecture
 
-This page describes the live captions, the part that is in this repository. The course is a React web app that [has yet to move in](../ROADMAP.md).
+Two halves in one Android app. The course is a web app, in [`course/`](../course), that also runs in a browser. The captions are native, in `android/`.
 
-The captions are one Android app in six small files. Sound goes in at one end and words come out at the other, all in one process.
+## The course
+
+| Folder | What |
+|---|---|
+| `course/tools/content` | Everything it teaches, as text files |
+| `course/tools/build_content.py` | Turns them into data and fonts, and complains about words that are used before they are taught |
+| `course/src` | The screens. `mind.ts` guesses what you know, `lesson.ts` makes questions out of it, `store.ts` keeps your progress on the device |
+| `course/public` | Clips, recorded syllables, paintings, strokes and picture books |
+
+`tools/course.sh` builds it into the app's own files. `Course.kt` serves those to a WebView under an address that never leaves the phone, and answers four requests from the page: which words were saved in the captions, open the captions, say this word, share this file. [Why a WebView](decisions/05-the-course-in-a-web-view.md).
+
+A word saved while watching goes to `saved.json` with the line it was heard in. The course reads that when it comes to the front, and makes a flashcard of what is new.
+
+## The captions
+
+Sound goes in at one end and words come out at the other, all in one process.
 
 | File | Job |
 |---|---|
-| `MainActivity` | The main screen, and asking for three permissions in the right order |
+| `MainActivity` | The course, the captions' own screen, and asking for three permissions in the right order |
 | `ListenService` | Hears, recognises and translates. Runs in the foreground, so Android keeps it alive over other apps |
 | `Text` | The dictionary, splitting Chinese into words, and cutting speech into sentences |
 | `Live` | What is on screen now, and the saved list. Both screens read from it |
 | `Overlay` | The floating box, a window above every app |
+| `Model` | Fetches the speech model once, and goes on after a cut |
+| `Course` | Shows the course and answers it |
 | `TestVideoActivity` | Debug builds only: a stand-in video app, which can also refuse to be heard |
 
 ## From sound to a line

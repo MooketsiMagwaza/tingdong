@@ -14,25 +14,43 @@
 - Pinyin is written as a textbook does it: *lǐbài'èr*, *Xī'ān*, *xīngqīsān*, *Máo Zédōng*.
 - 3,588 more words have a meaning, 西安 among them.
 
+### Pictures
+
+- Every picture is painted in one style, the same as the course. The flat noodle stall is gone.
+
+### Smaller
+
+- The speech model no longer comes inside the app. It is fetched once, checked, and goes on after a break in the connection.
+
 ### Fixed
 
 - The navigation buttons on the main screen can be seen.
 
+### On the web
+
+- [A website](https://mooketsimagwaza.github.io/tingdong/) with a short lesson to try, characters to write, and these documents with a search.
+- Three guides: learning with the course, using the captions, and what to do when something is wrong.
+
 ### The course
 
-It still runs as a web app of its own, so none of this is in the Android app yet.
+The Android app opens on it now, with the captions one tap away. Its working name Manman is gone.
 
 - All 371 characters of HSK 1 and 2, with their parts, a memory hook, stroke order, and writing from memory.
 - Quizzes with eleven kinds of question that follow what you know, and a list of what you got wrong.
 - Tone training, speaking drills, hands-free listening, stories, survival phrases and a grammar guide.
 - A library of free material: picture books, headlines, street footage and textbooks.
 - A chart of every word by its chance of being remembered today.
+- A word you save from a video comes back as a flashcard, with the line you heard it in.
+- New words come in the order people say them most. The cards show how much of everyday speech you have met.
+- "Say it again, please" and nine other lifelines from the first day.
+- Culture: paintings of food, festivals, places and everyday life, each with its word and a short story.
+- New voices, made with an open model, that may be passed on. Words of one syllable are said by a person.
 
 ## 0.1.0-alpha.1 Dida (29 December 2026)
 
 Tingdong teaches Chinese: a course, and live captions over real videos. This first alpha holds the second half, the captions. The course runs as a web app of its own and [moves in next](ROADMAP.md).
 
-The first version anyone else can look at. It works from start to finish on an Android 16 emulator and has not been on a real phone yet, so there is no download. Build it from source as the [README](README.md#install-the-captions) says.
+The first version anyone else can look at. It works from start to finish on an Android 16 emulator and has not been on a real phone yet, so there is no download. Build it from source as the [README](README.md#install) says.
 
 ### While you watch
 

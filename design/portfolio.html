@@ -1,19 +1,20 @@
-<!doctype html><meta charset="utf-8"><!-- 1440 x 1080 pictures for my portfolio: ?cover, ?course, ?screens, ?word, ?saved -->
+<!doctype html><meta charset="utf-8"><!-- 1440 x 1080 pictures for my portfolio: ?cover, ?course, ?screens, ?word, ?saved, ?culture -->
 <style>
 @font-face{font-family:Hand;src:url(../android/app/src/main/res/font/hand.ttf)}@font-face{font-family:DMSerif;src:url(../android/app/src/main/res/font/serif.ttf)}
 *{box-sizing:border-box;margin:0}html{background:transparent}body{width:1440px;height:1080px;overflow:hidden;position:relative;border-radius:48px;color:#1b1918;background:#f5eee2;font-family:DMSerif}
 .phone{position:absolute;border-radius:62px;background:#1b1918;padding:13px;box-shadow:0 34px 60px #0006}.phone img{width:100%;border-radius:50px;display:block}
-.sun{position:absolute;border-radius:50%;background:#f05a1a}.zh{position:absolute;font:600 58px "Noto Sans CJK SC";color:#d94c10}h1{position:absolute;font-weight:400;letter-spacing:-2px;line-height:1.02}p{position:absolute;font:44px/1.25 Hand}
+.art{position:absolute;bottom:0}.zh{position:absolute;font:600 58px "Noto Sans CJK SC";color:#d94c10}h1{position:absolute;font-weight:400;letter-spacing:-2px;line-height:1.02}p{position:absolute;font:44px/1.25 Hand}
 svg{position:absolute;left:0;bottom:0;width:100%}.crop{overflow:hidden;padding:0;border-radius:36px;background:none}.crop img{border-radius:0}
 </style><script>
 const phone=(f,x,y,w,r=0)=>`<div class="phone" style="left:${x}px;top:${y}px;width:${w}px;transform:rotate(${r}deg)"><img src="../android/app/build/screens/${f}.png"></div>`
 const course=(f,x,y,w,r)=>phone('X',x,y,w,r).replace('../android/app/build/screens/X','course/'+f)
-const hills='<svg viewBox="0 0 1440 260"><path d="M0 160Q240 40 540 130T1030 100t410 30v130H0z" fill="#1f4436"/><path d="M0 210Q340 110 700 190t740-20v90H0z" fill="#16302a"/></svg>'
+const art=(f,css)=>`<img class="art" src="art/${f}.webp" style="${css}">`
 const pages={
-cover:['#f5eee2','<div class="sun" style="width:820px;height:820px;right:30px;top:190px"></div>'+hills+'<div class="zh" style="left:92px;top:92px">听懂</div><h1 style="left:88px;top:170px;font-size:148px">Tingdong</h1><p style="left:94px;top:352px;width:560px">Learn Chinese a little at a time, then catch it in real videos.</p>'+phone('word',770,90,500)],
-course:['#f5eee2','<h1 style="left:88px;top:70px;font-size:72px;white-space:nowrap">Every word and character of HSK 1 and 2.</h1>'+hills+course('path',90,250,390,-3)+course('character',525,220,390,0)+course('answer',960,250,390,3)],
+cover:['#f5eee2',art('catch','height:900px;right:-20px')+'<div class="zh" style="left:92px;top:92px">听懂</div><h1 style="left:88px;top:170px;font-size:140px">Tingdong</h1><p style="left:94px;top:336px;width:520px;color:#d94c10">Learn Chinese a little at a time, then catch it in real videos.</p>'+phone('word',560,470,400,-4)],
+course:['#f5eee2','<h1 style="left:88px;top:70px;font-size:72px;white-space:nowrap">Every word and character of HSK 1 and 2.</h1>'+course('path',90,250,390,-3)+course('character',525,220,390,0)+course('answer',960,250,390,3)],
 screens:['#f2a9bc','<h1 style="left:88px;top:70px;font-size:84px">Hide what you already know.</h1>'+phone('live',90,250,390,-3)+phone('chinese-only',525,220,390)+phone('small',960,250,390,3)],
 word:['#1f4436','<h1 style="left:88px;top:74px;font-size:84px;color:#f5eee2">Tap a word to look it up.</h1><div class="phone crop" style="left:170px;top:230px;width:1100px;height:1000px"><img style="margin-top:-130px" src="../android/app/build/screens/word.png"></div>'],
-saved:['#f05a1a','<h1 style="left:88px;top:150px;font-size:104px;width:640px">Keep the words you want.</h1><p style="left:92px;top:500px;width:520px">Save a word or a whole line, then send the list to any other app.</p>'+phone('home',800,110,500,3)]}
+saved:['#f05a1a','<h1 style="left:88px;top:150px;font-size:104px;width:640px">Keep the words you want.</h1><p style="left:92px;top:500px;width:520px">Save a word while you watch. It comes back as a flashcard, with the line you heard it in.</p>'+phone('home',800,110,500,3)],
+culture:['#1f4436','<h1 style="left:88px;top:74px;font-size:84px;color:#f5eee2">More than words.</h1>'+[['opera',70,240,360,540,-3],['liondance',470,222,500,333,2],['tea',1010,250,480,320,-2],['chongqing',1080,600,360,540,3],['hotpot',470,590,560,373,-2],['springfest',30,815,400,267,2]].map(([k,x,y,w,h,r])=>`<img style="position:absolute;object-fit:cover;left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${r}deg);border-radius:14px 24px 16px 26px;background:#fffaf2;box-shadow:0 20px 40px #0005" src="../course/public/culture/${k}.webp">`).join('')]}
 addEventListener('DOMContentLoaded',()=>{const[c,h]=pages[location.search.slice(1)||'cover'];document.body.style.background=c;document.body.innerHTML=h})
 </script><body></body>

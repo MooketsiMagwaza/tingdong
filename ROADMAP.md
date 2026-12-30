@@ -1,6 +1,6 @@
 # Roadmap
 
-Tingdong is a course first. The live captions are its second half, and the two should end up as one app.
+Tingdong is a course first. The live captions are its second half. Both are in one Android app.
 
 Ticked means built and seen working. What has to be tried on a real phone has a box of its own. There are no dates: this is made in spare hours, and a milestone is done when its boxes are.
 
@@ -9,11 +9,13 @@ Ticked means built and seen working. What has to be tried on a real phone has a 
 The first release. [How versions are named](docs/VERSIONS.md).
 
 **Learn**
-- [x] A path of 25 units, flashcards, a tone gym and two practice exams, as a web app with the working name Manman
+- [x] A path of 25 units, flashcards, a tone gym and two practice exams, as a web app
 - [x] Every character with its strokes, quizzes that follow what you know, stories, speaking drills and a library of free Chinese
-- [ ] The course in this repository and in the Android app, under the name Tingdong
-- [ ] Voices that may be passed on. The ones in the course come from an unofficial client for Microsoft's
-- [ ] The most common spoken words earlier in the path
+- [x] The course in this repository and in the Android app, under the name Tingdong
+- [x] Voices that may be passed on
+- [ ] Those voices listened to by somebody who knows how the tones should sound
+- [x] New words in the order people say them most, and "say it again, please" on the first day
+- [x] Culture: food, festivals, places and everyday life, in paintings
 
 **Captions: hear and write**
 - [x] The sound of another app, written down as it is spoken
@@ -40,7 +42,7 @@ The first release. [How versions are named](docs/VERSIONS.md).
 - [x] Remember which of pinyin and English was hidden
 - [x] Look back at the lines that have gone by
 - [ ] Usable with a screen reader and large text
-- [ ] A smaller app that fetches its speech model on first start
+- [x] A smaller app that fetches its speech model on first start
 
 ## 0.3 Haha: better English
 
@@ -49,7 +51,7 @@ The first release. [How versions are named](docs/VERSIONS.md).
 
 ## 0.4 Huahua: the two halves together
 
-- [ ] A word saved from a video becomes a flashcard in the course
+- [x] A word saved from a video becomes a flashcard in the course
 - [ ] Words count as met when they are heard in a video
 - [ ] Say how much of a video you knew
 

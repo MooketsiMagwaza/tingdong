@@ -1,0 +1,49 @@
+# HSK 1 | 40 | 60
+S|Listening 1|Listen, then choose what you heard.
+L|女:苹果|What did you hear?|apple;water;egg
+L|男:下雨了。|What did you hear?|It's raining.;It's snowing.;It's hot.
+L|女:我在看书。|What is she doing?|reading;sleeping;cooking
+L|男:我们坐飞机去。|How are they travelling?|by plane;by train;by taxi
+L|女:现在两点半。|What time is it?|2:30;12:30;2:10
+S|Listening 2|Listen to the sentence and pick the matching Chinese.
+L|女:我想喝茶。|她想喝什么？|茶;水;牛奶
+L|男:我姐姐是老师。|谁是老师？|姐姐;妹妹;妈妈
+L|女:明天是星期三。|今天星期几？|星期二;星期三;星期四
+L|男:那件衣服三百块。|衣服多少钱？|300块;200块;800块
+L|女:我妈妈在医院工作。|妈妈在哪儿工作？|医院;学校;商店
+S|Listening 3|Listen to the two speakers and answer.
+L|女:你家有几口人？/男:五口人。|男的家有几口人？|五口;三口;四口
+L|男:你去哪儿？/女:我去超市买水果。|女的去哪儿？|超市;饭店;公司
+L|女:今天冷吗？/男:不冷，今天很热。|今天天气怎么样？|很热;很冷;下雪
+L|男:你怎么去北京？/女:我坐火车去。|女的怎么去？|坐火车;坐飞机;开车
+L|女:你的狗呢？/男:它在椅子下边。|狗在哪儿？|椅子下边;桌子上边;房间外边
+S|Listening 4|Longer lines. Listen as often as you like.
+L|男:我叫王明，今年二十岁，是大学生。我喜欢看电影。|王明喜欢什么？|看电影;唱歌;看书
+L|女:我早上六点半起床，七点吃早饭，八点去上班。|她几点吃早饭？|七点;六点半;八点
+L|男:昨天我和朋友去饭店吃饭。菜很好吃，也不贵。|饭店的菜怎么样？|好吃，不贵;好吃，很贵;不好吃
+L|女:喂，王老师在吗？/男:他不在，他正在上课。|王老师在做什么？|上课;打电话;吃饭
+L|男:这个杯子真漂亮，我想买两个。/女:一个二十块。|男的要多少钱？|40块;20块;22块
+S|Reading 1|Choose the meaning of the word.
+R|医生|What does it mean?|doctor;teacher;student
+R|昨天|What does it mean?|yesterday;tomorrow;today
+R|便宜|What does it mean?|cheap;pretty;expensive
+R|休息|What does it mean?|to rest;to study;to work
+R|外边|What does it mean?|outside;inside;over there
+S|Reading 2|Choose the best reply.
+R|你叫什么名字？|Best reply|我叫小月。;我是中国人。;我很高兴。
+R|谢谢你！|Best reply|不客气。;没有。;请坐。
+R|你会说中文吗？|Best reply|会说一点儿。;在学校。;我也是。
+R|对不起，我来晚了。|Best reply|没关系。;再见。;不客气。
+R|现在几点？|Best reply|三点十分。;三个小时。;三月十号。
+S|Reading 3|Choose the word that fills the gap.
+R|我家有四（　）人。|Fill the gap|口;本;件
+R|这（　）书很好看。|Fill the gap|本;件;口
+R|你喝茶（　）？|Fill the gap|吗;们;的
+R|太贵（　），我不买。|Fill the gap|了;的;吗
+R|他（　）公司工作。|Fill the gap|在;是;有
+S|Reading 4|Read the text and answer.
+R|今天是星期六，我不上班。上午我在家看书，下午和朋友去电影院。|我下午做什么？|看电影;看书;上班
+R|我妹妹今年八岁，是小学生。她很喜欢写汉字，她写的汉字很漂亮。|妹妹喜欢什么？|写汉字;看电视;唱歌
+R|这个商店的苹果五块钱一个，那个超市的苹果三块钱一个。|哪儿的苹果便宜？|超市;商店;书店
+R|我生病了，今天没去学校。妈妈下午和我去医院。|我为什么没去学校？|生病了;下雨了;太忙了
+R|我现在住在中国。我的房间不大，里有一个桌子和两个椅子。|房间里有几个椅子？|两个;一个;没有

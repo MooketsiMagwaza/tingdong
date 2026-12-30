@@ -1,6 +1,6 @@
 # Testing
 
-`tools/fetch.sh engine` once, then from `android/`:
+`tools/fetch.sh` once, then from `android/`:
 
 | Command | Covers |
 |---|---|
@@ -12,7 +12,7 @@ The screens are drawn to `android/app/build/screens`. Look at them after any cha
 
 ## With sound
 
-A debug build has a stand-in video app that plays a short clip of mixed Chinese and English from the speech model's own examples. Fetch everything with `tools/fetch.sh`, install a debug build, start listening and run:
+A debug build has a stand-in video app that plays a short clip of mixed Chinese and English from the speech model's own examples. Fetch it with `tools/fetch.sh sample`, install a debug build, start listening and run:
 
 ```sh
 adb shell am start -n dev.tingdong/.TestVideoActivity                    # lets itself be heard
@@ -41,3 +41,8 @@ Some things only a device shows. Write the commit, the device, its Android versi
 | 29 December 2026 | 0.1.0-alpha.1, debug | Emulator, Android 16 | Heard and wrote the stand-in, translated it, looked up and saved. The refusing stand-in brought up the microphone, and switching to it worked, but the emulator has no sound to give it. Shrank, opened, stopped |
 | 29 December 2026 | 0.1.0-alpha.1, release | Emulator, Android 16 | Opened, loaded the speech model and showed the box. 328 MB of memory while listening |
 | 30 December 2026 | after 0.1.0-alpha.1, debug | Emulator, Android 16 | Buttons and gestures on the main screen. Heard the stand-in, looked back at earlier lines while paused, and hidden pinyin was remembered. The words and buttons were in the accessibility tree, but TalkBack itself was not tried |
+| 30 December 2026 | after 0.1.0-alpha.1, with the course | Emulator, Android 16 | Opened on the course. A word saved in the captions became a card that was due, with its line. Captions and back. Progress was still there after installing over it |
+
+## The release build
+
+A release leaves out code that nothing seems to use, and gets that wrong now and then: the first one crashed because Google's translator looks for its parts by name. So the release itself has to be started before it goes out. From an empty phone: fetch the model, cut the connection halfway and go on, start listening, and see a sentence arrive with its English. Last done on 30 December 2026 on the Android 16 emulator.

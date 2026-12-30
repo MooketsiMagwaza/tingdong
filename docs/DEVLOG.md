@@ -42,7 +42,7 @@ The model is too big for Git. `tools/fetch.sh` downloads it and checks that it i
 
 ## Pictures that are the app
 
-The pictures in the README are the real screens, drawn by the tests over a noodle stall made of flat shapes. Two of them need a tap, and the taps did nothing. Compose only answers taps in the first test of a process: after that its clock waits for a frame that never comes. The test with the taps now has a process of its own.
+The pictures in the README are the real screens, drawn by the tests over a painting of a noodle stall. The first ones had a stall made of flat shapes, which looked like a different app from the course; now every picture is painted to one brief. Two of them need a tap, and the taps did nothing. Compose only answers taps in the first test of a process: after that its clock waits for a frame that never comes. The test with the taps now has a process of its own.
 
 ## The course grows up
 
@@ -58,6 +58,32 @@ The human voices for single syllables are free to pass on. The voices for words 
 
 The first run showed three white buttons on a cream screen. Asking Android for dark ones was the obvious fix, and it changed nothing: the emulator draws them white whatever an app asks, over its own Settings too. So the buttons now get a dark strip of their own, and gestures, which have no buttons, get none.
 
+## A page that lets you try
+
+The website was meant to describe the app. It says more by letting people do a little of it: five questions, six characters to write, and a box of captions whose words can be tapped.
+
+It needed voices that may be passed on. Kokoro, an open speech model, reads Chinese well enough that the app's own speech model understands what it says. That is also how each voice was chosen: the ones it misheard were left out.
+
 ## Still open
 
 A real phone. Everything above happened on a laptop and an emulator, with clean speech. The [issues](https://github.com/MooketsiMagwaza/tingdong/issues) say what to try first.
+
+## One app
+
+The course moved in on 30 December. It stayed a web app: building it again for Android would have meant writing every lesson twice. The first time it opened on the phone there was a brown strip under every page. A WebView that isn't told its height is as tall as whatever is in it, so "as tall as the screen" meant nothing there.
+
+A word saved from a video now turns up among the flashcards with its line. That was the reason for having two halves at all.
+
+## Shrinking it
+
+The app went from 250 MB to 53 before the course and its sounds came in. Most of that was the speech model, which is now fetched once. The test that breaks the connection halfway found that a cut can look exactly like the end of the file, and that the half file was then thrown away as damaged.
+
+Removing unused code broke the translator. It looks for its own parts by name, and to the tool that removes code they looked unused. Only starting the release build showed it.
+
+## Which words first
+
+The HSK lists put 在, 这 and 说 late, though hardly a sentence does without them. Measured against film subtitles, the first unit covers 16% of what people say, eleven units 35%, and all 25 units 50%. The path keeps the order of the lists, because the lessons build on each other. The flashcards don't have to, so they start with what is said most.
+
+## Voices
+
+The first clips came from a Microsoft voice through an unofficial door, fine for learning at home but not to be passed on. Every clip was made again with Kokoro, which is open. The captions' own speech model wrote down what it heard, and a clip it got wrong was made again with another pace or voice. That catches a wrong word but not a tone that is slightly off, so the shortest words, where the tone is everything, are recordings of a person.

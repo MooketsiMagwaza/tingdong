@@ -10,9 +10,12 @@ A course for beginners, and live captions over the videos you watch.</p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-f5eee2?style=flat-square&labelColor=1b1918" alt="MIT licence"></a>
 </p>
 
-<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a drawn video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
+<p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a painted video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
 
 <p align="center">
+  <a href="https://mooketsimagwaza.github.io/tingdong/"><b>Website</b></a> ·
+  <a href="https://mooketsimagwaza.github.io/tingdong/course/"><b>Open the course</b></a> ·
+  <a href="docs/guide/learn.md">Guides</a> ·
   <a href="#learn">Learn</a> ·
   <a href="#catch-it-in-the-wild">Live captions</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
@@ -28,7 +31,7 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 听懂 (tīngdǒng) means to understand what you hear.
 
 > [!NOTE]
-> **This is a first alpha, and the two halves are not joined yet.** The course runs today as a web app under its working name, Manman, and its code [still has to move in here](ROADMAP.md). What this repository holds now is the live captions. Their whole path works on an Android 16 emulator, from another app's sound to the English in the box. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
+> **This is an early alpha.** The course is complete for HSK 1 and 2 and [runs in your browser](https://mooketsimagwaza.github.io/tingdong/course/). The Android app holds the course and the live captions. All of it works on an Android 16 emulator. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
 
 ## Learn
 
@@ -43,7 +46,10 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 
 - **Your ear and your voice.** Tones on their own, in words and in pairs, speaking drills against a clock, and a recording of yourself to compare.
 - **Real Chinese.** 554 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
+- **Culture.** A wall of paintings, from hotpot to the Lantern Festival, each with its word and a short story.
 - **Stories, grammar and exams.** 13 short conversations, 39 grammar points and practice papers for both levels.
+
+<img src="docs/images/culture.webp" width="100%" alt="Twelve paintings from the course: a lion dance, hotpot, the Great Wall, opera, Spring Festival, tea and more, each with its Chinese name">
 
 <sub>The course as it is today, with a made-up learner.</sub>
 
@@ -55,7 +61,7 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 - **Explains a word.** Tap it for its reading and meaning, from a dictionary of 110,000 words that is inside the app.
 - **Stays out of the way.** Drag the box where you like or shrink it to a dot. Touches outside it go to the video.
 - **Shows what you know.** Words the course teaches are in peach, so you can see how much of real speech you already have.
-- **Keeps what you want to learn.** Save a word or a whole line, and send the list to any other app.
+- **Keeps what you want to learn.** Save a word or a whole line. It comes back among your flashcards, with the line you heard it in.
 
 <br clear="both">
 
@@ -65,7 +71,7 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 |---|---|---|---|
 | <img src="docs/images/live.png" width="200" alt="Chinese with pinyin and English"> | <img src="docs/images/chinese-only.png" width="200" alt="The same line with pinyin and English hidden"> | <img src="docs/images/small.png" width="200" alt="The box shrunk to an orange dot"> | <img src="docs/images/home.png" width="200" alt="The main screen with saved words"> |
 
-Every picture of the captions is drawn by the app itself, from made-up lines over a drawn video. The English in them was written by hand; the translator in the app is not always this good.
+Every picture of the captions is drawn by the app itself, from made-up lines over a painted video. The English in them was written by hand; the translator in the app is not always this good.
 
 ## How the captions work
 
@@ -84,23 +90,27 @@ flowchart LR
 
 All of it runs on the phone. What you hear, and what is made of it, is not sent anywhere. The English pack downloads once from Google, and Google's translation library reports [technical usage data](https://developers.google.com/ml-kit/android-data-disclosure) of its own. [Privacy](docs/SECURITY.md) has the details.
 
-## Install the captions
+## Install
 
 There is no download yet: that waits for a [release key](https://github.com/MooketsiMagwaza/tingdong/issues) and a test on a real phone. To try it now, build it. You need JDK 21 and the Android SDK with platform 37.2 and build tools 37.0.0.
 
 ```sh
 git clone https://github.com/MooketsiMagwaza/tingdong.git
 cd tingdong
-tools/fetch.sh                                  # speech engine and model, about 180 MB
+tools/fetch.sh                                  # speech engine, 50 MB
+tools/course.sh                                 # the course, needs Node 24
 (cd android && ./gradlew :app:assembleRelease)
 ```
 
 Install `android/app/build/outputs/apk/release/app-release.apk` on an Android 12 or newer phone with a 64-bit ARM chip. For the emulator, add `-Puniversal`.
 
-1. Tap **Set up and start**. Allow audio, and let Tingdong float over other apps.
-2. Android asks to share your screen. Choose the **entire screen**. This is the only way it lets an app hear another; Tingdong takes only the sound.
-3. Stay online the first time, for the English pack.
-4. Open a video with someone talking.
+The app opens on the course. For the captions, tap **Captions** at the top.
+
+1. Tap **Get the speech model**, 170 MB, once. If the connection breaks it goes on where it stopped.
+2. Tap **Set up and start**. Allow audio, and let Tingdong float over other apps.
+3. Android asks to share your screen. Choose the **entire screen**. This is the only way it lets an app hear another; Tingdong takes only the sound.
+4. Stay online the first time, for the English pack.
+5. Open a video with someone talking.
 
 If Android blocks floating because you copied the file over, open Settings → Apps → Tingdong → ⋮ → **Allow restricted settings**.
 
@@ -108,19 +118,21 @@ If Android blocks floating because you copied the file over, open Settings → A
 
 | Folder | What |
 |---|---|
-| [`android/`](android) | The live captions: Kotlin and Jetpack Compose, in six small files |
-| [`tools/`](tools) | Fetches the speech model, builds the dictionary, makes the pictures |
+| [`course/`](course) | The course: React, with everything it teaches in plain text files |
+| [`android/`](android) | The Android app: the live captions in Kotlin and Jetpack Compose, with the course inside |
+| [`tools/`](tools) | Fetches the speech engine, puts the course into the app, builds the dictionary, makes the pictures |
 | [`design/`](design) | The drawings, and the pages the README pictures are made from |
+| [`site/`](site) | The website: Astro, built from the documents here |
 | [`docs/`](docs) | How it works, what was decided and what was learned |
 
 ## Known limitations
 
-- The course is not in this repository or in the Android app yet.
+- Most voices in the course are made by a computer. A person says the single syllables and the words of one syllable.
 - Android asks to share the screen every time you start. An app cannot skip that.
 - An app can refuse to be heard. Tingdong then offers the microphone, which means playing the sound out loud.
 - Music, slang, dialects and people talking at once make the speech model guess.
 - The translator is small and fast. It often takes slang literally.
-- The app is big, about 250 MB, because the speech model is inside it.
+- The speech model, 170 MB, is fetched the first time you start the captions.
 
 ## Contributing
 

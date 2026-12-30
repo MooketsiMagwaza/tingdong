@@ -1,0 +1,692 @@
+# 1 | Hello | 你好 | Say hello, give your name, be polite | 是 links two nouns: 我是学生. Put 吗 at the end to turn any statement into a question.
+你|nǐ|you
+好|hǎo|good
+您|nín|you (polite)
+我|wǒ|I, me
+他|tā|he, him
+她|tā|she, her
+是|shì|to be
+吗|ma|question word at the end
+不|bù|not, no
+叫|jiào|to be called
+什么|shénme|what
+名字|míngzi|name
+请问|qǐngwèn|excuse me, may I ask
+谢谢|xièxie|thank you
+不客气|bú kèqi|you're welcome
+对不起|duìbuqǐ|sorry
+没关系|méi guānxi|it's okay
+再见|zàijiàn|goodbye
+很|hěn|very
+高兴|gāoxìng|happy, glad
+> 你 好 ！ = Hello!
+> 你 叫 什么 名字 ？ = What's your name?
+> 我 叫 小月 。 = My name is Xiaoyue.
+> 您 是 小月 吗 ？ = Are you Xiaoyue?
+> 他 不 是 小月 。 = He isn't Xiaoyue.
+> 我 很 高兴 。 = I'm happy.
+> 她 叫 什么 ？ = What is she called?
+# 2 | Who's who | 人 | Introduce friends, teachers and strangers | 的 works like 's: 我的老师 is my teacher. 呢 bounces a question back: 你呢？
+认识|rènshi|to know, to meet (someone)
+人|rén|person
+中国|Zhōngguó|China
+国|guó|country
+哪|nǎ|which
+老师|lǎoshī|teacher
+学生|xuésheng|student
+同学|tóngxué|classmate
+朋友|péngyou|friend
+先生|xiānsheng|Mr, sir
+女士|nǚshì|Ms, madam
+医生|yīshēng|doctor
+谁|shéi|who
+的|de|possessive word, 's
+我们|wǒmen|we, us
+你们|nǐmen|you (plural)
+他们|tāmen|they, them
+她们|tāmen|they (all female)
+们|men|plural ending for people
+呢|ne|and…? how about…?
+> 你 是 哪 国 人 ？ = What country are you from?
+> 我 是 中国 人 。 = I'm Chinese.
+> 他 是 谁 ？ = Who is he?
+> 她 是 我 的 老师 。 = She is my teacher.
+> 我们 是 同学 。 = We are classmates.
+> 我 是 学生 ， 你 呢 ？ = I'm a student, and you?
+> 认识 你 很 高兴 。 = Nice to meet you.
+> 他们 不 是 医生 。 = They are not doctors.
+# 3 | Numbers | 数字 | Count, give your age, say how many | Use 两, not 二, before a measure word: 两个人. 几 is for small numbers, 多少 for any number.
+零|líng|zero
+一|yī|one
+二|èr|two
+两|liǎng|two (of something)
+三|sān|three
+四|sì|four
+五|wǔ|five
+六|liù|six
+七|qī|seven
+八|bā|eight
+九|jiǔ|nine
+十|shí|ten
+百|bǎi|hundred
+千|qiān|thousand
+几|jǐ|how many (a few)
+多少|duōshao|how many, how much
+岁|suì|years old
+个|gè|general measure word
+第|dì|marks order: first, second
+号|hào|number; day of the month
+> 你 几 岁 ？ = How old are you? (to a child)
+> 我 十 八 岁 。 = I'm eighteen.
+> 三 个 学生 = three students
+> 两 个 朋友 = two friends
+> 你们 是 几 个 人 ？ = How many of you are there?
+> 她 是 第 一 。 = She is first.
+> 一 百 个 人 = one hundred people
+# 4 | Family | 家 | Talk about the people at home | 有 is negated with 没, never 不: 我没有弟弟. Count family members with 口.
+家|jiā|home, family
+家人|jiārén|family members
+爸爸|bàba|dad
+妈妈|māma|mum
+哥哥|gēge|older brother
+姐姐|jiějie|older sister
+弟弟|dìdi|younger brother
+妹妹|mèimei|younger sister
+儿子|érzi|son
+女儿|nǚ'ér|daughter
+孩子|háizi|child
+小朋友|xiǎopéngyǒu|little kid
+男|nán|male
+女|nǚ|female
+男朋友|nánpéngyou|boyfriend
+女朋友|nǚpéngyou|girlfriend
+口|kǒu|measure word for family members
+有|yǒu|to have, there is
+没有|méiyǒu|to not have
+爱|ài|to love
+> 我 爱 我 的 家人 。 = I love my family.
+> 你 家 有 几 口 人 ？ = How many people are in your family?
+> 我 家 有 四 口 人 。 = There are four people in my family.
+> 我 没有 弟弟 。 = I don't have a younger brother.
+> 她 有 两 个 孩子 。 = She has two children.
+> 他 爸爸 是 医生 。 = His dad is a doctor.
+> 你 有 女朋友 吗 ？ = Do you have a girlfriend?
+# 5 | Days and dates | 时间 | Say what day it is and what time | Dates run big to small: year, month, day, hour. Time words sit before the verb.
+今天|jīntiān|today
+明天|míngtiān|tomorrow
+昨天|zuótiān|yesterday
+今年|jīnnián|this year
+明年|míngnián|next year
+去年|qùnián|last year
+年|nián|year
+月|yuè|month, moon
+日|rì|day, date
+星期|xīngqī|week
+星期日|xīngqīrì|Sunday (written)
+星期天|xīngqītiān|Sunday (spoken)
+现在|xiànzài|now
+点|diǎn|o'clock
+分|fēn|minute; cent
+分钟|fēnzhōng|minutes (length of time)
+小时|xiǎoshí|hour
+半|bàn|half
+时候|shíhou|time, moment
+天|tiān|day; sky
+> 今天 星期 几 ？ = What day is it today?
+> 今天 是 星期天 。 = Today is Sunday.
+> 现在 几 点 ？ = What time is it now?
+> 现在 三 点 半 。 = It's half past three.
+> 明天 是 五 月 八 号 。 = Tomorrow is May 8th.
+> 我 今年 二 十 岁 。 = I'm twenty this year.
+> 昨天 不 是 星期 三 。 = Yesterday wasn't Wednesday.
+# 6 | My day | 一天 | From waking up to going to bed | When goes before what: 我七点起床, I seven-o'clock get up.
+早上|zǎoshang|early morning
+上午|shàngwǔ|morning, before noon
+中午|zhōngwǔ|noon
+下午|xiàwǔ|afternoon
+晚上|wǎnshang|evening
+早|zǎo|early
+晚|wǎn|late
+白天|báitiān|daytime
+起床|qǐchuáng|to get up
+睡|shuì|to sleep
+睡觉|shuìjiào|to go to sleep
+休息|xiūxi|to rest
+上班|shàngbān|to go to work
+下班|xiàbān|to finish work
+工作|gōngzuò|to work; job
+忙|máng|busy
+时间|shíjiān|time
+早饭|zǎofàn|breakfast
+午饭|wǔfàn|lunch
+晚饭|wǎnfàn|dinner
+> 我 早上 七 点 起床 。 = I get up at seven in the morning.
+> 你 几 点 上班 ？ = What time do you start work?
+> 今天 我 很 忙 。 = I'm busy today.
+> 我 没有 时间 。 = I don't have time.
+> 她 晚上 工作 。 = She works in the evening.
+> 爸爸 中午 休息 半 个 小时 。 = Dad rests for half an hour at noon.
+> 我们 十 点 睡觉 。 = We go to sleep at ten.
+# 7 | Eating | 吃饭 | Order, cook and say what you want | 想 is a soft want (would like to), 要 is a firm one. 要 is how you order.
+吃|chī|to eat
+喝|hē|to drink
+饭|fàn|meal, cooked rice
+米饭|mǐfàn|rice
+面包|miànbāo|bread
+面条儿|miàntiáor|noodles
+包子|bāozi|steamed bun
+饺子|jiǎozi|dumplings
+鸡蛋|jīdàn|egg
+菜|cài|dish; vegetables
+水果|shuǐguǒ|fruit
+苹果|píngguǒ|apple
+水|shuǐ|water
+茶|chá|tea
+牛奶|niúnǎi|milk
+好吃|hǎochī|tasty
+想|xiǎng|would like to; to miss
+要|yào|to want
+不要|bú yào|to not want; don't
+做饭|zuò fàn|to cook
+> 你 想 吃 什么 ？ = What would you like to eat?
+> 我 要 一 个 包子 。 = I want one steamed bun.
+> 妈妈 的 饺子 很 好吃 。 = Mum's dumplings are tasty.
+> 我 不 喝 牛奶 。 = I don't drink milk.
+> 早上 我 吃 两 个 鸡蛋 。 = In the morning I eat two eggs.
+> 你 喝 茶 吗 ？ = Do you drink tea?
+> 他 中午 想 吃 饺子 。 = He'd like dumplings at noon.
+# 8 | Shopping | 买东西 | Ask the price and pick something nice | 太…了 means too: 太贵了, too expensive! Prices use 块 in speech and 元 in writing.
+买|mǎi|to buy
+卖|mài|to sell
+钱|qián|money
+块|kuài|yuan (spoken); piece
+元|yuán|yuan (written)
+贵|guì|expensive
+便宜|piányi|cheap
+东西|dōngxi|thing, stuff
+商店|shāngdiàn|shop
+超市|chāoshì|supermarket
+店|diàn|shop (short form)
+书店|shūdiàn|bookshop
+衣服|yīfu|clothes
+件|jiàn|measure word for clothes, matters
+穿|chuān|to wear
+漂亮|piàoliang|pretty
+太|tài|too, extremely
+了|le|marks change or completion
+少|shǎo|few, little
+多|duō|many, much
+> 多少 钱 ？ = How much is it?
+> 太 贵 了 ！ = Too expensive!
+> 我 想 买 一 件 衣服 。 = I'd like to buy a piece of clothing.
+> 苹果 三 块 钱 一 个 。 = Apples are three yuan each.
+> 超市 的 东西 很 便宜 。 = Things at the supermarket are cheap.
+> 你 的 衣服 很 漂亮 。 = Your clothes are pretty.
+> 他 今天 穿 很 多 。 = He's wearing a lot today.
+# 9 | Where is it | 在哪儿 | Find places and say where things are | 在 plus a place means be at: 他在家. Add 里 or 上 after the noun for inside or on.
+在|zài|at, in; to be at
+哪儿|nǎr|where
+哪里|nǎlǐ|where (standard form)
+这儿|zhèr|here
+这里|zhèlǐ|here (standard form)
+那儿|nàr|there
+那里|nàlǐ|there (standard form)
+这边|zhèbiān|this side, over here
+那边|nàbiān|that side, over there
+边|biān|side, edge
+里|lǐ|inside
+外|wài|outside, outer
+外边|wàibian|outside
+上|shàng|up, on
+下|xià|down, under
+前|qián|front; before
+后|hòu|back; after
+医院|yīyuàn|hospital
+饭店|fàndiàn|restaurant; hotel
+公司|gōngsī|company, office
+> 你 在 哪儿 ？ = Where are you?
+> 我 在 家 里 。 = I'm at home.
+> 医院 在 那边 。 = The hospital is over there.
+> 他 不 在 公司 。 = He isn't at the office.
+> 我 在 饭店 吃 晚饭 。 = I'm having dinner at the restaurant.
+> 请问 ， 书店 在 哪里 ？ = Excuse me, where is the bookshop?
+> 孩子 在 外边 。 = The child is outside.
+# 10 | This and that | 这那 | Point at things and count them | 这 and 那 need a measure word before a noun: 这本书, 那个杯子.
+这|zhè|this
+那|nà|that
+这些|zhèxiē|these
+那些|nàxiē|those
+哪些|nǎxiē|which ones
+些|xiē|some, a few
+一些|yìxiē|some
+一点儿|yìdiǎnr|a little
+有的|yǒude|some (of them)
+有些|yǒuxiē|some, certain
+有点儿|yǒudiǎnr|a bit (too)
+一半|yíbàn|one half
+它|tā|it
+它们|tāmen|they (things, animals)
+桌子|zhuōzi|table
+椅子|yǐzi|chair
+杯子|bēizi|cup
+本|běn|measure word for books
+书|shū|book
+猫|māo|cat
+狗|gǒu|dog
+> 这 是 什么 ？ = What is this?
+> 那 是 我 的 杯子 。 = That is my cup.
+> 这 本 书 很 好 。 = This book is good.
+> 猫 在 椅子 上 。 = The cat is on the chair.
+> 这些 书 有点儿 贵 。 = These books are a bit expensive.
+> 桌子 上 有 一些 水果 。 = There is some fruit on the table.
+> 它 是 我 的 狗 。 = It is my dog.
+# 11 | At school | 学校 | Study words for the classroom | 学 and 学习 both mean study. 上 starts things and 下 ends them: 上课, 下课.
+学|xué|to learn
+学习|xuéxí|to study
+学校|xuéxiào|school
+小学|xiǎoxué|primary school
+中学|zhōngxué|secondary school
+大学|dàxué|university
+小学生|xiǎoxuéshēng|primary school pupil
+中学生|zhōngxuéshēng|secondary school student
+大学生|dàxuéshēng|university student
+上学|shàngxué|to go to school
+上课|shàngkè|to start or attend class
+下课|xiàkè|to finish class
+课|kè|class, lesson
+汉语|Hànyǔ|Chinese (language)
+中文|Zhōngwén|Chinese (language, writing)
+汉字|Hànzì|Chinese character
+字|zì|character, word
+写|xiě|to write
+读|dú|to read (aloud)
+读书|dúshū|to read, to study
+> 我 在 大学 学习 汉语 。 = I study Chinese at university.
+> 我 在 写 汉字 。 = I'm writing Chinese characters.
+> 我们 八 点 上课 。 = We have class at eight.
+> 今天 没有 课 。 = There's no class today.
+> 她 是 大学生 。 = She is a university student.
+> 这 个 字 是 什么 ？ = What is this character?
+> 弟弟 在 学校 读书 。 = My younger brother is studying at school.
+# 12 | Getting around | 去哪儿 | Trains, taxis and going home | Say how before the verb: 坐火车去, go by train. 怎么 plus a verb asks how.
+去|qù|to go
+来|lái|to come
+到|dào|to arrive; to
+回|huí|to return
+车|chē|car, vehicle
+开|kāi|to open, to drive
+开车|kāichē|to drive
+出租车|chūzūchē|taxi
+火车|huǒchē|train
+飞机|fēijī|plane
+坐|zuò|to sit; to take (transport)
+找|zhǎo|to look for
+怎么|zěnme|how
+房间|fángjiān|room
+住|zhù|to live, to stay
+给|gěi|to give; for
+新|xīn|new
+大|dà|big
+小|xiǎo|small
+和|hé|and, with
+> 你 去 哪儿 ？ = Where are you going?
+> 我 坐 火车 去 北京 。 = I'm going to Beijing by train.
+> 你 怎么 回 家 ？ = How do you get home?
+> 我 住 在 这儿 。 = I live here.
+> 她 开车 去 公司 。 = She drives to the office.
+> 我 和 朋友 坐 出租车 。 = My friend and I take a taxi.
+> 我 的 房间 很 小 。 = My room is small.
+# 13 | Talking | 说话 | Phone calls, questions, can and can't | 会 is a learned skill, 能 is being able to, 可以 is having permission.
+说|shuō|to speak, to say
+说话|shuōhuà|to talk
+听|tīng|to listen
+听见|tīngjiàn|to hear
+看|kàn|to look, to watch, to read
+看见|kànjiàn|to see
+见|jiàn|to meet, to see
+打电话|dǎ diànhuà|to make a phone call
+电话|diànhuà|phone, phone call
+手机|shǒujī|mobile phone
+电脑|diànnǎo|computer
+电视|diànshì|television
+喂|wéi|hello (on the phone)
+问|wèn|to ask
+问题|wèntí|question, problem
+知道|zhīdào|to know (a fact)
+会|huì|can (learned); will
+能|néng|can, to be able to
+可以|kěyǐ|may, can
+请|qǐng|please; to invite
+> 你 会 说 中文 吗 ？ = Can you speak Chinese?
+> 我 不 知道 。 = I don't know.
+> 我 可以 问 一 个 问题 吗 ？ = May I ask a question?
+> 妈妈 在 打电话 。 = Mum is on the phone.
+> 请 坐 。 = Please sit down.
+> 喂 ， 你 找 谁 ？ = Hello, who are you looking for?
+> 我 看见 你 的 手机 了 。 = I saw your phone.
+# 14 | Weather and health | 天气 | Hot, cold, rainy, unwell | Adjectives don't take 是. Say 今天很冷, not 今天是冷.
+天气|tiānqì|weather
+冷|lěng|cold
+热|rè|hot
+雨|yǔ|rain
+下雨|xià yǔ|to rain
+雪|xuě|snow
+病|bìng|illness, to be ill
+生病|shēngbìng|to fall ill
+看病|kànbìng|to see a doctor
+怎么样|zěnmeyàng|how is it?
+觉得|juéde|to feel, to think
+非常|fēicháng|extremely
+真|zhēn|really
+都|dōu|all, both
+还|hái|still, also
+再|zài|again
+正在|zhèngzài|in the middle of doing
+事|shì|matter, thing to do
+也|yě|also, too
+大家|dàjiā|everyone
+> 今天 天气 怎么样 ？ = How's the weather today?
+> 今天 非常 冷 。 = It's extremely cold today.
+> 外边 正在 下雨 。 = It's raining outside.
+> 我 觉得 很 热 。 = I feel hot.
+> 她 生病 了 。 = She has fallen ill.
+> 我 也 去 医院 看病 。 = I'm going to the hospital to see a doctor too.
+> 大家 都 很 好 。 = Everyone is well.
+# 15 | For fun | 好玩儿 | Films, songs and weekend plans | 吧 turns a statement into a suggestion: 我们去看电影吧, let's go see a film.
+喜欢|xǐhuan|to like
+玩|wán|to play, to have fun
+唱|chàng|to sing
+歌|gē|song
+电影|diànyǐng|film
+电影院|diànyǐngyuàn|cinema
+好看|hǎokàn|good-looking; good to watch
+好听|hǎotīng|nice to listen to
+好玩儿|hǎowánr|fun
+做|zuò|to do, to make
+吧|ba|let's; softens a request
+只|zhǐ|only
+对|duì|correct; towards
+> 我 喜欢 看 电影 。 = I like watching films.
+> 我们 去 玩 吧 ！ = Let's go have fun!
+> 她 喜欢 唱 歌 。 = She likes singing songs.
+> 她 唱 的 歌 很 好听 。 = The songs she sings sound nice.
+> 你 想 做 什么 ？ = What do you want to do?
+> 我 只 有 十 块 钱 。 = I only have ten yuan.
+> 对 ， 这 个 电影 很 好看 。 = Right, this film is good.
+# 16 | Colours and clothes | 颜色 | Compare things and choose one | A 比 B plus adjective: 他比我高, he's taller than me. No 很 in between.
+颜色|yánsè|colour
+白色|báisè|white
+黑色|hēisè|black
+红色|hóngsè|red
+绿色|lǜsè|green
+裤子|kùzi|trousers
+条|tiáo|measure word for long things
+手表|shǒubiǎo|wristwatch
+包|bāo|bag
+书包|shūbāo|school bag
+比|bǐ|compared with, than
+长|cháng|long
+高|gāo|tall, high
+最|zuì|most
+那么|nàme|so, that much; in that case
+这么|zhème|so, this much
+这样|zhèyàng|like this
+那样|nàyàng|like that
+还是|háishi|or (in questions); still
+花|huā|flower; to spend
+> 你 喜欢 什么 颜色 ？ = What colour do you like?
+> 这 条 裤子 太 长 了 。 = These trousers are too long.
+> 哥哥 比 我 高 。 = My older brother is taller than me.
+> 你 要 红色 的 还是 黑色 的 ？ = Do you want the red one or the black one?
+> 我 最 喜欢 绿色 。 = I like green the most.
+> 这 个 书包 怎么 这么 贵 ？ = Why is this school bag so expensive?
+> 这些 花 真 漂亮 。 = These flowers are really pretty.
+# 17 | Eating out | 饭馆 | Cafés, menus and waiting for friends | 别 plus a verb means don't: 别走, don't go. 一起 goes before the verb.
+咖啡|kāfēi|coffee
+红茶|hóngchá|black tea
+绿茶|lǜchá|green tea
+奶茶|nǎichá|milk tea
+饭馆|fànguǎn|restaurant
+肉|ròu|meat
+鱼|yú|fish
+面|miàn|noodles; surface
+等|děng|to wait
+一会儿|yíhuìr|a little while
+一起|yìqǐ|together
+跟|gēn|with; to follow
+让|ràng|to let, to make (someone do)
+拿|ná|to take, to hold
+别|bié|don't
+不错|búcuò|not bad, pretty good
+就|jiù|then, right away
+位|wèi|polite measure word for people
+完|wán|to finish
+啊|a|softening word at the end
+洗|xǐ|to wash
+> 我们 一起 去 喝 咖啡 吧 。 = Let's go for coffee together.
+> 请 等 一会儿 。 = Please wait a moment.
+> 你们 几 位 ？ = How many are you? (at a restaurant)
+> 这 个 饭馆 的 鱼 很 不错 。 = The fish at this restaurant is pretty good.
+> 我 吃 完 了 。 = I've finished eating.
+> 别 喝 奶茶 了 。 = Stop drinking milk tea.
+> 妈妈 让 我 洗 水果 。 = Mum asked me to wash the fruit.
+# 18 | On the move | 路上 | Stations, tickets, near and far | A 离 B 远/近 gives distance. 从…到… is from…to….
+地铁|dìtiě|underground, metro
+公交车|gōngjiāochē|bus
+车站|chēzhàn|station, stop
+站|zhàn|to stand; stop
+打车|dǎchē|to take a taxi
+机场|jīchǎng|airport
+机票|jīpiào|plane ticket
+票|piào|ticket
+门票|ménpiào|entry ticket
+路|lù|road
+路上|lùshang|on the way
+走|zǒu|to walk, to leave
+走路|zǒulù|to walk
+从|cóng|from
+离|lí|away from (distance)
+远|yuǎn|far
+近|jìn|near
+往|wǎng|towards
+快|kuài|fast
+慢|màn|slow
+> 地铁 站 离 这儿 远 吗 ？ = Is the metro station far from here?
+> 我 家 离 学校 很 近 。 = My home is close to school.
+> 从 这儿 往 前 走 。 = Walk forward from here.
+> 我们 打车 去 机场 吧 。 = Let's take a taxi to the airport.
+> 他 在 路上 。 = He's on the way.
+> 我 每天 走路 上班 。 = I walk to work every day.
+> 公交车 太 慢 了 。 = The bus is too slow.
+# 19 | Left and right | 左右 | Describe exactly where something is | Place words follow the noun: 商场旁边, beside the mall. 面 and 边 are often swappable.
+左|zuǒ|left
+左边|zuǒbian|left side
+右|yòu|right
+右边|yòubian|right side
+旁边|pángbiān|beside
+前面|qiánmiàn|in front
+后面|hòumiàn|behind
+上面|shàngmiàn|on top, above
+下面|xiàmiàn|below, under
+里面|lǐmiàn|inside
+外面|wàimiàn|outside
+楼|lóu|building, floor
+门|mén|door
+门口|ménkǒu|doorway, entrance
+教室|jiàoshì|classroom
+商场|shāngchǎng|shopping centre
+药店|yàodiàn|pharmacy
+洗手间|xǐshǒujiān|toilet, washroom
+酒店|jiǔdiàn|hotel
+间|jiān|measure word for rooms
+> 请问 ， 洗手间 在 哪儿 ？ = Excuse me, where is the toilet?
+> 洗手间 在 右边 。 = The toilet is on the right.
+> 药店 在 商场 旁边 。 = The pharmacy is beside the shopping centre.
+> 我 在 门口 等 你 。 = I'm waiting for you at the entrance.
+> 猫 在 桌子 下面 。 = The cat is under the table.
+> 教室 里面 没有 人 。 = There's nobody in the classroom.
+> 我们 要 两 间 房间 。 = We want two rooms.
+# 20 | In and out | 进出 | Verbs of movement, coming and going | Add 来 if the movement is towards the speaker and 去 if it's away.
+进|jìn|to enter
+出|chū|to go out
+进来|jìnlái|to come in
+进去|jìnqù|to go in
+出来|chūlái|to come out
+出去|chūqù|to go out
+回来|huílái|to come back
+回去|huíqù|to go back
+过来|guòlái|to come over
+过去|guòqù|to go over; the past
+上来|shànglái|to come up
+上去|shàngqù|to go up
+下来|xiàlái|to come down
+下去|xiàqù|to go down; to carry on
+起来|qǐlái|to get up, to rise
+出门|chūmén|to leave the house
+打开|dǎkāi|to open, to turn on
+飞|fēi|to fly
+动|dòng|to move
+鸟|niǎo|bird
+> 请 进来 。 = Please come in.
+> 你 什么 时候 回来 ？ = When are you coming back?
+> 我 想 出去 走 走 。 = I'd like to go out for a walk.
+> 请 打开 书 。 = Please open your book.
+> 鸟 飞 了 。 = The bird has flown away.
+> 快 起来 ， 八 点 了 ！ = Get up quickly, it's eight!
+> 他 从 楼 上 下来 了 。 = He came down from upstairs.
+# 21 | How you feel | 身体 | Tell a doctor what hurts | Say the body part, then 疼: 我头疼, I have a headache. No verb needed.
+身体|shēntǐ|body, health
+头|tóu|head
+手|shǒu|hand
+眼睛|yǎnjing|eye
+疼|téng|to hurt
+药|yào|medicine
+累|lèi|tired
+舒服|shūfu|comfortable, well
+坏|huài|bad, broken
+准备|zhǔnbèi|to prepare
+笑|xiào|to laugh, to smile
+阴|yīn|overcast
+晴|qíng|clear, sunny
+过|guo|marks past experience
+正|zhèng|just now, right in the middle of
+床|chuáng|bed
+万|wàn|ten thousand
+> 你 哪儿 不 舒服 ？ = Where do you feel unwell?
+> 我 头 疼 。 = I have a headache.
+> 今天 太 累 了 。 = I'm so tired today.
+> 你 吃 药 了 吗 ？ = Have you taken your medicine?
+> 我 没 去 过 中国 。 = I have never been to China.
+> 她 笑 了 。 = She smiled.
+> 妈妈 身体 很 好 。 = Mum is in good health.
+# 22 | Hobbies | 爱好 | Sports, travel and time online | Kick with 踢, hit or play by hand with 打: 踢足球, 打篮球.
+爱好|àihào|hobby
+运动|yùndòng|sport, to exercise
+跑|pǎo|to run
+跑步|pǎobù|to go running
+游|yóu|to swim, to tour
+游泳|yóuyǒng|to swim
+踢|tī|to kick
+足球|zúqiú|football
+篮球|lánqiú|basketball
+球|qiú|ball
+打|dǎ|to hit, to play
+跳舞|tiàowǔ|to dance
+画|huà|to draw; painting
+旅游|lǚyóu|to travel
+出国|chūguó|to go abroad
+外国|wàiguó|foreign country
+上网|shàngwǎng|to go online
+网上|wǎngshàng|online
+> 你 有 什么 爱好 ？ = What hobbies do you have?
+> 我 喜欢 踢 足球 。 = I like playing football.
+> 他 每天 跑步 。 = He goes running every day.
+> 你 会 游泳 吗 ？ = Can you swim?
+> 明年 我 想 出国 旅游 。 = Next year I'd like to travel abroad.
+> 我 在 网上 买 衣服 。 = I buy clothes online.
+> 妹妹 画 的 画 很 好看 。 = The picture my little sister drew looks good.
+# 23 | Exam day | 考试 | Classroom life, right and wrong answers | Verb plus 得 rates how: 他说得很快. Adjective plus 地 describes an action: 慢慢地走.
+考|kǎo|to take a test
+考试|kǎoshì|exam
+开学|kāixué|start of term
+高中|gāozhōng|senior high school
+班|bān|class (group)
+教|jiāo|to teach
+懂|dǒng|to understand
+错|cuò|wrong
+题|tí|question, item
+词|cí|word
+笔|bǐ|pen
+本子|běnzi|notebook
+意思|yìsi|meaning
+开始|kāishǐ|to start
+记得|jìde|to remember
+忘|wàng|to forget
+得|de|links a verb to how it's done
+地|de|turns an adjective into an adverb
+次|cì|time, occurrence
+着|zhe|ongoing state
+> 考试 几 点 开始 ？ = What time does the exam start?
+> 这 个 词 是 什么 意思 ？ = What does this word mean?
+> 我 听 懂 了 。 = I understood (what I heard).
+> 你 写 错 了 。 = You wrote it wrong.
+> 他 汉语 说 得 很 好 。 = He speaks Chinese very well.
+> 我 忘 了 她 的 名字 。 = I forgot her name.
+> 王 老师 教 我们 中文 。 = Teacher Wang teaches us Chinese.
+# 24 | People and parties | 生日 | Birthdays, grandparents, growing up | 姓 is for the surname only: 我姓王, 叫王月.
+妻子|qīzi|wife
+丈夫|zhàngfu|husband
+爷爷|yéye|grandpa (father's side)
+奶奶|nǎinai|grandma (father's side)
+男孩儿|nánháir|boy
+女孩儿|nǚháir|girl
+小孩儿|xiǎoháir|small child
+姓|xìng|surname; to be surnamed
+姓名|xìngmíng|full name
+名|míng|name; measure word for people
+个子|gèzi|height, build
+自己|zìjǐ|oneself
+介绍|jièshào|to introduce
+生日|shēngrì|birthday
+快乐|kuàilè|happy
+送|sòng|to give as a gift; to see off
+过年|guònián|to celebrate New Year
+小时候|xiǎoshíhou|in childhood
+从小|cóngxiǎo|since childhood
+周|zhōu|week
+> 生日 快乐 ！ = Happy birthday!
+> 请 介绍 一 下 自己 。 = Please introduce yourself.
+> 您 姓 什么 ？ = What is your surname?
+> 奶奶 送 我 一 个 书包 。 = Grandma gave me a school bag.
+> 他 个子 很 高 。 = He's tall.
+> 我 小时候 住 在 上海 。 = I lived in Shanghai as a child.
+> 过年 的 时候 我们 吃 饺子 。 = We eat dumplings at New Year.
+# 25 | Because, but | 因为 | Join ideas and give reasons | Chinese keeps both halves: 因为…所以…, 虽然…但是…. Don't drop the second.
+因为|yīnwèi|because
+所以|suǒyǐ|so, therefore
+虽然|suīrán|although
+但是|dànshì|but
+但|dàn|but (short form)
+为什么|wèi shénme|why
+可能|kěnéng|maybe, possible
+已经|yǐjīng|already
+经常|jīngcháng|often
+有时|yǒushí|sometimes
+希望|xīwàng|to hope
+告诉|gàosu|to tell
+帮|bāng|to help
+帮忙|bāngmáng|to lend a hand
+事情|shìqing|matter, thing
+有意思|yǒu yìsi|interesting
+没意思|méi yìsi|boring
+不好意思|bù hǎoyìsi|sorry, excuse me; embarrassed
+快要|kuàiyào|about to
+每|měi|every
+时|shí|time, when
+> 你 为什么 学 中文 ？ = Why are you learning Chinese?
+> 因为 下雨 ， 所以 我 没 去 。 = I didn't go because it rained.
+> 虽然 很 难 ， 但是 很 有意思 。 = It's hard, but it's interesting.
+> 你 能 帮 我 吗 ？ = Can you help me?
+> 他 已经 回 家 了 。 = He has already gone home.
+> 请 告诉 我 你 的 电话 。 = Please tell me your phone number.
+> 我 希望 明天 是 晴 天 。 = I hope tomorrow is sunny.
