@@ -57,7 +57,7 @@ abstract class Screens {
         Live.lines += line(2, "你要不要加一点辣椒？", "Do you want to add some chilli?")
         Live.partial = "好的，多放一点"
     }
-    private fun line(id: Long, zh: String, en: String) = Line(id, zh, dict.split(zh)).also { it.en = en }
+    protected fun line(id: Long, zh: String, en: String) = Line(id, zh, dict.split(zh)).also { it.en = en }
     protected fun keep() { for (w in listOf("牛肉", "辣椒", "老板")) dict[w]!!.let { Live.saved += Saved(it.word, it.pinyin, it.meaning, 0) } }
 
     protected fun home(name: String, allowed: Boolean = true) {
@@ -108,10 +108,17 @@ class ScreensTest : Screens() {
     @Test fun home() { keep(); home("home") }
     @Test fun listening() { Live.running = true; keep(); home("listening") }
     @Test fun chineseOnly() { talk(); Live.showEnglish = false; Live.showPinyin = false; box("chinese-only") }
+    /** The comma would be alone on the second row. */
+    @Test fun wraps() { talk(); Live.partial = ""; Live.lines += line(3, "我昨天在那个商场买了衣服，还吃了火锅。", "I bought clothes at that mall yesterday and had hotpot too."); box("wraps") }
+    @Test @Config(fontScale = 2f) fun largeText() { talk(); box("large-text") }
+    @Test fun hiddenStaysHidden() { val c = RuntimeEnvironment.getApplication(); Live.choose(c, pinyin = false); Live.showPinyin = true; Live.load(c); assertFalse(Live.showPinyin); assertTrue(Live.showEnglish) }
     @Test fun blocked() { Live.running = true; Live.blocked = true; box("blocked") }
 }
 
 /** One test in a class of its own: Compose answers taps only in the first test of a process, and each class gets a new one. */
 class TapTest : Screens() {
-    @Test fun wordThenShrink() = box("live", "辣椒" to "word", "Shrink" to "small", film = film())
+    @Test fun wordThenShrink() = box("live", "辣椒, làjiāo" to "word", "Shrink" to "small", film = film())
+}
+class EarlierTest : Screens() {
+    @Test fun looksBack() { talk(); Live.lines.add(0, line(0, "请问，这里有位子吗？", "Excuse me, is this seat free?")); box("last", "Earlier lines" to "earlier") }
 }

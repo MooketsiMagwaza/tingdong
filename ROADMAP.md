@@ -10,6 +10,7 @@ The first release. [How versions are named](docs/VERSIONS.md).
 
 **Learn**
 - [x] A path of 25 units, flashcards, a tone gym and two practice exams, as a web app with the working name Manman
+- [x] Every character with its strokes, quizzes that follow what you know, stories, speaking drills and a library of free Chinese
 - [ ] The course in this repository and in the Android app, under the name Tingdong
 - [ ] Voices that may be passed on. The ones in the course come from an unofficial client for Microsoft's
 - [ ] The most common spoken words earlier in the path
@@ -23,8 +24,8 @@ The first release. [How versions are named](docs/VERSIONS.md).
 **Captions: read**
 - [x] Pinyin, English, and the meaning of a tapped word
 - [x] Hide either one, pause, move, shrink
-- [ ] Pinyin written the way a textbook does: *Xī'ān* with its apostrophe, *xīngqīsān* without a capital
-- [ ] No line that begins with a comma
+- [x] Pinyin written the way a textbook does: *Xī'ān* with its apostrophe, *xīngqīsān* without a capital
+- [x] No line that begins with a comma
 
 **Captions: keep**
 - [x] Save words and lines, and send them to another app
@@ -36,8 +37,8 @@ The first release. [How versions are named](docs/VERSIONS.md).
 
 ## 0.2 Guagua: easier to live with
 
-- [ ] Remember which of pinyin and English was hidden
-- [ ] Look back at the lines that have gone by
+- [x] Remember which of pinyin and English was hidden
+- [x] Look back at the lines that have gone by
 - [ ] Usable with a screen reader and large text
 - [ ] A smaller app that fetches its speech model on first start
 

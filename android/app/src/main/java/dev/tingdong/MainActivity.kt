@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts.RequestMultiplePermissions
@@ -26,8 +27,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
 
 class MainActivity : ComponentActivity() {
     private var canFloat by mutableStateOf(false); private var canHear by mutableStateOf(false)
@@ -37,7 +42,15 @@ class MainActivity : ComponentActivity() {
         val d = r.data ?: return@registerForActivityResult
         startForegroundService(Intent(this, ListenService::class.java).putExtra("code", r.resultCode).putExtra("data", d))
     }
-    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(); Live.load(this); setContent { Home() } }
+    /** The screen is always cream, also at night, so Android's own icons must always be dark. */
+    private val paper = SystemBarStyle.light(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
+    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(paper, paper); Live.load(this); setContent { Home(); Buttons() } }
+    /** Some phones draw white navigation buttons whatever an app asks for, so they get a dark strip. Gestures have no buttons and get none. */
+    @Composable private fun Buttons() {
+        val there = WindowInsets.tappableElement.getBottom(LocalDensity.current) > 0
+        SideEffect { WindowCompat.getInsetsController(window, window.decorView).isAppearanceLightNavigationBars = !there }
+        if (there) Box(Modifier.fillMaxSize(), Alignment.BottomCenter) { Box(Modifier.fillMaxWidth().windowInsetsBottomHeight(WindowInsets.tappableElement).background(Ink)) }
+    }
     override fun onResume() { super.onResume(); check() }
     private fun check() { canFloat = Settings.canDrawOverlays(this); canHear = checkSelfPermission(RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED }
 
@@ -67,6 +80,6 @@ class MainActivity : ComponentActivity() {
         if (Live.saved.isEmpty()) item { Txt("Tap a word in the floating box, or \"save line\", and it lands here.", 15.sp, Color(0xFF655E56)) }
         items(Live.saved, key = { it.zh }) { s -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(6.dp)).background(Color(0xFFFFFAF2)).padding(start = 14.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f).padding(vertical = 12.dp)) { Txt(s.zh, 20.sp, Ink, bold = true); Txt(s.pinyin, 14.sp, Color(0xFFB53C08)); Txt(s.en, 15.sp, Ink) }
-            Box(Modifier.size(48.dp).clickable { Live.remove(this@MainActivity, s) }, Alignment.Center) { Txt("×", 22.sp, Color(0xFF655E56)) } } }
+            Box(Modifier.size(48.dp).clickable { Live.remove(this@MainActivity, s) }.semantics { contentDescription = "Remove ${s.zh}" }, Alignment.Center) { Txt("×", 22.sp, Color(0xFF655E56)) } } }
     }
 }

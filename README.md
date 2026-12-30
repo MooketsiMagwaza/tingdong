@@ -32,13 +32,18 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 
 ## Learn
 
-<img src="docs/images/course.webp" width="100%" alt="Four screens of the course: the path of lessons, flashcards, practice exams, and a page with study days and word memory">
+<img src="docs/images/course.webp" width="100%" alt="Four screens of the course: today's plan, a new character with its parts and a memory hook, a right answer in a quiz, and a chart of every word by its chance of being remembered">
 
-- **A path to follow.** 25 units and 491 words, from the 2026 word lists for HSK 1 and 2, in short lessons: new words, listening, tones, building sentences.
-- **Flashcards that come back in time.** The harder a word is for you, the sooner you see it again.
-- **Your ear and your voice.** A tone gym, every word spoken, and a recording of yourself to compare.
-- **Practice exams.** 40 questions for HSK 1 and 60 for HSK 2, with or without the clock.
-- **See where you are.** Study days, how well each word is sticking, and which tones you mix up.
+- **A path to follow.** 25 units and 491 words, from the 2026 word lists for HSK 1 and 2, with a short plan for each day.
+- **All 371 characters.** See the parts, hang a story on them, trace the strokes, then write it from memory.
+- **Quizzes that push back.** The app keeps a chance of recall for every word. Do well and the questions get harder; miss one and it returns.
+- **Cards that come back in time.** Chinese first, English first or by ear.
+
+<img src="docs/images/practise.webp" width="100%" alt="Four more screens: the practice page, the four tones, a flashcard and a story told as a chat">
+
+- **Your ear and your voice.** Tones on their own, in words and in pairs, speaking drills against a clock, and a recording of yourself to compare.
+- **Real Chinese.** 554 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
+- **Stories, grammar and exams.** 13 short conversations, 39 grammar points and practice papers for both levels.
 
 <sub>The course as it is today, with a made-up learner.</sub>
 
