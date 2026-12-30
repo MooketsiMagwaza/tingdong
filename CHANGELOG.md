@@ -22,6 +22,11 @@
 
 - The navigation buttons on the main screen can be seen.
 
+### On the web
+
+- [A website](https://mooketsimagwaza.github.io/tingdong/) with a short lesson to try, characters to write, and these documents with a search.
+- Three guides: learning with the course, using the captions, and what to do when something is wrong.
+
 ### The course
 
 It still runs as a web app of its own, so none of this is in the Android app yet.

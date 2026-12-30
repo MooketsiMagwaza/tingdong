@@ -13,6 +13,8 @@ A course for beginners, and live captions over the videos you watch.</p>
 <p align="center"><img src="docs/images/hero.webp" width="100%" alt="Tingdong: learn Chinese a little at a time, then catch it in real videos. A phone plays a painted video of a noodle stall. In a floating box the Chinese grows word by word, then its pinyin and English appear, and a tapped word shows its meaning"></p>
 
 <p align="center">
+  <a href="https://mooketsimagwaza.github.io/tingdong/"><b>Try a lesson on the website</b></a> ·
+  <a href="docs/guide/learn.md">Guides</a> ·
   <a href="#learn">Learn</a> ·
   <a href="#catch-it-in-the-wild">Live captions</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
@@ -111,6 +113,7 @@ If Android blocks floating because you copied the file over, open Settings → A
 | [`android/`](android) | The live captions: Kotlin and Jetpack Compose, in six small files |
 | [`tools/`](tools) | Fetches the speech model, builds the dictionary, makes the pictures |
 | [`design/`](design) | The drawings, and the pages the README pictures are made from |
+| [`site/`](site) | The website: Astro, built from the documents here |
 | [`docs/`](docs) | How it works, what was decided and what was learned |
 
 ## Known limitations
