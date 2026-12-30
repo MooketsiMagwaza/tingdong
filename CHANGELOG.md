@@ -10,6 +10,9 @@
 - **Swipe**: words one after another with one thumb. Tap for the meaning, swipe up for the next, with or without a clock.
 - **Your tones, checked**: say a word and see which syllable was off, and what it sounded like.
 - **Out and about**: eight places where somebody talks to you and you answer.
+- **Better tones in the sentences.** The computer voice was choosing some tones by itself, and the voices used most were bad at them. It is now given the exact tones, by voices picked for saying them well, and short lines are checked.
+- **Word of the day** on the first page and as a widget for the phone's home screen.
+- Every word says whether you hear a person or a computer, with links to people saying it.
 - Most single words are now said by a person instead of a speech model. Everybody who talks keeps one voice.
 - On a tablet the tabs stand at the side. On a laptop today's plan is beside the path, answers stand two by two, and a lesson fits a low window without scrolling. Buttons have smooth edges.
 

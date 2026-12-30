@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/card" android:backgroundTint="#FBD48C" android:clipToOutline="true" android:orientation="horizontal" android:paddingStart="18dp" android:paddingTop="12dp" android:paddingEnd="10dp" android:paddingBottom="12dp">
+    <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical">
+        <TextView android:id="@+id/word" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="24sp" android:autoSizeMaxTextSize="56sp" android:fontFamily="serif" android:gravity="start|center_vertical" android:maxLines="1" android:text="你好" android:textColor="#1B1918" android:textStyle="bold" android:textLocale="zh-CN" />
+        <TextView android:id="@+id/pinyin" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="@font/hand" android:maxLines="1" android:ellipsize="end" android:text="nǐ hǎo" android:textColor="#8F2F06" android:textSize="21sp" />
+        <TextView android:id="@+id/meaning" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="1" android:ellipsize="end" android:text="hello" android:textColor="#1B1918" android:textSize="15sp" />
+        <TextView android:id="@+id/line" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:maxLines="1" android:ellipsize="end" android:text="你好！" android:textColor="#4A443E" android:textSize="14sp" android:textLocale="zh-CN" />
+    </LinearLayout>
+    <ImageView android:id="@+id/animal" android:layout_width="84dp" android:layout_height="match_parent" android:layout_marginStart="8dp" android:importantForAccessibility="no" android:scaleType="fitEnd" android:src="@drawable/cat" />
+</LinearLayout>
