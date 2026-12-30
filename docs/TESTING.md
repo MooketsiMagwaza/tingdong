@@ -40,3 +40,4 @@ Some things only a device shows. Write the commit, the device, its Android versi
 |---|---|---|---|
 | 29 December 2026 | 0.1.0-alpha.1, debug | Emulator, Android 16 | Heard and wrote the stand-in, translated it, looked up and saved. The refusing stand-in brought up the microphone, and switching to it worked, but the emulator has no sound to give it. Shrank, opened, stopped |
 | 29 December 2026 | 0.1.0-alpha.1, release | Emulator, Android 16 | Opened, loaded the speech model and showed the box. 328 MB of memory while listening |
+| 30 December 2026 | after 0.1.0-alpha.1, debug | Emulator, Android 16 | Buttons and gestures on the main screen. Heard the stand-in, looked back at earlier lines while paused, and hidden pinyin was remembered. The words and buttons were in the accessibility tree, but TalkBack itself was not tried |

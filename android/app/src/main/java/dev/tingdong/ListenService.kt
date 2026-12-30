@@ -64,7 +64,7 @@ class ListenService : Service() {
         } catch (e: Exception) { Log.e(TAG, "start", e); Live.problem = "Android didn't allow listening. Tap Start and choose to share the entire screen."; stopSelf(); return START_NOT_STICKY }
         alive = true
         Live.lines.clear(); Live.partial = ""; Live.blocked = false; Live.microphone = false; Live.paused = false; Live.problem = null; Live.running = true; Live.loading = true
-        overlay = Overlay(this).also { it.show() }
+        Live.load(this); overlay = Overlay(this).also { it.show() }
         prepareTranslator()
         worker = thread(name = "listen") { runCatching { listen() }.onFailure { e -> Log.e(TAG, "listen", e); main.post { Live.problem = "Listening stopped: ${e.message}"; stopSelf() } } }
         return START_NOT_STICKY

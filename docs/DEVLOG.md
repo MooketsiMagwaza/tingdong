@@ -54,6 +54,10 @@ On 30 December the course went from a path with flashcards to everything I need 
 
 The human voices for single syllables are free to pass on. The voices for words and sentences are still not, and the course stays out of this repository until they are.
 
+## White on cream
+
+The first run showed three white buttons on a cream screen. Asking Android for dark ones was the obvious fix, and it changed nothing: the emulator draws them white whatever an app asks, over its own Settings too. So the buttons now get a dark strip of their own, and gestures, which have no buttons, get none.
+
 ## Still open
 
 A real phone. Everything above happened on a laptop and an emulator, with clean speech. The [issues](https://github.com/MooketsiMagwaza/tingdong/issues) say what to try first.
