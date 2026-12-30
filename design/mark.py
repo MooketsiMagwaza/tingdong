@@ -1,5 +1,5 @@
-"""Draws the mark: an ear with a tick in it, which is also the sign of the third tone. Lines swell like a brush's."""
-import math
+"""Draws the mark: a cat that listens with its eyes closed. Its smile is the dip of the third tone."""
+import math, re
 def bez(p,n=40):
     a,b,c,d=p; o=[]
     for i in range(n+1):
@@ -37,31 +37,38 @@ def even(p,n=90):  # points at equal distances, so that the width changes evenly
         while j<len(p)-2 and d[j+1]<t: j+=1
         f=(t-d[j])/((d[j+1]-d[j]) or 1); o.append((p[j][0]+(p[j+1][0]-p[j][0])*f,p[j][1]+(p[j+1][1]-p[j][1])*f))
     return o
-ear=even(bez(((128,262),(92,150),(158,78),(256,78)))+bez(((256,78),(352,78),(408,146),(392,232)))[1:]+bez(((392,232),(380,302),(330,316),(306,364)))[1:]+bez(((306,364),(286,404),(272,436),(228,434)))[1:]+bez(((228,434),(186,432),(166,402),(172,352)))[1:])
-EAR=stroke(ear,[36,48,58,58,54,50,54,54,40])
-T1=stroke(even(bez(((196,206),(214,222),(232,248),(248,274))),24),[40,48,48]); T2=stroke(even(bez(((248,274),(266,238),(288,202),(316,172))),24),[48,42,30])
+HEAD='M256 164C282 164 304 167 324 173C340 150 362 132 382 130C404 128 414 148 414 178C414 204 410 226 404 244C414 260 418 278 418 298C418 376 348 422 256 422C164 422 94 376 94 298C94 278 98 260 108 244C102 226 98 204 98 178C98 148 108 128 130 130C150 132 172 150 188 173C208 167 230 164 256 164Z'
+EARS='M134 166C146 168 158 180 166 192C152 200 140 210 132 222C126 204 124 182 126 172C127 167 130 165 134 166ZM378 166C366 168 354 180 346 192C360 200 372 210 380 222C386 204 388 182 386 172C385 167 382 165 378 166Z'
+line=lambda x0,x1,y,deep,w:stroke(even(bez(((x0,y),(x0+(x1-x0)*.19,y+deep),(x1-(x1-x0)*.19,y+deep),(x1,y))),40),[w,w])
+EYES=[line(158,210,288,26,17),line(302,354,288,26,17)]; SMILE=line(212,300,334,45,21)
+def move(d,k,o):  # the same path, smaller and further in
+    out=[]
+    for part in re.findall(r'[A-Z]|-?[\d.]+',d): out.append(part if part.isalpha() else f'{round(float(part)*k+o,2):g}')
+    return re.sub(r' ?([A-Z]) ?',r'\1',' '.join(out))
 
 
 def main():
     """Writes every size and shape of the mark that the website, the course and the app use."""
     import pathlib, subprocess
     root = pathlib.Path(__file__).resolve().parent.parent
-    def body(k=1, dx=0, dy=0, ear='#1b1918', tick='#f5eee2'):
-        return f'<path fill="{ear}" d="{path(EAR, k, dx, dy)}"/><path fill="{tick}" d="{path(T1, k, dx, dy)}{path(T2, k, dx, dy)}"/>'
-    (root / 'docs/images/mark.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512"><rect width="512" height="512" rx="118" fill="#f05a1a"/>{body()}</svg>\n')
+    ink, pink, cream, orange, amber = '#3a2b27', '#f2a9bc', '#fff6ea', '#f58a52', '#fbcf86'
+    def parts(k=1, o=0):
+        return [(ink, move(HEAD, k, o)), (pink, move(EARS, k, o)), (cream, ''.join(path(e, k, o, o) for e in EYES)), (orange, path(SMILE, k, o, o))]
+    body = lambda k=1, o=0: ''.join(f'<path fill="{c}" d="{d}"/>' for c, d in parts(k, o))
+    (root / 'docs/images/mark.svg').write_text(f'<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 512 512"><rect width="512" height="512" rx="128" fill="{amber}"/>{body(1.14, -38)}</svg>\n')
     # Android and home screens cut the edges off, so there the mark is smaller.
-    flat = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#f05a1a"/>{body(.8, 51, 51)}</svg>\n'
     icon = root / 'course/public/icon.svg'
-    icon.write_text(flat)
+    icon.write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="{amber}"/>{body(.84, 41)}</svg>\n')
     for size in (192, 512):
         subprocess.run(['magick', '-background', 'none', '-density', '288', str(icon), '-resize', f'{size}x{size}', '-strip', '-define', 'png:exclude-chunks=date,time', str(root / f'course/public/icon-{size}.png')], check=True)
     draw = root / 'android/app/src/main/res/drawable'
-    vector = lambda size, parts: f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{size}dp" android:height="{size}dp" android:viewportWidth="{size}" android:viewportHeight="{size}">\n' + ''.join(f'    <path android:fillColor="{c}" android:pathData="{d}" />\n' for c, d in parts) + '</vector>\n'
-    k = 66 / 512
-    parts = lambda k, o, ear, tick: [(ear, path(EAR, k, o, o)), (tick, path(T1, k, o, o) + path(T2, k, o, o))]
-    (draw / 'icon_front.xml').write_text(vector(108, parts(k, 21, '#1B1918', '#F5EEE2')))
-    (draw / 'note.xml').write_text(vector(24, parts(24 / 440, -2, '#FFFFFF', '#FFFFFF')))
-    (draw / 'icon.xml').write_text('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/mark" />\n    <foreground android:drawable="@drawable/icon_front" />\n    <monochrome android:drawable="@drawable/icon_front" />\n</adaptive-icon>\n')
+    vector = lambda size, shapes: f'<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="{size}dp" android:height="{size}dp" android:viewportWidth="{size}" android:viewportHeight="{size}">\n' + ''.join(f'    <path android:fillColor="{c.upper()}" android:pathData="{d}"{more} />\n' for c, d, more in shapes) + '</vector>\n'
+    # In one colour the face is cut out of the head.
+    cut = lambda k, o: [('#ffffff', move(HEAD, k, o) + ''.join(path(e, k, o, o) for e in EYES) + path(SMILE, k, o, o), ' android:fillType="evenOdd"')]
+    (draw / 'icon_front.xml').write_text(vector(108, [(c, d, '') for c, d in parts(74 / 512, 17)]))
+    (draw / 'icon_one.xml').write_text(vector(108, cut(74 / 512, 17)))
+    (draw / 'note.xml').write_text(vector(24, cut(24 / 344, -5.9)))
+    (draw / 'icon.xml').write_text('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n    <background android:drawable="@color/mark" />\n    <foreground android:drawable="@drawable/icon_front" />\n    <monochrome android:drawable="@drawable/icon_one" />\n</adaptive-icon>\n')
 
 
 if __name__ == '__main__':

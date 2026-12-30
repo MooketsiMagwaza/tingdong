@@ -12,7 +12,7 @@
 | [Instrument Sans](https://github.com/Instrument/instrument-sans) | The course and the website, through npm | SIL Open Font License 1.1 |
 | [Hanzi Writer](https://github.com/chanind/hanzi-writer) | Drawing characters in the course and on the website | MIT |
 | [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) | The shape and stroke order of characters, in `course/public/strokes` and `site/public/strokes` | Arphic Public License, text beside them |
-| [Audio-CMN](https://github.com/hugolpz/audio-cmn) by Chen Wang and Hugo Lopez | Every recorded syllable, in `course/public/syllables` and `site/public/say/ma3.mp3` | CC BY-SA 4.0 |
+| [Audio-CMN](https://github.com/hugolpz/audio-cmn) by Chen Wang, Yue Tan, Nicolas Vion and Hugo Lopez | Every recorded syllable and word, in `course/public/syllables`, `course/public/people` (made equally loud) and `site/public/say/ma3.mp3`. The shapes of the tones in `course/src/data/tones.json` were measured on them | CC BY-SA 4.0 |
 | [Kokoro 82M v1.1 zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) | Made the clips in `course/public/audio` and the others in `site/public/say` | Apache 2.0 |
 | [Tatoeba](https://tatoeba.org) | 554 example sentences in the course, each linked to its original | CC BY 2.0 FR |
 | [Global African Storybook Project](https://github.com/global-asp) | Picture books in the course, `course/public/library` | CC BY |

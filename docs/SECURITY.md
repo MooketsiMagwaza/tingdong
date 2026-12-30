@@ -11,6 +11,7 @@ Tingdong asks for permissions that could be misused, so this page says what each
 | Floating over apps | The box |
 | Notifications | "Tingdong is listening", with a stop button |
 | Internet | The speech model, once, from GitHub. The English pack, once, and Google's translation library, see below. The headlines, footage and lesson videos in the course |
+| Network state, running in the background, starting after a restart | So the speech model downloads on Wi-Fi only, unless you allow mobile data, and goes on by itself after a break. Nothing else runs that way |
 
 It stops hearing when you tap stop, stop sharing the screen, or end it from the notification.
 

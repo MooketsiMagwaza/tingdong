@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: an ear with a tick inside it, on orange"></p>
+<p align="center"><img src="docs/images/mark.svg" width="104" alt="The Tingdong mark: a black cat listening with its eyes closed, on amber"></p>
 <h1 align="center">Tingdong 听懂</h1>
 <p align="center"><b>Learn Chinese, then understand it when you hear it.</b><br>
 A course for beginners, and live captions over the videos you watch.</p>
@@ -31,7 +31,7 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 听懂 (tīngdǒng) means to understand what you hear.
 
 > [!NOTE]
-> **This is an early alpha.** The course is complete for HSK 1 and 2 and [runs in your browser](https://mooketsimagwaza.github.io/tingdong/course/). The Android app holds the course and the live captions. All of it works on an Android 16 emulator. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
+> **This is an early alpha.** The course is complete for HSK 1 and 2 and [runs in your browser](https://mooketsimagwaza.github.io/tingdong/course/). The Android app holds the course and the live captions. It was tried on an Android 16 emulator and the setup and course on a Galaxy S23 with Android 17. Captions over Douyin and RedNote on a real phone are the next test. It has not been tried on a real phone yet, nor with Douyin or RedNote themselves. [What is still open](https://github.com/MooketsiMagwaza/tingdong/issues).
 
 ## Learn
 
@@ -42,9 +42,12 @@ Tingdong is for both: lessons that build up the words a little at a time, and ca
 - **Quizzes that push back.** The app keeps a chance of recall for every word. Do well and the questions get harder; miss one and it returns.
 - **Three skills for each word.** Seeing it, hearing it and producing it are kept apart, because knowing one is not knowing the others. Pinyin fades from words you can read.
 
-<img src="docs/images/practise.webp" width="100%" alt="Four more screens: the practice page, the four tones, a flashcard and a story told as a chat">
+<img src="docs/images/practise.webp" width="100%" alt="Four more screens: words to swipe through, a spoken word with its tones checked, a talk at a fruit stall, and the practice page">
 
-- **Your ear and your voice.** What pinyin letters really sound like, tones on their own, in words and in pairs, speaking drills against a clock, and a recording of yourself to compare.
+- **Swipe through words with one thumb.** Up for the next, a tap for the meaning, big buttons to hear it or say it. Run it against a clock, or let it roll by itself.
+- **It tells you which tone was off.** Say a word and each syllable is checked on the device. On recordings it had never heard it caught about eight wrong tones in ten, and doubted a right one about one time in sixteen.
+- **Eight places to talk.** Order noodles, bargain for fruit, explain a headache. Often more than one answer is right, and a wrong one says why.
+- **Your ear.** What pinyin letters really sound like, and tones on their own, in words and in pairs. Single words are recordings of people.
 - **Real Chinese.** 545 sentences by volunteers, picture books read aloud, the day's headlines, street footage and open textbooks, all free to share.
 - **Culture.** 96 paintings, from hotpot to the Monkey King, each with its word and a short story.
 - **Stories, grammar and exams.** 13 short conversations, 40 grammar points and practice papers for both levels.

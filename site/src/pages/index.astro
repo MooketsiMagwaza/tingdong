@@ -8,6 +8,8 @@ import film from '../../../android/app/src/debug/res/drawable-nodpi/video.jpg'
 import path from '../../../design/course/path.png'
 import character from '../../../design/course/character.png'
 import mind from '../../../design/course/mind.png'
+import laptop from '../../../design/course/laptop.png'
+import tablet from '../../../design/course/tablet.png'
 import step1 from '../../../design/art/step1.webp'
 import step2 from '../../../design/art/step2.webp'
 import step3 from '../../../design/art/step3.webp'
@@ -53,10 +55,10 @@ const more = [
         <h1>Learn Chinese. <em>Then catch it in real life.</em></h1>
         <p>A course that builds up words a little at a time, and captions that show you those same words when real people say them.</p>
         <div class="row">
-          <a class="btn" href={base + 'course/'}>Open the course</a>
+          <a class="btn" href={base + 'course/'}>Start in your browser</a>
           <a class="btn quiet" href="#captions">See the captions</a>
         </div>
-        <p class="small">Free and open source. No account.</p>
+        <p class="small">Free and open source. No account, nothing to install.</p>
       </div>
       <div class="scene">
         <div class="phone" data-from="below">
@@ -109,6 +111,17 @@ const more = [
           </li>
         ))}
       </ul>
+    </div>
+  </section>
+
+  <section id="devices">
+    <div class="in">
+      <div class="two"><h2>The same course, in your browser</h2><div><p>On a laptop, a tablet or a phone. It is the whole course from the app, with the tone check and every lesson. Only the captions over other apps need the Android app.</p><p>Your progress stays in that browser. Say yes once, and the sounds are saved in the background for when there is no internet.</p><p><a class="btn" href={base + 'course/'}>Open the course</a></p></div></div>
+      <a class="devices" href={base + 'course/'} aria-label="Open the course">
+        <Image class="laptop" src={laptop} alt="The course on a laptop, with today’s plan beside the path" widths={[640, 1280]} sizes="(max-width: 760px) 92vw, 820px" data-from="left" />
+        <Image class="tablet" src={tablet} alt="The practice page on a tablet" widths={[360, 720]} sizes="(max-width: 760px) 34vw, 300px" data-from="right" />
+        <Image class="mobile" src={path} alt="The path on a phone" widths={[240, 480]} sizes="(max-width: 760px) 20vw, 170px" data-from="below" />
+      </a>
     </div>
   </section>
 
@@ -347,6 +360,10 @@ const more = [
   .shows { grid-template-columns: repeat(3, 1fr); gap: 34px clamp(14px, 2.4vw, 32px); }
   .crop { aspect-ratio: 1/1.12; margin-bottom: 20px; overflow: hidden; border: 8px solid #1b1918; border-bottom: 0; border-radius: 40px 40px 0 0; background: #f5eee2; }
   .shows p, .tiles p, .steps p { margin-top: 6px; max-width: 38ch; }
+  #devices .two p + p { margin-top: 14px; }
+  .devices { display: block; position: relative; padding-bottom: 5%; } .devices img { display: block; height: auto; border: solid #1b1918; background: #f5eee2; }
+  .devices .laptop { width: 78%; margin-left: 6%; border-width: 12px 12px 26px; border-radius: 22px 24px 14px 14px; } .devices .tablet { position: absolute; right: 0; bottom: 0; width: 27%; border-width: 10px; border-radius: 24px; } .devices .mobile { position: absolute; left: 0; bottom: 0; width: 15.5%; border-width: 7px; border-radius: 24px; }
+  @media (max-width: 760px) { .devices .laptop { width: 100%; margin: 0; border-width: 7px 7px 14px; border-radius: 14px; } .devices { padding-bottom: 26%; } .devices .tablet { width: 38%; border-width: 6px; border-radius: 16px; } .devices .mobile { width: 23%; border-width: 5px; border-radius: 16px; } }
   .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px clamp(30px, 5vw, 80px); }
   div.two:not(.in) { align-items: end; margin-bottom: 40px; }
   div.two:not(.in) h2 { margin: 0; }
