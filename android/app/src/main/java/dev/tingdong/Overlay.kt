@@ -119,9 +119,9 @@ class Overlay(private val context: Context) : LifecycleOwner, SavedStateRegistry
                     }
                 }
                 if (Live.showEnglish) Txt(now.en ?: "…", 15.sp, Paper)
-                word?.let { w -> Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(5.dp)).background(Color(0xFF38302B)).padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                word?.let { w -> val said = Live.lines.lastOrNull { l -> l.pieces.any { it.entry == w } }; Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(5.dp)).background(Color(0xFF38302B)).padding(start = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f).padding(vertical = 7.dp)) { Txt("${w.word}  ${w.pinyin}", 15.sp, Peach, bold = true); Txt(w.meaning, 13.sp, Paper, lines = 3) }
-                    Key("save", "Save this word") { Live.save(c, Saved(w.word, w.pinyin, w.meaning, System.currentTimeMillis())); word = null } } }
+                    Key("save", "Save this word") { Live.save(c, Saved(w.word, w.pinyin, w.meaning, System.currentTimeMillis(), said?.zh, said?.en)); word = null } } }
             }
             if (Live.partial.isNotEmpty()) Txt(Live.partial.takeLast(34), 15.sp, Dim, Modifier.alpha(.85f), lines = 2)
             else if (now == null && !Live.blocked && Live.problem == null) Txt(if (Live.loading) "One moment…" else "Play a video. Chinese shows up here.", 14.sp, Dim)

@@ -76,7 +76,7 @@ abstract class Screens {
         // Empty files of the right size are enough to be counted as there.
         val asr = Model.folder(RuntimeEnvironment.getApplication()).apply { mkdirs() }
         if (model) for (p in Model.parts) java.io.RandomAccessFile(File(asr, p.name), "rw").use { it.setLength(p.size) }
-        val driver = Robolectric.buildActivity(MainActivity::class.java).setup()
+        val driver = Robolectric.buildActivity(MainActivity::class.java, android.content.Intent().putExtra("captions", true)).setup()
         try {
             prepare(driver.get())
             val view = driver.get().findViewById<View>(android.R.id.content)
